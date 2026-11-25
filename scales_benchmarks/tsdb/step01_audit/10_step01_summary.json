@@ -1,0 +1,154 @@
+{
+  "freeze_status": {
+    "iot": "VERIFIED",
+    "tpcx_iot": "VERIFIED",
+    "tsbs": "VERIFIED"
+  },
+  "iot": {
+    "candidate_space_coverage": "FULL_VIABLE_SPACE_KNOWN",
+    "correctness_status": "INTERNAL_ORACLE",
+    "counts": {
+      "baselines": 2,
+      "v2_admissible_space": 6,
+      "v2_measured_covers": 6,
+      "v3_hbench": 1,
+      "v3_viable": 3,
+      "v3_viable_measured": 3,
+      "variants_measured_v2": 8
+    },
+    "data_scale_status": "PILOT_SCALE",
+    "full_relative_to_frozen_schemalens_workload": true,
+    "full_relative_to_upstream_benchmark": false,
+    "measurement_coverage": "FULL_VIABLE_SPACE_MEASURED",
+    "query_instance_coverage": {
+      "classes": 12,
+      "timed_executions_per_class_per_variant": 300,
+      "unique_instances_per_class": 1
+    },
+    "upstream_source_fidelity": "OFFICIAL_KIT_ADAPTED",
+    "upstream_workload_scope": "SUBSET_OF_UPSTREAM_PROFILE",
+    "workload_class_coverage": "FULL_FROZEN_WORKLOAD"
+  },
+  "progress": "12.5% complete, 87.5% remaining",
+  "step": "SCALES_BENCHMARKS STEP 1 OF 8",
+  "tpcx_iot": {
+    "candidate_space_coverage": "FULL_VIABLE_SPACE_KNOWN",
+    "correctness_status": "INDEPENDENT_ORACLE",
+    "counts": {
+      "activation_rows": 2,
+      "active_queries": [
+        "Q_INGEST",
+        "Q_READ_2_WINDOWS"
+      ],
+      "queryplans": 5,
+      "snapshot_manifest_equals_inputs": true,
+      "specs": 5,
+      "sql_files": 6,
+      "stage8_complete_space": 9,
+      "v2_hbench": 5,
+      "v3_hbench": 2,
+      "v3_viable": 9,
+      "v3_viable_measured": 9,
+      "variants_measured_v2": 12,
+      "writeplans": 5
+    },
+    "data_scale_status": "PILOT_SCALE",
+    "full_relative_to_frozen_schemalens_workload": true,
+    "full_relative_to_upstream_benchmark": false,
+    "measurement_coverage": "FULL_VIABLE_SPACE_MEASURED",
+    "query_instance_coverage": {
+      "Q_INGEST_events_per_execution": 3780,
+      "Q_READ_2_WINDOWS_unique_probes": 120,
+      "classes": 2,
+      "repetitions": 5
+    },
+    "upstream_source_fidelity": "RESEARCH_REIMPLEMENTATION",
+    "upstream_workload_scope": "RESEARCH_ADAPTATION",
+    "workload_class_coverage": "FULL_FROZEN_WORKLOAD"
+  },
+  "tsbs": {
+    "candidate_space_coverage": "FULL_VIABLE_SPACE_KNOWN",
+    "correctness_status": "INDEPENDENT_ORACLE",
+    "counts": {
+      "cpu_only_is_devops_alias": true,
+      "instance_keys_per_template_cohort": [
+        3
+      ],
+      "instances_total": 96,
+      "templates": 16,
+      "templates_equal_upstream_cpu_only": true,
+      "unique_param_objects_global": 88,
+      "unique_param_objects_per_template": {
+        "Q01": 6,
+        "Q02": 6,
+        "Q03": 6,
+        "Q04": 6,
+        "Q05": 6,
+        "Q06": 6,
+        "Q07": 6,
+        "Q08": 6,
+        "Q09": 6,
+        "Q10": 6,
+        "Q11": 6,
+        "Q12": 6,
+        "Q13": 6,
+        "Q14": 6,
+        "Q15": 1,
+        "Q16": 6
+      },
+      "unique_template_param_pairs": 91,
+      "upstream_cpu_only_templates": [
+        "single-groupby-1-1-1",
+        "single-groupby-1-1-12",
+        "single-groupby-1-8-1",
+        "single-groupby-5-1-1",
+        "single-groupby-5-1-12",
+        "single-groupby-5-8-1",
+        "cpu-max-all-1",
+        "cpu-max-all-8",
+        "cpu-max-all-32-24",
+        "double-groupby-1",
+        "double-groupby-5",
+        "double-groupby-all",
+        "groupby-orderby-limit",
+        "high-cpu-all",
+        "high-cpu-1",
+        "lastpoint"
+      ],
+      "upstream_use_cases": [
+        "cpu-only",
+        "devops",
+        "iot"
+      ],
+      "v2_admissible_space": 26,
+      "v2_profiles": {
+        "conditional_aligned": 24,
+        "conservative": 2
+      },
+      "v2_raw_rows": 23040,
+      "v2_variants_measured": 12,
+      "v3_hbench": 5,
+      "v3_isolation_all_passed": true,
+      "v3_raw_rows": 49920,
+      "v3_repetitions": 5,
+      "v3_variants_measured": 26,
+      "v3_viable": 24,
+      "v3_viable_measured": 24
+    },
+    "data_scale_status": "PILOT_SCALE",
+    "full_relative_to_frozen_schemalens_workload": true,
+    "full_relative_to_upstream_benchmark": false,
+    "measurement_coverage": "FULL_VIABLE_SPACE_MEASURED",
+    "query_instance_coverage": {
+      "executions_per_instance_key_per_variant_v3": 20,
+      "instance_keys": 96,
+      "templates": 16,
+      "unique_template_param_pairs": 91
+    },
+    "selected_upstream_use_case": "cpu-only",
+    "upstream_profile_label": "FULL_SELECTED_CPU_ONLY_PROFILE",
+    "upstream_source_fidelity": "OFFICIAL_KIT_ADAPTED",
+    "upstream_workload_scope": "FULL_SELECTED_UPSTREAM_PROFILE",
+    "workload_class_coverage": "FULL_FROZEN_WORKLOAD"
+  }
+}

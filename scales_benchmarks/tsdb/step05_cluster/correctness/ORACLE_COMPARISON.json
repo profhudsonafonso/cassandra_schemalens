@@ -1,0 +1,35 @@
+{
+  "iot": {
+    "checked": 1374,
+    "failures": 0,
+    "gate": "PASS",
+    "scope": "live RF3 Cassandra vs INTERNAL source oracle; upstream IoTDB validation BLOCKED (accepted in Step 4)"
+  },
+  "tpcx": {
+    "checked_reads": 144,
+    "variants": [
+      "b_tpcx_logical_raw",
+      "b_tpcx_logical_raw_aa",
+      "h_119222012d4e",
+      "h_119222012d4e_aa",
+      "h_3f1449e05468",
+      "h_6276d5b68197",
+      "h_6745757bf865",
+      "h_977291c72920",
+      "h_a9983e2318a9",
+      "h_aba788b8e7b7",
+      "h_b4bea9150d2e",
+      "h_bdd6bbdce69f"
+    ],
+    "gate": "PASS",
+    "scope": "frozen V2 smoke workload on RF3: every read vs independent oracle while ingesting; every physical table audited (maintenance/visibility contract); watermark advances only after the step writes return at LOCAL_QUORUM"
+  },
+  "tsbs": {
+    "variants": 26,
+    "instances": 96,
+    "precheck_complete": true,
+    "flush_gate_passed": true,
+    "gate": "PASS",
+    "scope": "every (variant, instance) answered from RF3 cluster equals the independent oracle on S0-NESTED (harness pre-check); Step 4 offline route-guard validation (TS5/TS6 only on aligned instances) applies unchanged"
+  }
+}

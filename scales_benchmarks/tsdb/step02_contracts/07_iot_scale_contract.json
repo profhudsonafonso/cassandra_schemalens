@@ -1,0 +1,123 @@
+{
+  "benchmark": "iot_benchmark",
+  "campaign_definition": "original V3 HBench + same workload classes + larger data; Stage 7/8 are NOT rerun",
+  "campaign_type": "FROZEN_SELECTION_ROBUSTNESS",
+  "candidate_space": {
+    "complete_deployments": 3,
+    "enumerated": 6,
+    "sha256": "787630ebc2da4efeb4c8a2b1a38a87b8b7e3963305ab29b5da5bb366b53ca5e5",
+    "source": "iot_benchmark/v3_unified/prebenchmark/06_complete_deployments.json"
+  },
+  "contract_version": "SCALE_CONTRACT_V1",
+  "created_utc": "2026-11-19T03:25:40.401935+00:00",
+  "datasets_generated_for_S1_S3": false,
+  "fixed_interval": {
+    "POINT_STEP_ms": 600000,
+    "seconds": 600
+  },
+  "fixed_points_formula": "LOOP x BATCH_SIZE_PER_WRITE = 600 x 5",
+  "fixed_points_per_device": 3000,
+  "fixed_sensor_types": {
+    "INSERT_DATATYPE_PROPORTION": "0:0:0:0:1:0:0:0:0:0:0 (DOUBLE only)",
+    "SENSOR_NUMBER": 2
+  },
+  "fixed_temporal_horizon": {
+    "days": 20.8333,
+    "start": "2024-01-01T00:00:00+00:00"
+  },
+  "formula": "metric_cells = DEVICE_NUMBER x SENSOR_NUMBER x LOOP x BATCH_SIZE_PER_WRITE",
+  "freeze_file": {
+    "sha256": "4a80df1773ca5a1d89cadc25cd690423fe4eaa0d9f28338accaef6cd3dd5d704",
+    "source": "iot_benchmark/v3_unified/prebenchmark/FROZEN.sha256"
+  },
+  "frozen_hbench": {
+    "ids": [
+      "V3IOT_ts2_iot_wide_unbucketed"
+    ],
+    "sha256": "fcfc0d282838366d063fe1c4eb5d103605be2d25f6a47d1a28c147d32bae671f",
+    "size": 1,
+    "source": "iot_benchmark/v3_unified/prebenchmark/09_hbench_v3.json"
+  },
+  "frozen_query_classes": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10",
+    "Q11",
+    "Q12"
+  ],
+  "future_topology_documented_only": {
+    "implemented": false,
+    "optional": "6 nodes, RF=3",
+    "primary": "3 nodes, RF=3"
+  },
+  "generator_source": {
+    "commit": "62e0dc100e56443978c8b4c66472b1d8a7ef0238",
+    "config_base": "scales_benchmarks/tsdb/step02_contracts/iot_capture/java_config/config.properties (campaign B, verbatim)",
+    "mode": "generateDataMode",
+    "only_change_per_scale": "DEVICE_NUMBER",
+    "repository": "thulab/iot-benchmark"
+  },
+  "out_of_scope": "SCALE_AWARE_RESELECTION (re-running Stage 7/8 at each scale) is a separate, future study",
+  "performance_measurement": false,
+  "query_instance_policy": {
+    "alternative_not_adopted": "regenerating instances per scale with DEVICE_NUMBER = N (device draws over the larger domain) would change parameters together with data",
+    "catalog": "04_iot_query_instance_catalog.json",
+    "instances": 229,
+    "requires_upstream_semantic_validation": true,
+    "same_instances_at_every_scale": true,
+    "why": "device ids d_0..d_8 and the 20.83-day horizon exist at every scale (DEVICE_NUMBER only appends devices), so the identical parameter objects isolate the data-cardinality effect"
+  },
+  "s0_reproduces_current_dataset": {
+    "csv_rows": 54000,
+    "csv_sha256": "047c269a42beea21333d7dbecdbde798862346015a35a5b1ced232b05a8f2c2a",
+    "formula_metric_cells": 54000
+  },
+  "scale_axis": "DEVICE_NUMBER",
+  "scale_naming": "S0/S1/S2/S3 != V20/V60: calibration points only; V20/V60 will be derived later from observed Cassandra storage usage",
+  "scales": {
+    "IOT-S0": {
+      "DEVICE_NUMBER": 9,
+      "generator_supported": true,
+      "logical_entities": 9,
+      "metric_cells": 54000,
+      "wide_rows": 27000
+    },
+    "IOT-S1": {
+      "DEVICE_NUMBER": 90,
+      "generator_supported": true,
+      "logical_entities": 90,
+      "metric_cells": 540000,
+      "wide_rows": 270000
+    },
+    "IOT-S2": {
+      "DEVICE_NUMBER": 900,
+      "generator_supported": true,
+      "logical_entities": 900,
+      "metric_cells": 5400000,
+      "wide_rows": 2700000
+    },
+    "IOT-S3": {
+      "DEVICE_NUMBER": 9000,
+      "generator_supported": true,
+      "logical_entities": 9000,
+      "metric_cells": 54000000,
+      "wide_rows": 27000000
+    }
+  },
+  "seeds": {
+    "DATA_SEED": 531101,
+    "QUERY_SEED": 531107
+  },
+  "stage7_reselection": false,
+  "step3_checks": [
+    "verify that d_0..d_8 rows are byte-identical across scales (per-device data generation independence)",
+    "verify CLIENT_NUMBER / device-to-client assignment does not alter generated values"
+  ]
+}

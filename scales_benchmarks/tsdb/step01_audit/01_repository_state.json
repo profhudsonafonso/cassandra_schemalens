@@ -1,0 +1,51 @@
+{
+  "audited_utc": "2026-11-19T02:46:06.888598+00:00",
+  "base_branch": "reorg/estrutura-reprodutivel",
+  "base_commit": "d1f08478b52a82b5a7fa088ff990c9a845a02a6b",
+  "benchmark_runner_called": false,
+  "branch": "experiment/scales-tsdb-stepwise",
+  "cassandra_started": false,
+  "commit": "d1f08478b52a82b5a7fa088ff990c9a845a02a6b",
+  "git_status_porcelain_excluding_audit_area": [],
+  "origin_base_commit": "d1f08478b52a82b5a7fa088ff990c9a845a02a6b",
+  "reproduction_controls": {
+    "controls": [
+      {
+        "command": "./reproduce.sh setup",
+        "elapsed_s": 1,
+        "exit_code": 0,
+        "result": "ambiente ok: python 3.12.3 | cassandra-driver 3.30.1 | pulp 2.9.0"
+      },
+      {
+        "command": "./reproduce.sh env",
+        "elapsed_s": 0,
+        "exit_code": 0,
+        "result": "Cassandra 4.1.12 cassandra@sha256:25f6a4d5...; 3.11.11 cassandra@sha256:5e13c93d..."
+      },
+      {
+        "command": "./reproduce.sh test",
+        "elapsed_s": 7,
+        "exit_code": 0,
+        "result": "41 passed"
+      },
+      {
+        "command": "./reproduce.sh verify",
+        "elapsed_s": 60,
+        "exit_code": 0,
+        "result": "RELOCATION CHECK PASSED; VERIFIED iot, tpcx_iot, tsbs, rubis"
+      },
+      {
+        "command": "./reproduce.sh analysis",
+        "elapsed_s": 376,
+        "exit_code": 0,
+        "result": "V3 iot 9/9, tpcx_iot 9/9, tsbs 5/5, rubis 8/8, V3_RESULTS_COMPARISON identical; V2 iot 12/12, tpcx_iot 10/10, tsbs 8/8, rubis 5/5"
+      }
+    ],
+    "not_run": [
+      "./reproduce.sh v2 ...",
+      "./reproduce.sh v3"
+    ],
+    "note": "Offline controls of ./reproduce.sh run manually during Step 1 on branch experiment/scales-tsdb-stepwise (= reorg/estrutura-reprodutivel d1f0847 + audit area). No Cassandra container started; v2/v3 modes NOT run.",
+    "recorded_utc": "2026-11-18T23:30:00+00:00"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-24T23:38:56.328267+00:00",
+  "file": "scales_benchmarks/tsdb/step04_single_node/preflight/DISK_PREFLIGHT.json",
+  "what_happened": "Step 5 preflight5.py reused step04 preflight.disk(), which writes its result into the Step 4 folder; the Step 4 file was overwritten with the disk state at the start of Step 5. No earlier copy exists (untracked, never committed).",
+  "content_nature": "disk snapshot only (same schema: roles, unique filesystems, free bytes, foreign containers); no measurement, gate or methodology data",
+  "last_known_step4_values": "Step 4 run log: one filesystem /dev/nvme0n1p2, 364 GiB free at Step 4C start; STEP04_REPORT.md section 4 (~390.7 GB free at end)",
+  "fix": "preflight5.disk_roles() computes the same information without writing outside step05_cluster",
+  "protected_hashes_note": "Step 5 BEFORE hashes are taken after this incident; the file is therefore listed as changed relative to the Step 4 evidence"
+}

@@ -1,0 +1,304 @@
+{
+  "reference": {
+    "nested_hash": "2ba559c2e0f6ebee5c5a39c52c33c631a05b332783404e2f02dd655948333dee",
+    "nested_tags_sha256": "6924ebe976adb3904ceb1138267c768ec6d2c07b717de1382c5a9d910c0a6690",
+    "nested_tuples": 86400,
+    "source": "tsbs/v2_protocolo_v1/data/tsbs_cpu_only_cassandra_double.txt.gz"
+  },
+  "scales": {
+    "S0R": {
+      "NESTED_SCALE": "PASS",
+      "count_checks": {
+        "cells_per_host_2160": true,
+        "horizon": true,
+        "hosts": true,
+        "interval_600s": true,
+        "line_type_double": true,
+        "metric_cells": true,
+        "metrics": true,
+        "timestamps_216": true
+      },
+      "expected_metric_cells": 86400,
+      "hosts": 40,
+      "nested_entities": "host_0..host_39",
+      "nested_hash_match": true,
+      "nested_tags_match": true,
+      "profile": {
+        "cells_per_host": [
+          2160
+        ],
+        "hosts": 40,
+        "intervals_ns": [
+          600000000000
+        ],
+        "line_types": [
+          "series_double"
+        ],
+        "metric_cells": 86400,
+        "metrics": [
+          "usage_guest",
+          "usage_guest_nice",
+          "usage_idle",
+          "usage_iowait",
+          "usage_irq",
+          "usage_nice",
+          "usage_softirq",
+          "usage_steal",
+          "usage_system",
+          "usage_user"
+        ],
+        "nested_hash": "2ba559c2e0f6ebee5c5a39c52c33c631a05b332783404e2f02dd655948333dee",
+        "nested_tags_sha256": "6924ebe976adb3904ceb1138267c768ec6d2c07b717de1382c5a9d910c0a6690",
+        "nested_tuples": 86400,
+        "observations": 8640,
+        "timestamp_max": 1577965800000000000,
+        "timestamp_min": 1577836800000000000,
+        "timestamps": 216
+      },
+      "query_compatibility": {
+        "all_hosts_instances": 36,
+        "host_subset_instances": 60,
+        "instances_checked": 96,
+        "missing_hosts": [],
+        "note": "host-subset templates read only host_0..host_39 data (identical when NESTED_SCALE=PASS); ALL_HOSTS templates (double-groupby-*, high-cpu-all, lastpoint, groupby-orderby-limit) cover every host: work/result size grows with --scale by design",
+        "referenced_hosts_present": true,
+        "status": "PASS",
+        "windows_inside_horizon": true
+      },
+      "reproduces_frozen_double_file_content": true,
+      "reproduces_frozen_raw_generator_output": true,
+      "status": "VALIDATED"
+    },
+    "S1": {
+      "NESTED_SCALE": "FAIL",
+      "count_checks": {
+        "cells_per_host_2160": true,
+        "horizon": true,
+        "hosts": true,
+        "interval_600s": true,
+        "line_type_double": true,
+        "metric_cells": true,
+        "metrics": true,
+        "timestamps_216": true
+      },
+      "expected_metric_cells": 864000,
+      "hosts": 400,
+      "nested_divergence_diagnostic": {
+        "cause": "official tsbs_generate_data (cpu-only) ticks ALL hosts each epoch from the global math/rand stream (cpu_only_generate_data.go Next -> TickAll; devops/cpu.go distributions use rand.Float64); adding hosts changes the draws seen by host_0..host_39 after the first epoch. Upstream property; not corrected in Step 3 (would require a generator change or a different scale axis).",
+        "divergent_epochs": 215,
+        "epochs": 216,
+        "first_divergent_epoch_index": 1,
+        "first_epoch_identical": true,
+        "identical_pct": 4.744,
+        "identical_tuples": 4099,
+        "tuples": 86400
+      },
+      "nested_entities": "host_0..host_39",
+      "nested_hash_match": false,
+      "nested_tags_match": true,
+      "profile": {
+        "cells_per_host": [
+          2160
+        ],
+        "hosts": 400,
+        "intervals_ns": [
+          600000000000
+        ],
+        "line_types": [
+          "series_double"
+        ],
+        "metric_cells": 864000,
+        "metrics": [
+          "usage_guest",
+          "usage_guest_nice",
+          "usage_idle",
+          "usage_iowait",
+          "usage_irq",
+          "usage_nice",
+          "usage_softirq",
+          "usage_steal",
+          "usage_system",
+          "usage_user"
+        ],
+        "nested_hash": "2c0779249e1034382f72ed53b8fff50f1108cc63daa1b73e72125de69201da53",
+        "nested_tags_sha256": "6924ebe976adb3904ceb1138267c768ec6d2c07b717de1382c5a9d910c0a6690",
+        "nested_tuples": 86400,
+        "observations": 86400,
+        "timestamp_max": 1577965800000000000,
+        "timestamp_min": 1577836800000000000,
+        "timestamps": 216
+      },
+      "query_compatibility": {
+        "all_hosts_instances": 36,
+        "host_subset_instances": 60,
+        "instances_checked": 96,
+        "missing_hosts": [],
+        "note": "host-subset templates read only host_0..host_39 data (identical when NESTED_SCALE=PASS); ALL_HOSTS templates (double-groupby-*, high-cpu-all, lastpoint, groupby-orderby-limit) cover every host: work/result size grows with --scale by design",
+        "referenced_hosts_present": true,
+        "status": "PASS",
+        "windows_inside_horizon": true
+      },
+      "status": "VALIDATED"
+    },
+    "S2": {
+      "NESTED_SCALE": "FAIL",
+      "count_checks": {
+        "cells_per_host_2160": true,
+        "horizon": true,
+        "hosts": true,
+        "interval_600s": true,
+        "line_type_double": true,
+        "metric_cells": true,
+        "metrics": true,
+        "timestamps_216": true
+      },
+      "expected_metric_cells": 8640000,
+      "hosts": 4000,
+      "nested_divergence_diagnostic": {
+        "cause": "official tsbs_generate_data (cpu-only) ticks ALL hosts each epoch from the global math/rand stream (cpu_only_generate_data.go Next -> TickAll; devops/cpu.go distributions use rand.Float64); adding hosts changes the draws seen by host_0..host_39 after the first epoch. Upstream property; not corrected in Step 3 (would require a generator change or a different scale axis).",
+        "divergent_epochs": 215,
+        "epochs": 216,
+        "first_divergent_epoch_index": 1,
+        "first_epoch_identical": true,
+        "identical_pct": 4.59,
+        "identical_tuples": 3966,
+        "tuples": 86400
+      },
+      "nested_entities": "host_0..host_39",
+      "nested_hash_match": false,
+      "nested_tags_match": true,
+      "profile": {
+        "cells_per_host": [
+          2160
+        ],
+        "hosts": 4000,
+        "intervals_ns": [
+          600000000000
+        ],
+        "line_types": [
+          "series_double"
+        ],
+        "metric_cells": 8640000,
+        "metrics": [
+          "usage_guest",
+          "usage_guest_nice",
+          "usage_idle",
+          "usage_iowait",
+          "usage_irq",
+          "usage_nice",
+          "usage_softirq",
+          "usage_steal",
+          "usage_system",
+          "usage_user"
+        ],
+        "nested_hash": "8d099a0a9fb162bae1830dcf24239a5270a1466f48552bb44310d321e9ea61f4",
+        "nested_tags_sha256": "6924ebe976adb3904ceb1138267c768ec6d2c07b717de1382c5a9d910c0a6690",
+        "nested_tuples": 86400,
+        "observations": 864000,
+        "timestamp_max": 1577965800000000000,
+        "timestamp_min": 1577836800000000000,
+        "timestamps": 216
+      },
+      "query_compatibility": {
+        "all_hosts_instances": 36,
+        "host_subset_instances": 60,
+        "instances_checked": 96,
+        "missing_hosts": [],
+        "note": "host-subset templates read only host_0..host_39 data (identical when NESTED_SCALE=PASS); ALL_HOSTS templates (double-groupby-*, high-cpu-all, lastpoint, groupby-orderby-limit) cover every host: work/result size grows with --scale by design",
+        "referenced_hosts_present": true,
+        "status": "PASS",
+        "windows_inside_horizon": true
+      },
+      "status": "VALIDATED"
+    },
+    "S3": {
+      "NESTED_SCALE": "FAIL",
+      "count_checks": {
+        "cells_per_host_2160": true,
+        "horizon": true,
+        "hosts": true,
+        "interval_600s": true,
+        "line_type_double": true,
+        "metric_cells": true,
+        "metrics": true,
+        "timestamps_216": true
+      },
+      "expected_metric_cells": 86400000,
+      "hosts": 40000,
+      "nested_divergence_diagnostic": {
+        "cause": "official tsbs_generate_data (cpu-only) ticks ALL hosts each epoch from the global math/rand stream (cpu_only_generate_data.go Next -> TickAll; devops/cpu.go distributions use rand.Float64); adding hosts changes the draws seen by host_0..host_39 after the first epoch. Upstream property; not corrected in Step 3 (would require a generator change or a different scale axis).",
+        "divergent_epochs": 215,
+        "epochs": 216,
+        "first_divergent_epoch_index": 1,
+        "first_epoch_identical": true,
+        "identical_pct": 4.72,
+        "identical_tuples": 4078,
+        "tuples": 86400
+      },
+      "nested_entities": "host_0..host_39",
+      "nested_hash_match": false,
+      "nested_tags_match": true,
+      "profile": {
+        "cells_per_host": [
+          2160
+        ],
+        "hosts": 40000,
+        "intervals_ns": [
+          600000000000
+        ],
+        "line_types": [
+          "series_double"
+        ],
+        "metric_cells": 86400000,
+        "metrics": [
+          "usage_guest",
+          "usage_guest_nice",
+          "usage_idle",
+          "usage_iowait",
+          "usage_irq",
+          "usage_nice",
+          "usage_softirq",
+          "usage_steal",
+          "usage_system",
+          "usage_user"
+        ],
+        "nested_hash": "71f4f3c8a12e7cdee6070f5bdabd2790983ff6bf6c9d213d653353e342354781",
+        "nested_tags_sha256": "6924ebe976adb3904ceb1138267c768ec6d2c07b717de1382c5a9d910c0a6690",
+        "nested_tuples": 86400,
+        "observations": 8640000,
+        "timestamp_max": 1577965800000000000,
+        "timestamp_min": 1577836800000000000,
+        "timestamps": 216
+      },
+      "query_compatibility": {
+        "all_hosts_instances": 36,
+        "host_subset_instances": 60,
+        "instances_checked": 96,
+        "missing_hosts": [],
+        "note": "host-subset templates read only host_0..host_39 data (identical when NESTED_SCALE=PASS); ALL_HOSTS templates (double-groupby-*, high-cpu-all, lastpoint, groupby-orderby-limit) cover every host: work/result size grows with --scale by design",
+        "referenced_hosts_present": true,
+        "status": "PASS",
+        "windows_inside_horizon": true
+      },
+      "status": "VALIDATED"
+    }
+  },
+  "template_scope": {
+    "Q01": "HOST_SUBSET_1",
+    "Q02": "HOST_SUBSET_1",
+    "Q03": "HOST_SUBSET_8",
+    "Q04": "HOST_SUBSET_1",
+    "Q05": "HOST_SUBSET_1",
+    "Q06": "HOST_SUBSET_8",
+    "Q07": "HOST_SUBSET_1",
+    "Q08": "HOST_SUBSET_8",
+    "Q09": "HOST_SUBSET_32",
+    "Q10": "ALL_HOSTS",
+    "Q11": "ALL_HOSTS",
+    "Q12": "ALL_HOSTS",
+    "Q13": "HOST_SUBSET_1",
+    "Q14": "ALL_HOSTS",
+    "Q15": "ALL_HOSTS",
+    "Q16": "ALL_HOSTS"
+  }
+}

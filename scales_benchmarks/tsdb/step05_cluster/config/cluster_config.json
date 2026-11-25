@@ -1,0 +1,22 @@
+{
+  "campaign_label": "sl_scales_tsdb_rf3",
+  "cluster_name": "sl_scales_tsdb_rf3",
+  "image": "cassandra@sha256:25f6a4d5c258fa7295cb4f4ccd7d94a21e565a1040ba1c205455fc11ff8041fc",
+  "expected_release_version": "4.1.12",
+  "network": {"name": "sl_scales_tsdb_rf3_net", "subnet": "172.31.250.0/24", "gateway": "172.31.250.1"},
+  "datacenter": "dc1",
+  "rack": "rack1",
+  "snitch": "GossipingPropertyFileSnitch",
+  "replication": {"class": "NetworkTopologyStrategy", "dc1": 3},
+  "consistency": {"read": "LOCAL_QUORUM", "write": "LOCAL_QUORUM"},
+  "nodes": [
+    {"name": "sl_scales_tsdb_rf3_n1", "ip": "172.31.250.11", "cpuset": "0-3", "memory": "6g", "heap": "2G", "heap_newsize": "400M", "volume": "sl_scales_tsdb_rf3_n1_data", "seed": true},
+    {"name": "sl_scales_tsdb_rf3_n2", "ip": "172.31.250.12", "cpuset": "4-7", "memory": "6g", "heap": "2G", "heap_newsize": "400M", "volume": "sl_scales_tsdb_rf3_n2_data", "seed": false},
+    {"name": "sl_scales_tsdb_rf3_n3", "ip": "172.31.250.13", "cpuset": "12-15", "memory": "6g", "heap": "2G", "heap_newsize": "400M", "volume": "sl_scales_tsdb_rf3_n3_data", "seed": false}
+  ],
+  "native_port": 9042,
+  "client_cpu_affinity": [8, 9, 10, 11],
+  "monitoring_cpu_affinity": [22, 23],
+  "environment_class": "SINGLE_HOST_MULTI_CONTAINER",
+  "future_independent_hosts_template": "config/multihost_template.md"
+}

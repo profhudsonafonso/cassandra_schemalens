@@ -1,0 +1,24 @@
+{
+  "iot": {
+    "command_attempted": [
+      "curl .../iotdb-session/2.0.11-260701-SNAPSHOT/maven-metadata.xml -> 404",
+      "docker images | grep iotdb -> none"
+    ],
+    "internal_evidence": "Cassandra deployments vs source_oracle (INTERNAL_ORACLE) - reported separately; NOT independent upstream validation",
+    "missing_resource": "iotdb-session 2.0.11-260701-SNAPSHOT (frozen dependency) and an IoTDB 2.0 server",
+    "next_executable_command": "mvn -pl iotdb-2.0 -am -Diotdb.version=2.0.12 package && docker run -d --name sl_s4_iotdb apache/iotdb:2.0.12-standalone",
+    "reason": "frozen upstream iot-benchmark 62e0dc10 builds its IoTDB 2.0 client (module iotdb-2.0) against iotdb-session 2.0.11-260701-SNAPSHOT, which is not published any more (HTTP 404 on repository.apache.org snapshots); no local apache/iotdb image; module never compiled. Reproducing the native SQL would require substituting a released 2.0.x client/server (a declared version deviation), pulling an IoTDB image and a JSON->Query bridge. Decision (user, Step 4): record BLOCKED.",
+    "status": "BLOCKED_UPSTREAM_SEMANTIC_VALIDATION",
+    "upstream_equivalence_verified": false
+  },
+  "tpcx": {
+    "official_kit_used": false,
+    "oracle": "INDEPENDENT_ORACLE (narrow-slice regeneration)",
+    "status": "RESEARCH_ADAPTATION_NOT_TPCX_COMPLIANT"
+  },
+  "tsbs": {
+    "official_query_generator_used": false,
+    "oracle": "INDEPENDENT_ORACLE (tsbs_v1/oracle.py)",
+    "status": "OFFICIAL_DATA_GENERATOR_DERIVED_NESTED_SUBSETS + FROZEN_PROJECT_QUERY_INSTANCES"
+  }
+}

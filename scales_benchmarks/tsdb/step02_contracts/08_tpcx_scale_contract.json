@@ -1,0 +1,116 @@
+{
+  "benchmark": "tpcx_iot",
+  "campaign_definition": "original V3 HBench + same workload classes + larger data; Stage 7/8 are NOT rerun",
+  "campaign_type": "FROZEN_SELECTION_ROBUSTNESS",
+  "candidate_space": {
+    "complete_deployments": 9,
+    "enumerated": 9,
+    "sha256": "8bebeeb2687c6cbad523228ee89d3bac8d62aab5b6423bc3f6c222df383b0652",
+    "source": "tpcx_iot/v3_unified/prebenchmark/06_complete_deployments.json"
+  },
+  "contract_version": "SCALE_CONTRACT_V1",
+  "created_utc": "2026-11-19T03:25:40.859098+00:00",
+  "datasets_generated_for_S1_S3": false,
+  "fixed_sensors_per_station": 3,
+  "fixed_tick_ms": 1000,
+  "fixed_time_steps": 630,
+  "formula": "events = stations x 3 sensors x 630 steps",
+  "freeze_file": {
+    "sha256": "76849be4793f562f0fff585dec183f237a09e42b72065c2dd7cf8fb3416ca834",
+    "source": "tpcx_iot/v3_unified/prebenchmark/FROZEN.sha256"
+  },
+  "frozen_hbench": {
+    "ids": [
+      "h_119222012d4e",
+      "h_3f1449e05468"
+    ],
+    "sha256": "f9a3e368865239dc27b9c0434d33cf033137463455e1fe71c94b0036ad1618bd",
+    "size": 2,
+    "source": "tpcx_iot/v3_unified/prebenchmark/09_hbench_v3.json"
+  },
+  "frozen_query_classes": [
+    "Q_INGEST",
+    "Q_READ_2_WINDOWS"
+  ],
+  "future_topology_documented_only": {
+    "implemented": false,
+    "optional": "6 nodes, RF=3",
+    "primary": "3 nodes, RF=3"
+  },
+  "not_in_this_campaign": [
+    "200 sensor types (separate upstream-fidelity experiment)",
+    "official TPCx-IoT kit",
+    "Q_READ_AVG/COUNT/MIN/MAX"
+  ],
+  "oracle": {
+    "bound": "at most 15 001 steps per window",
+    "method": "stage91.experiment.expected_rows_from_watermark",
+    "type": "INDEPENDENT_ORACLE (regenerates events for the probe windows; no plans, no tables)"
+  },
+  "out_of_scope": "SCALE_AWARE_RESELECTION (re-running Stage 7/8 at each scale) is a separate, future study",
+  "padding_bytes": 900,
+  "performance_measurement": false,
+  "probe_scheduling_policy": {
+    "function": "stage91.experiment.schedule_by_step",
+    "note": "each probe reads one sensor over the COMPLETE station roster, so rows returned per read grow linearly with stations (2 stations: 22 rows)",
+    "reads": 120,
+    "replayed_identically_in_every_repetition": true,
+    "rule": "read j is issued after committed bench step max(0, (j+1)*bench_steps//reads - 1); sensor = sensor_{j mod sensors}",
+    "same_120_probes_at_every_scale": true
+  },
+  "query_contract": "06_tpcx_query_contract.json",
+  "read_window_semantics": {
+    "historical_window": "ends gap ms before recent.start, gap = sha256(f\"{index}:{step}:lookback\") mod (min(1 795 000, recent.start - BASE - 5 000) + 1)",
+    "history_horizon_ms": 1800000,
+    "parameters": [
+      "sensor_name",
+      "recent window (closed)",
+      "historical window (closed)"
+    ],
+    "probe_gap_ms_min_max": [
+      972,
+      527720
+    ],
+    "recent_window": "[watermark - 5 s, watermark]",
+    "station_scope": "complete station roster (sensor-name-only predicate over every station)",
+    "unique_probes_per_execution": 120,
+    "window_bounds": "inclusive (ClosedWindow)",
+    "window_width_ms": 5000
+  },
+  "s0_reproduces_current_dataset": {
+    "events_function_count": 3780,
+    "expected": 3780,
+    "note": "counts from the frozen in-memory generator (S1 with padding 0 for memory; padding does not change counts); nothing persisted",
+    "s1_events_function_count": 37800
+  },
+  "scale_axis": "stations",
+  "scale_naming": "S0/S1/S2/S3 != V20/V60: calibration points only; V20/V60 will be derived later from observed Cassandra storage usage",
+  "scales": {
+    "TPCX-S0": {
+      "events": 3780,
+      "generator_supported": true,
+      "logical_entities": 6,
+      "stations": 2
+    },
+    "TPCX-S1": {
+      "events": 37800,
+      "generator_supported": true,
+      "logical_entities": 60,
+      "stations": 20
+    },
+    "TPCX-S2": {
+      "events": 378000,
+      "generator_supported": true,
+      "logical_entities": 600,
+      "stations": 200
+    },
+    "TPCX-S3": {
+      "blocking_note": "frozen generator guard 1 <= stations <= 500 (stage9.experiment.events, stage91.cli); S3 needs an explicit later decision (e.g. a sharded generation wrapper); the frozen code is not modified in Step 2",
+      "events": 3780000,
+      "generator_supported": false,
+      "logical_entities": 6000,
+      "stations": 2000
+    }
+  },
+  "stage7_reselection": false
+}

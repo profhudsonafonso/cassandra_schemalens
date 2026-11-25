@@ -1,0 +1,49 @@
+benchmark,deployment_id,v3_deployment_id,tables,families,viable_in_v3,in_hbench_v2,in_hbench_v3,measured_v2,measured_v3,baseline,A/A,correctness_passed,raw_measurement_exists,note
+iot,BASELINE_ORIGINAL,,BASELINE_ORIGINAL,BASELINE,False,False,False,True,NOT_IN_V3_SPACE,True,False,True,True,
+iot,BASELINE_Q8_OPTIMIZED,,BASELINE_Q8_OPTIMIZED,BASELINE,False,False,False,True,NOT_IN_V3_SPACE,True,False,True,True,member of V2 noise-floor pair(s) of DDL-identical deployments: R3H_38939db96444/BASELINE_Q8_OPTIMIZED
+iot,R3H_38939db96444,V3IOT_ts2_iot_wide_unbucketed,ts2_iot_wide_unbucketed,TS2,True,True,True,True,REUSED_V2,False,False,True,True,"member of V2 noise-floor pair(s) of DDL-identical deployments: R3H_0cb71e472e90/R3H_38939db96444, R3H_38939db96444/BASELINE_Q8_OPTIMIZED"
+iot,R3H_0cb71e472e90,,ts2_iot_wide_unbucketed+ts4_iot_latest,TS2+TS4,False,False,False,True,NOT_IN_V3_SPACE,False,False,True,True,excluded in V3 by D-V3-007 (TS4 serves no chosen route); member of V2 noise-floor pair(s) of DDL-identical deployments: R3H_0cb71e472e90/R3H_38939db96444
+iot,R3H_934e5af2474c,V3IOT_ts0_iot_raw,ts0_iot_raw,TS0,True,True,False,True,REUSED_V2,False,False,True,True,
+iot,R3H_99b27982cb5a,,ts0_iot_raw+ts4_iot_latest,TS0+TS4,False,False,False,True,NOT_IN_V3_SPACE,False,False,True,True,excluded in V3 by D-V3-007 (TS4 serves no chosen route)
+iot,R3H_d2ea1974de53,V3IOT_ts2_iot_wide,ts2_iot_wide,TS2,True,True,False,True,REUSED_V2,False,False,True,True,member of V2 noise-floor pair(s) of DDL-identical deployments: R3H_69bc46506e7b/R3H_d2ea1974de53
+iot,R3H_69bc46506e7b,,ts2_iot_wide+ts4_iot_latest,TS2+TS4,False,False,False,True,NOT_IN_V3_SPACE,False,False,True,True,excluded in V3 by D-V3-007 (TS4 serves no chosen route); member of V2 noise-floor pair(s) of DDL-identical deployments: R3H_69bc46506e7b/R3H_d2ea1974de53
+tpcx_iot,h_119222012d4e,h_119222012d4e,ts0_series_raw,TS0,True,True,True,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_3f1449e05468,h_3f1449e05468,ts0_series_raw+ts3_sensor_3600s,TS0+TS3,True,True,True,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_6745757bf865,h_6745757bf865,ts1_series_3600s+ts3_sensor_3600s,TS1+TS3,True,True,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_aba788b8e7b7,h_aba788b8e7b7,ts1_series_3600s,TS1,True,True,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_977291c72920,h_977291c72920,ts0_series_raw+ts3_sensor_60s,TS0+TS3,True,False,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_6276d5b68197,h_6276d5b68197,ts1_series_3600s+ts3_sensor_60s,TS1+TS3,True,False,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_bdd6bbdce69f,h_bdd6bbdce69f,ts1_series_60s+ts3_sensor_3600s,TS1+TS3,True,False,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_b4bea9150d2e,h_b4bea9150d2e,ts1_series_60s,TS1,True,False,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,h_a9983e2318a9,h_a9983e2318a9,ts1_series_60s+ts3_sensor_60s,TS1+TS3,True,True,False,True,REUSED_V2,False,False,True,True,
+tpcx_iot,b_tpcx_logical_raw,,b_tpcx_logical_raw,BASELINE,False,False,False,True,n/a,True,False,True,True,
+tpcx_iot,h_119222012d4e_aa,,ts0_series_raw,TS0,False,False,False,True,n/a,False,True,True,True,
+tpcx_iot,b_tpcx_logical_raw_aa,,b_tpcx_logical_raw,BASELINE,False,False,False,True,n/a,True,True,True,True,
+tsbs,H_b232019d3428,V3TSBS_ts0metricraw+ts5globalmaxminute+ts6hourhostdimension,ts0_metric_raw+ts5_global_max_minute+ts6_hour_host_dimension,TS0+TS5+TS6,True,True,True,True,True,False,False,True,True,V2 variants with same tables: H_69cc46e6ed43
+tsbs,H_a3de37f3ff0e,V3TSBS_ts0metricraw+ts6hourhostdimension,ts0_metric_raw+ts6_hour_host_dimension,TS0+TS6,True,True,True,True,True,False,False,True,True,V2 variants with same tables: H_b6f44ac379f4
+tsbs,H_86ec1f5bf644,V3TSBS_ts0metricraw+ts5globalmaxminute+ts5maxbyhosthour+ts6hourhostdimension,ts0_metric_raw+ts5_global_max_minute+ts5_max_by_host_hour+ts6_hour_host_dimension,TS0+TS5+TS6,True,True,True,True,True,False,False,True,True,V2 variants with same tables: H_e08177e1a2a8
+tsbs,H_b9a08f03123b,V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts6hourhostdimension,ts0_metric_raw+ts2_wide_bucket_1d+ts5_global_max_minute+ts6_hour_host_dimension,TS0+TS2+TS5+TS6,True,True,True,True,True,False,False,True,True,V2 variants with same tables: H_077824c77c40
+tsbs,H_4829284e27af,V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts5maxbyhosthour+ts6hourhostdimension,ts0_metric_raw+ts2_wide_bucket_1d+ts5_global_max_minute+ts5_max_by_host_hour+ts6_hour_host_dimension,TS0+TS2+TS5+TS6,True,True,True,True,True,False,False,True,True,V2 variants with same tables: H_ea367cb023b3
+tsbs,H_0a0a84ccc292,V3TSBS_ts0metricraw+ts2widebucket1d+ts5sumcountbyhosthour,ts0_metric_raw+ts2_wide_bucket_1d+ts5_sum_count_by_host_hour,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_0c3c75e05741,V3TSBS_ts0metricraw+ts2widebucket1d+ts5maxbyhosthour+ts6hourhostdimension,ts0_metric_raw+ts2_wide_bucket_1d+ts5_max_by_host_hour+ts6_hour_host_dimension,TS0+TS2+TS5+TS6,True,False,False,False,True,False,False,True,True,
+tsbs,H_16b788b7a733,V3TSBS_ts0metricraw+ts2widebucket1d+ts6hourhostdimension,ts0_metric_raw+ts2_wide_bucket_1d+ts6_hour_host_dimension,TS0+TS2+TS6,True,False,False,False,True,False,False,True,True,
+tsbs,H_182ac0f128a8,V3TSBS_ts0metricraw+ts5globalmaxminute,ts0_metric_raw+ts5_global_max_minute,TS0+TS5,True,False,False,True,True,False,False,True,True,V2 variants with same tables: H_831bb1a8c5cd
+tsbs,H_1920a5c1aa7a,V3TSBS_ts0metricraw+ts5maxbyhosthour+ts6hourhostdimension,ts0_metric_raw+ts5_max_by_host_hour+ts6_hour_host_dimension,TS0+TS5+TS6,True,False,False,True,True,False,False,True,True,V2 variants with same tables: H_7cf22eeb5c25
+tsbs,H_36e89f0d48f7,V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute,ts0_metric_raw+ts2_wide_bucket_1d+ts5_global_max_minute,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_475bc6375f77,V3TSBS_ts0metricraw+ts5globalmaxminute+ts5maxbyhosthour,ts0_metric_raw+ts5_global_max_minute+ts5_max_by_host_hour,TS0+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_476d7d568dda,V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts5maxbyhosthour,ts0_metric_raw+ts2_wide_bucket_1d+ts5_global_max_minute+ts5_max_by_host_hour,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_4853a3699d99,V3TSBS_ts0metricraw+ts5maxbyhosthour,ts0_metric_raw+ts5_max_by_host_hour,TS0+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_4bca45239282,V3TSBS_ts0metricraw+ts5sumcountbyhosthour,ts0_metric_raw+ts5_sum_count_by_host_hour,TS0+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_4c07db3d50ba,V3TSBS_ts0metricraw,ts0_metric_raw,TS0,True,True,False,True,True,False,False,True,True,"V2 variants with same tables: H_df2016403111,H_f2dabbed8f70"
+tsbs,H_4fcba41a497a,V3TSBS_ts0metricraw+ts5globalmaxminute+ts5maxbyhosthour+ts5sumcountbyhosthour,ts0_metric_raw+ts5_global_max_minute+ts5_max_by_host_hour+ts5_sum_count_by_host_hour,TS0+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_640a8a048068,V3TSBS_ts0metricraw+ts2widebucket1d+ts5maxbyhosthour,ts0_metric_raw+ts2_wide_bucket_1d+ts5_max_by_host_hour,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_670b292f8a09,V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts5maxbyhosthour+ts5sumcountbyhosthour,ts0_metric_raw+ts2_wide_bucket_1d+ts5_global_max_minute+ts5_max_by_host_hour+ts5_sum_count_by_host_hour,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_9adc206d7a27,V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts5sumcountbyhosthour,ts0_metric_raw+ts2_wide_bucket_1d+ts5_global_max_minute+ts5_sum_count_by_host_hour,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_a0e61f42ad5b,V3TSBS_ts0metricraw+ts5globalmaxminute+ts5sumcountbyhosthour,ts0_metric_raw+ts5_global_max_minute+ts5_sum_count_by_host_hour,TS0+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_c323ce593137,V3TSBS_ts0metricraw+ts2widebucket1d+ts5maxbyhosthour+ts5sumcountbyhosthour,ts0_metric_raw+ts2_wide_bucket_1d+ts5_max_by_host_hour+ts5_sum_count_by_host_hour,TS0+TS2+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,H_d0b3e35f8e02,V3TSBS_ts0metricraw+ts2widebucket1d,ts0_metric_raw+ts2_wide_bucket_1d,TS0+TS2,True,True,False,True,True,False,False,True,True,V2 variants with same tables: H_815d3cd1f0cb
+tsbs,H_d87bf4b15cf9,V3TSBS_ts0metricraw+ts5maxbyhosthour+ts5sumcountbyhosthour,ts0_metric_raw+ts5_max_by_host_hour+ts5_sum_count_by_host_hour,TS0+TS5,True,False,False,False,True,False,False,True,True,
+tsbs,B_tsbs_series_bigint,,series_bigint,BASELINE,False,False,False,True,True,True,False,True,True,
+tsbs,H_b232019d3428_aa,V3TSBS_ts0metricraw+ts5globalmaxminute+ts6hourhostdimension,ts0_metric_raw+ts5_global_max_minute+ts6_hour_host_dimension,TS0+TS5+TS6,True,True,True,True,True,False,True,True,True,V2 variants with same tables: H_69cc46e6ed43
+tsbs,H_df2016403111,,ts0_metric_raw,TS0,False,True,False,True,False,False,False,True,True,V2 profile conservative (V3 has no profiles: per-instance runtime guard instead)
+tsbs,H_815d3cd1f0cb,,ts0_metric_raw+ts2_wide_bucket_1d,TS0+TS2,False,True,False,True,False,False,False,True,True,V2 profile conservative (V3 has no profiles: per-instance runtime guard instead)

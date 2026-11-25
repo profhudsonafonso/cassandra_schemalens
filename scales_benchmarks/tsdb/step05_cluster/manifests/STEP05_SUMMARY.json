@@ -1,0 +1,49 @@
+{
+  "branch": "experiment/scales-tsdb-stepwise",
+  "cluster_state_at_end": "three nodes stopped (docker stop), containers and volumes kept; no cleanup executed",
+  "created_utc": "2026-11-25T05:54:51.626997+00:00",
+  "decision_stability_rate": {
+    "iot": 1.0,
+    "tpcx": 1.0,
+    "tsbs_aligned": 1.0,
+    "tsbs_natural": 1.0
+  },
+  "decision_stability_rate_criteria": [
+    "top1_strict",
+    "top1_within_noise",
+    "top3",
+    "near_best_5pct"
+  ],
+  "environment_class": "SINGLE_HOST_MULTI_CONTAINER",
+  "gates": {
+    "5A_disk": "PASS",
+    "5A_hardware": "READY",
+    "5B_cluster_validation": "PASS",
+    "5C_correctness": {
+      "iot": "PASS",
+      "tpcx": "PASS",
+      "tsbs": "PASS"
+    },
+    "5C_replication": "PASS",
+    "5C_resilience_smoke_optional": "PASS",
+    "5D_benchmarks": {
+      "iot": "COMPLETE 5/5 first attempt",
+      "tpcx": "COMPLETE 60/60 runs guard-passed",
+      "tsbs": "COMPLETE 5/5 first attempt"
+    },
+    "5D_protocol_frozen_before_latency": true,
+    "5E_analysis": "COMPLETE",
+    "protected_hashes_identical": true,
+    "tests": {
+      "step01": "11/12 (test_step01 live-docker assertion fails because the campaign RF3 containers now exist; protected file not edited)",
+      "step05": "13/13 (7 unit/static + 6 integration on live evidence)",
+      "steps02_04": "42/42"
+    }
+  },
+  "git_head": "d1f08478b52a82b5a7fa088ff990c9a845a02a6b",
+  "not_executed_requires_authorization": [
+    "3-node RF1 control",
+    "TSBS historical population sensitivity repeat"
+  ],
+  "step": 5
+}

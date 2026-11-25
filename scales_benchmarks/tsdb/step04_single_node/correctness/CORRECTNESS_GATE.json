@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-11-24T18:36:31.971501+00:00",
+  "iot": {
+    "checked": 1374,
+    "expected_checks": 1374,
+    "failures": 0,
+    "gate": "PASS",
+    "gate_definition": "every (deployment, instance) answer from live Cassandra equals the INTERNAL source oracle (upstream validation BLOCKED, declared)"
+  },
+  "policy": "only benchmarks with gate=PASS may enter Step 4C; incorrect responses never enter performance comparisons",
+  "tpcx": {
+    "checked": 1200,
+    "expected_checks": 1200,
+    "failures": 0,
+    "gate": "PASS",
+    "gate_definition": "every frozen route x probe equals the independent oracle offline; live reads re-checked at runtime"
+  },
+  "tsbs": {
+    "checked": 2496,
+    "expected_checks": 2496,
+    "failures": 0,
+    "gate": "PASS",
+    "gate_definition": "every V3 route x instance on S0-NESTED equals the independent oracle; baseline checked at runtime"
+  }
+}

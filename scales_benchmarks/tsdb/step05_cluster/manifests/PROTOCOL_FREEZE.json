@@ -1,0 +1,113 @@
+{
+  "cache_limitation": "the OS page cache is not dropped between repetitions (same as Step 4); three nodes share one host page cache",
+  "cluster": {
+    "image": "cassandra@sha256:25f6a4d5c258fa7295cb4f4ccd7d94a21e565a1040ba1c205455fc11ff8041fc",
+    "nodes": [
+      {
+        "cpuset": "0-3",
+        "heap": "2G",
+        "ip": "172.31.250.11",
+        "memory": "6g",
+        "name": "sl_scales_tsdb_rf3_n1"
+      },
+      {
+        "cpuset": "4-7",
+        "heap": "2G",
+        "ip": "172.31.250.12",
+        "memory": "6g",
+        "name": "sl_scales_tsdb_rf3_n2"
+      },
+      {
+        "cpuset": "12-15",
+        "heap": "2G",
+        "ip": "172.31.250.13",
+        "memory": "6g",
+        "name": "sl_scales_tsdb_rf3_n3"
+      }
+    ]
+  },
+  "code_sha256": {
+    "scales_benchmarks/tsdb/step04_single_node/benchmark/run_iot.py": "bb6226f808b2181855c381e91a76dd5abdae685423d58186bbcb09254f14ab38",
+    "scales_benchmarks/tsdb/step04_single_node/benchmark/run_tpcx.py": "c53290b82693a6c26d866470f4fed0051452d0d7ebbbffc911bfc0feea93ecf5",
+    "scales_benchmarks/tsdb/step04_single_node/benchmark/run_tsbs.py": "85689bb1ffb45c54061f4f4cb88b84694cf63d2fb2f5e4b147a6e044e3b71260",
+    "scales_benchmarks/tsdb/step04_single_node/common_s4.py": "3e72594c34c15cb0bd14a07f13cae2a841bd0656a0cfe2126e46cd2a1a9045ad",
+    "scales_benchmarks/tsdb/step04_single_node/tsbs_instances.py": "f776bc178d5ff532ef7562ab866ba70a36f295933085a160e929b590675299cc",
+    "scales_benchmarks/tsdb/step05_cluster/cluster/cluster_ctl.py": "d9ffce54e9cc0c3ca648ac73289b0f86f113fbb3daa4eaf1b22f469d9a75e8af",
+    "scales_benchmarks/tsdb/step05_cluster/cluster_env.py": "c88866bbb24efff6f0346216190e960ca356b5975a54001dac9fdf54178d0eac",
+    "scales_benchmarks/tsdb/step05_cluster/config/cluster_config.json": "a4edc5d837ac0fc6c95e917481809804b66611b30ca064e2b3eab2b0fad9f6c5",
+    "scales_benchmarks/tsdb/step05_cluster/run5.py": "9a8a48be72bd5e87454334fe541364d64b86a700b58462cf2d2c6f06211b576b",
+    "scales_benchmarks/tsdb/step05_cluster/telemetry.py": "83226fe62ce2d84fa96cc9522b182e1aa06a34d387c2c69b0adc90e07b58c099"
+  },
+  "comparison_sets": {
+    "iot": "3 V3 viable + 2 references + A/A (Step 4 identities)",
+    "tpcx": "9 V3 viable + logical baseline + 2 A/A",
+    "tsbs": "24 V3 viable + series_bigint + A/A, on S0-NESTED"
+  },
+  "created_utc": "2026-11-25T00:53:32.705451+00:00",
+  "differences_vs_step4": {
+    "cold_restart": "nodetool drain on every node -> docker stop -t 60 all nodes -> start seed n1 -> start n2,n3 -> wait all UN in every view, native transport on all, single schema version (cluster_ctl.cold_restart)",
+    "consistency": "LOCAL_QUORUM read/write (unchanged policy; now 2 of 3 replicas)",
+    "driver": "contact points = 3 node IPs; TokenAwarePolicy(DCAwareRoundRobinPolicy(dc1)); same client process/threads/concurrency as Step 4",
+    "flush_and_gates": "nodetool flush / compaction wait / flush gate executed on every node; isolation guard per node",
+    "outputs": "new paths under step05_cluster (no Step 4 output is touched)",
+    "storage_capture": "tablestats and du per node (aggregate = sum over replicas)",
+    "telemetry": "separate process on CPUs 22-23, 15 s samples (docker stats, CQL system_views), nodetool info/tpstats every 300 s",
+    "topology": "3 nodes (single host, SINGLE_HOST_MULTI_CONTAINER), NetworkTopologyStrategy dc1:3 (RF3) instead of 1 node SimpleStrategy RF1"
+  },
+  "execution_order": "one benchmark at a time: iot -> tpcx -> tsbs",
+  "inherits": {
+    "file": "scales_benchmarks/tsdb/step04_single_node/manifests/PROTOCOL_FREEZE.json",
+    "iot": {
+      "container": "sl_s4_iot_s0_bench",
+      "decision_metric": "uniform-class workload mean = mean of the 12 class means (class mean = mean over the class instances); pooled-instance mean reported as diagnostic; Q1 with/without Q1_I00 as sensitivity",
+      "deployments": 6,
+      "expected_operations_per_repetition": 96180,
+      "expected_timed_operations_total": 412200,
+      "instances": 229,
+      "measurement_seed_base": 20261124,
+      "port": 9181,
+      "repetitions": 5,
+      "rounds_decision": "NO ADJUSTMENT: the V2 protocol (10 warm-ups + 60 rounds) is applied PER INSTANCE; estimated ~10 min/repetition from the V2 mean execution time (6.1 ms); decided before observing any Step 4 latency",
+      "timed_rounds_per_instance_variant": 60,
+      "warmup_per_instance_variant": 10
+    },
+    "sha256": "3638afc9b65bf1180ff088b94e75195fa4361b192e4d54bb71da60943941b3bc",
+    "tpcx": {
+      "container": "sl_s4_tpcx_s0",
+      "measurement_seed_base": 20261125,
+      "port": 9182,
+      "repetitions": 5,
+      "run_tag": "a40c11",
+      "state_isolation": "fresh keyspace per (repetition, variant, attempt)",
+      "variants": "the 12 V2 variants (9 V3-viable deployments + logical baseline + 2 A/A replicas)",
+      "workload": "unchanged frozen WORKLOAD (2 x 3 sensors, 130 + 500 steps, 120 reads, 2 read threads, watermark semantics)"
+    },
+    "tsbs": {
+      "container": "sl_s4_tsbs_nested",
+      "decision_cohort": "natural (primary); aligned reported as separate condition",
+      "deviation": "TSBS declared deviation of V2/V3 kept (2 warm-ups + 12 rounds per repetition)",
+      "measurement_seed_base": 20261126,
+      "port": 9183,
+      "repetitions": 5,
+      "rounds": 12,
+      "run_tag": "4c5e01",
+      "variants": "the 26 V3 variants (24 V3-viable + series_bigint baseline + A/A of rank 1)",
+      "warmup": 2
+    }
+  },
+  "status": "FROZEN_BEFORE_ANY_RF3_LATENCY",
+  "unchanged": [
+    "5 repetitions",
+    "warm-up counts",
+    "measured rounds",
+    "query schedules and seeds",
+    "counterbalanced order",
+    "uniform IoT class weighting",
+    "TSBS natural cohort as decision cohort",
+    "TPCx concurrent ingestion and 2 read threads",
+    "oracle checks of every timed response",
+    "A/A controls",
+    "bootstrap (B=2000)",
+    "compaction policy (Cassandra default, not disabled)"
+  ]
+}

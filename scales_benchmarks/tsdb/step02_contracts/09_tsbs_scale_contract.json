@@ -1,0 +1,134 @@
+{
+  "benchmark": "tsbs",
+  "campaign_definition": "original V3 HBench + same workload classes + larger data; Stage 7/8 are NOT rerun",
+  "campaign_type": "FROZEN_SELECTION_ROBUSTNESS",
+  "candidate_space": {
+    "complete_deployments": 24,
+    "enumerated": 256,
+    "sha256": "21d93067eb8950359372dd6d73874866c5f022e16899a30f2b283966d1dfb181",
+    "source": "tsbs/v3_unified/prebenchmark/06_complete_deployments.json"
+  },
+  "contract_version": "SCALE_CONTRACT_V1",
+  "created_utc": "2026-11-19T03:25:40.895482+00:00",
+  "datasets_generated_for_S1_S3": false,
+  "fixed_duration": {
+    "end": "2020-01-02T12:00:00Z",
+    "hours": 36.0,
+    "start": "2020-01-01T00:00:00Z"
+  },
+  "fixed_interval": "600s",
+  "fixed_metrics": [
+    "usage_user",
+    "usage_system",
+    "usage_idle",
+    "usage_nice",
+    "usage_iowait",
+    "usage_irq",
+    "usage_softirq",
+    "usage_steal",
+    "usage_guest",
+    "usage_guest_nice"
+  ],
+  "formula": "observations = hosts x points_per_host; metric_cells = observations x 10 cpu metrics",
+  "freeze_file": {
+    "sha256": "9e2a7929664b30e46e6ff4818d32df74a1069fecde4c503df06809def8a25ef0",
+    "source": "tsbs/v3_unified/prebenchmark/FROZEN.sha256"
+  },
+  "frozen_hbench": {
+    "ids": [
+      "V3TSBS_ts0metricraw+ts5globalmaxminute+ts6hourhostdimension",
+      "V3TSBS_ts0metricraw+ts6hourhostdimension",
+      "V3TSBS_ts0metricraw+ts5globalmaxminute+ts5maxbyhosthour+ts6hourhostdimension",
+      "V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts6hourhostdimension",
+      "V3TSBS_ts0metricraw+ts2widebucket1d+ts5globalmaxminute+ts5maxbyhosthour+ts6hourhostdimension"
+    ],
+    "sha256": "26d7b88243e89db4a430c1eeb345602c63d306eb8b179a53087fc9a96668679a",
+    "size": 5,
+    "source": "tsbs/v3_unified/prebenchmark/09_hbench_v3.json"
+  },
+  "frozen_templates": [
+    "single-groupby-1-1-1",
+    "single-groupby-1-1-12",
+    "single-groupby-1-8-1",
+    "single-groupby-5-1-1",
+    "single-groupby-5-1-12",
+    "single-groupby-5-8-1",
+    "cpu-max-all-1",
+    "cpu-max-all-8",
+    "cpu-max-all-32-24",
+    "double-groupby-1",
+    "double-groupby-5",
+    "double-groupby-all",
+    "high-cpu-1",
+    "high-cpu-all",
+    "lastpoint",
+    "groupby-orderby-limit"
+  ],
+  "future_query_instance_source_recommendation": {
+    "activated": false,
+    "future_query_instance_source": "OFFICIAL_TSBS_QUERY_GENERATOR",
+    "note": "RECOMMENDATION ONLY. The Step 2 scale contract keeps the frozen project instances (data/query_instances.json); any switch belongs to a later explicit freeze step and would need the alignment-cohort policy (TS5/TS6 runtime guards) to be re-declared."
+  },
+  "future_topology_documented_only": {
+    "implemented": false,
+    "optional": "6 nodes, RF=3",
+    "primary": "3 nodes, RF=3"
+  },
+  "instance_note": "instances name hosts host_0..host_39, which exist at every --scale >= 40; \"all hosts\" templates (double-groupby-*, high-cpu-all, lastpoint, groupby-orderby-limit) cover every host by definition, so their work grows with --scale",
+  "official_generator": {
+    "binary": "tsbs_generate_data",
+    "command_template": "tsbs_generate_data --use-case=cpu-only --seed=20261117 --scale=<N> --timestamp-start=2020-01-01T00:00:00Z --timestamp-end=2020-01-02T12:00:00Z --log-interval=600s --format=cassandra",
+    "commit": "8323e59c74027b108f4ad5ec5d3e498b0101a02e",
+    "only_change_per_scale": "--scale",
+    "repository": "timescale/tsbs"
+  },
+  "out_of_scope": "SCALE_AWARE_RESELECTION (re-running Stage 7/8 at each scale) is a separate, future study",
+  "performance_measurement": false,
+  "points_formula": "(timestamp_end - timestamp_start) / log_interval",
+  "points_per_host": 216,
+  "query_instance_source": "FROZEN_PROJECT_GENERATOR (data/query_instances.json, 96 keys / 91 distinct template-parameter pairs)",
+  "s0_reproduces_current_dataset": {
+    "data_file_series_lines_one_per_metric_cell": 86400,
+    "data_sha256": "47efcf29f8175ee4b5af5f910f49ed03200029fb4c00ac0bf44d58728c6eed7c",
+    "formula_metric_cells": 86400,
+    "formula_observations": 8640,
+    "preregistered_metric_cells": 86400,
+    "preregistered_observations": 8640
+  },
+  "same_instances_at_every_scale": true,
+  "scale_axis": "--scale (host count)",
+  "scale_naming": "S0/S1/S2/S3 != V20/V60: calibration points only; V20/V60 will be derived later from observed Cassandra storage usage",
+  "scales": {
+    "TSBS-S0": {
+      "generator_supported": true,
+      "logical_entities": 40,
+      "metric_cells": 86400,
+      "observations": 8640,
+      "scale": 40
+    },
+    "TSBS-S1": {
+      "generator_supported": true,
+      "logical_entities": 400,
+      "metric_cells": 864000,
+      "observations": 86400,
+      "scale": 400
+    },
+    "TSBS-S2": {
+      "generator_supported": true,
+      "logical_entities": 4000,
+      "metric_cells": 8640000,
+      "observations": 864000,
+      "scale": 4000
+    },
+    "TSBS-S3": {
+      "generator_supported": true,
+      "logical_entities": 40000,
+      "metric_cells": 86400000,
+      "observations": 8640000,
+      "scale": 40000
+    }
+  },
+  "selected_use_case": "cpu-only",
+  "stage7_reselection": false,
+  "use_case_changed": false
+}

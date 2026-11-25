@@ -1,0 +1,1101 @@
+{
+  "all_16_generatable_with_equivalent_structure": true,
+  "benchmark": "tsbs",
+  "classification_counts": {
+    "PARAMETERIZATION_DIFFERENT_BUT_SAFE": 15,
+    "SEMANTICALLY_EQUIVALENT": 1
+  },
+  "created_utc": "2026-11-19T03:25:40.246212+00:00",
+  "official_generator_run": {
+    "canonical_format_for_semantics": "timescaledb (complete SQL text for all 16 types)",
+    "cassandra_format_counts": {
+      "cpu-max-all-1": 20,
+      "cpu-max-all-32-24": 20,
+      "cpu-max-all-8": 20,
+      "double-groupby-1": 20,
+      "double-groupby-5": 20,
+      "double-groupby-all": 20,
+      "groupby-orderby-limit": 20,
+      "high-cpu-1": 20,
+      "lastpoint": 20,
+      "single-groupby-1-1-1": 20,
+      "single-groupby-1-1-12": 20,
+      "single-groupby-1-8-1": 20,
+      "single-groupby-5-1-1": 20,
+      "single-groupby-5-1-12": 20,
+      "single-groupby-5-8-1": 20
+    },
+    "command": "tsbs_generate_queries --use-case=cpu-only --seed=20261118 --scale=40 --timestamp-start=2020-01-01T00:00:00Z --timestamp-end=2020-01-02T12:00:00Z --queries=20 --query-type=<T> --format=<timescaledb|cassandra>",
+    "commit": "8323e59c74027b108f4ad5ec5d3e498b0101a02e",
+    "environment": "disposable golang:1.22.5 container (no Cassandra; --rm)",
+    "failures": [
+      "cassandra high-cpu-all: \t/go/pkg/mod/github.com/timescale/tsbs@v0.0.0-20260527045238-8323e59c7402/cmd/tsbs_generate_queries/main.go:96 +0x7d"
+    ],
+    "generator": "tsbs_generate_queries",
+    "go_version": "go version go1.22.5 linux/amd64",
+    "raw_sha256": {
+      "cassandra__cpu-max-all-1.jsonl": "77b179450cdc97abd4317e1cfea31fe59742ee6c710123dcba92f01a666dba79",
+      "cassandra__cpu-max-all-32-24.jsonl": "a6231e11297c806bdf539f7ad1cb3e47efe6ad7524a7e5bba1f04718079e67da",
+      "cassandra__cpu-max-all-8.jsonl": "398433cb0b78dccdac0794c5a9417bb5af5256db3b165a0341bc8090a1e9fe45",
+      "cassandra__double-groupby-1.jsonl": "3a36e406dabd69a27146a67385ef7a8dd8e4e3c638650b7275d53b7f099df312",
+      "cassandra__double-groupby-5.jsonl": "e9160a823e25dbea51293931ba05cfb108cabe3facbeba0696c20346e5f0760b",
+      "cassandra__double-groupby-all.jsonl": "32439d2bafe4e3e576df94055be781cb9009e65b746923284d8f327fdce8372c",
+      "cassandra__groupby-orderby-limit.jsonl": "ae15761df0d78d0b140733d52f58811bf599b7b439674a3d53a89072c635f287",
+      "cassandra__high-cpu-1.jsonl": "05c003aafd4de5ddeb468367270f645afba47abf55ab7ab4fe4b2837ca8d227f",
+      "cassandra__lastpoint.jsonl": "ff6d378af56400b17a2e7ded9f1f2c9eef342207b58ccb226da64344839cc30d",
+      "cassandra__single-groupby-1-1-1.jsonl": "777e892e7519b48e0d82f32f62a11628c74ada0bee1423d3119b590678f3adce",
+      "cassandra__single-groupby-1-1-12.jsonl": "aafdac4a23bdec4095a0404c953006406d1b0fe78a3dedf55888661107aedcc7",
+      "cassandra__single-groupby-1-8-1.jsonl": "53fb912d73c47dc51b1fff2c90e5b5aca5e6138d3d5eac44c84a0c4c9d15650a",
+      "cassandra__single-groupby-5-1-1.jsonl": "c9d1ac5df747dd38a7054c99d1ea749d13e696145b47dcbfcb53052cc982f1cd",
+      "cassandra__single-groupby-5-1-12.jsonl": "99a6344397b2992ea4804e59491482259de99c11466913f9b7c83803f9505727",
+      "cassandra__single-groupby-5-8-1.jsonl": "7b403a377aa36519c1a265464211831dac5ac6ae8227e581ab37214df67eff4d",
+      "timescaledb__cpu-max-all-1.jsonl": "626c28aa7f6298ec3d9d88458a8e62ebbbbdc00218cc94ee0375968baf4c8d33",
+      "timescaledb__cpu-max-all-32-24.jsonl": "0f533f10b0bfc4a6a326e80ded7b44ab884dc32bf4bd0ecd212c01e388632279",
+      "timescaledb__cpu-max-all-8.jsonl": "fa3a9d8c47b924e534a65efe9ec39553602b120d3693ba043c7d932196d6c766",
+      "timescaledb__double-groupby-1.jsonl": "6627884646b207806772282fe839e4cc57e66c7e367761fc99ec79f1e00cc0d4",
+      "timescaledb__double-groupby-5.jsonl": "3d2a40469945ab3424df6f92813ef2ba200c238cab15b251743e7944ef3fa3c3",
+      "timescaledb__double-groupby-all.jsonl": "0ef0d48574a61789d1e012433d8f89b7faf764b70266fd64c4cf9ed004b7668c",
+      "timescaledb__groupby-orderby-limit.jsonl": "da5578be7421da6c7b632efa618f17572da92644b224e723dadf68fd49a00f97",
+      "timescaledb__high-cpu-1.jsonl": "1127a3b48e5b8d4eb061aca050cd2ff3d5ae88fa0e0a58099df4177e9328507a",
+      "timescaledb__high-cpu-all.jsonl": "6cef99edc41db7531c907064a291c2eaef9f7dbd7e48865f305bf764677b0af3",
+      "timescaledb__lastpoint.jsonl": "2ae1d3d0f41fe9cddec1735c4da80a039d31919a1063ad2aacd82f1d3e0348b2",
+      "timescaledb__single-groupby-1-1-1.jsonl": "32296db87cd30ef7176094f0b69cb0d92c99c5cb83a9763c215ef478afc0428f",
+      "timescaledb__single-groupby-1-1-12.jsonl": "a62d4d2a2f271c014075f6099b55c64d7f4d064ff8a872e8231c2fabb26b0974",
+      "timescaledb__single-groupby-1-8-1.jsonl": "e302aeb1942a1f7fd8c289b36cf647cfc9d29629090702b50682daebd5843e25",
+      "timescaledb__single-groupby-5-1-1.jsonl": "7726b9206c2a417e421280921f6bb88b32e84aa94d296d40cf2cdadcb8e067bf",
+      "timescaledb__single-groupby-5-1-12.jsonl": "3bac38b4f2478c5a598e2f8b24ae4123dbffe395a719f050f4a0ee1f6c9e952f",
+      "timescaledb__single-groupby-5-8-1.jsonl": "d65b972eff9c197bdcd87aa368da76ba31b534d1c545c05b886d4e052e38cbeb"
+    }
+  },
+  "project_generator": "tsbs/v2_protocolo_v1/frozen_design/methodology/tsbs/stage9/instances.py (seed 20261118)",
+  "recommendation": {
+    "activated": false,
+    "future_query_instance_source": "OFFICIAL_TSBS_QUERY_GENERATOR",
+    "note": "RECOMMENDATION ONLY. The Step 2 scale contract keeps the frozen project instances (data/query_instances.json); any switch belongs to a later explicit freeze step and would need the alignment-cohort policy (TS5/TS6 runtime guards) to be re-declared."
+  },
+  "selected_use_case": "cpu-only",
+  "templates": [
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute,\n        max(usage_user) as max_usage_user\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20')) AND time >= '2020-01-01 11:16:13.271996 +0000' AND time < '2020-01-01 12:16:13.271996 +0000'\n        GROUP BY minute ORDER BY minute ASC",
+        "host_counts": [
+          1
+        ],
+        "metric_sets": [
+          [
+            "usage_user"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          1.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          1
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          1.0
+        ]
+      },
+      "query_id": "Q01",
+      "query_type": "single-groupby-1-1-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute,\n        max(usage_user) as max_usage_user\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20')) AND time >= '2020-01-01 15:16:13.271996 +0000' AND time < '2020-01-02 03:16:13.271996 +0000'\n        GROUP BY minute ORDER BY minute ASC",
+        "host_counts": [
+          1
+        ],
+        "metric_sets": [
+          [
+            "usage_user"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          1
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q02",
+      "query_type": "single-groupby-1-1-12",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute,\n        max(usage_user) as max_usage_user\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20','host_32','host_8','host_2','host_10','host_6','host_15','host_24')) AND time >= '2020-01-01 11:16:13.271996 +0000' AND time < '2020-01-01 12:16:13.271996 +0000'\n        GROUP BY minute ORDER BY minute ASC",
+        "host_counts": [
+          8
+        ],
+        "metric_sets": [
+          [
+            "usage_user"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          1.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          8
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          1.0
+        ]
+      },
+      "query_id": "Q03",
+      "query_type": "single-groupby-1-8-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute,\n        max(usage_user) as max_usage_user, max(usage_system) as max_usage_system, max(usage_idle) as max_usage_idle, max(usage_nice) as max_usage_nice, max(usage_iowait) as max_usage_iowait\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20')) AND time >= '2020-01-01 11:16:13.271996 +0000' AND time < '2020-01-01 12:16:13.271996 +0000'\n        GROUP BY minute ORDER BY minute ASC",
+        "host_counts": [
+          1
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          1.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          1
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          1.0
+        ]
+      },
+      "query_id": "Q04",
+      "query_type": "single-groupby-5-1-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute,\n        max(usage_user) as max_usage_user, max(usage_system) as max_usage_system, max(usage_idle) as max_usage_idle, max(usage_nice) as max_usage_nice, max(usage_iowait) as max_usage_iowait\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20')) AND time >= '2020-01-01 15:16:13.271996 +0000' AND time < '2020-01-02 03:16:13.271996 +0000'\n        GROUP BY minute ORDER BY minute ASC",
+        "host_counts": [
+          1
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          1
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q05",
+      "query_type": "single-groupby-5-1-12",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute,\n        max(usage_user) as max_usage_user, max(usage_system) as max_usage_system, max(usage_idle) as max_usage_idle, max(usage_nice) as max_usage_nice, max(usage_iowait) as max_usage_iowait\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20','host_32','host_8','host_2','host_10','host_6','host_15','host_24')) AND time >= '2020-01-01 11:16:13.271996 +0000' AND time < '2020-01-01 12:16:13.271996 +0000'\n        GROUP BY minute ORDER BY minute ASC",
+        "host_counts": [
+          8
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          1.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          8
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          1.0
+        ]
+      },
+      "query_id": "Q06",
+      "query_type": "single-groupby-5-8-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 hour"
+        ],
+        "example_sql": "SELECT time_bucket('3600 seconds', time) AS hour,\n        max(usage_user) as max_usage_user, max(usage_system) as max_usage_system, max(usage_idle) as max_usage_idle, max(usage_nice) as max_usage_nice, max(usage_iowait) as max_usage_iowait, max(usage_irq) as max_usage_irq, max(usage_softirq) as max_usage_softirq, max(usage_steal) as max_usage_steal, max(usage_guest) as max_usage_guest, max(usage_guest_nice) as max_usage_guest_nice\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20')) AND time >= '2020-01-01 11:16:13.271996 +0000' AND time < '2020-01-01 1",
+        "host_counts": [
+          1
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          8.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          1
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          8.0
+        ]
+      },
+      "query_id": "Q07",
+      "query_type": "cpu-max-all-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 hour"
+        ],
+        "example_sql": "SELECT time_bucket('3600 seconds', time) AS hour,\n        max(usage_user) as max_usage_user, max(usage_system) as max_usage_system, max(usage_idle) as max_usage_idle, max(usage_nice) as max_usage_nice, max(usage_iowait) as max_usage_iowait, max(usage_irq) as max_usage_irq, max(usage_softirq) as max_usage_softirq, max(usage_steal) as max_usage_steal, max(usage_guest) as max_usage_guest, max(usage_guest_nice) as max_usage_guest_nice\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20','host_32','host_8','host_2','host_10','host_6','host_15','host_24')) AND ",
+        "host_counts": [
+          8
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          8.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          8
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          8.0
+        ]
+      },
+      "query_id": "Q08",
+      "query_type": "cpu-max-all-8",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 hour"
+        ],
+        "example_sql": "SELECT time_bucket('3600 seconds', time) AS hour,\n        max(usage_user) as max_usage_user, max(usage_system) as max_usage_system, max(usage_idle) as max_usage_idle, max(usage_nice) as max_usage_nice, max(usage_iowait) as max_usage_iowait, max(usage_irq) as max_usage_irq, max(usage_softirq) as max_usage_softirq, max(usage_steal) as max_usage_steal, max(usage_guest) as max_usage_guest, max(usage_guest_nice) as max_usage_guest_nice\n        FROM cpu\n        WHERE tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_20','host_32','host_8','host_2','host_10','host_6','host_15','host_24','host_",
+        "host_counts": [
+          32
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          24.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          32
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          24.0
+        ]
+      },
+      "query_id": "Q09",
+      "query_type": "cpu-max-all-32-24",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "avg"
+        ],
+        "buckets": [
+          "1 hour"
+        ],
+        "example_sql": "\n        WITH cpu_avg AS (\n          SELECT time_bucket('3600 seconds', time) as hour, tags_id,\n          avg(usage_user) as mean_usage_user\n          FROM cpu\n          WHERE time >= '2020-01-01 15:16:13.271996 +0000' AND time < '2020-01-02 03:16:13.271996 +0000'\n          GROUP BY 1, 2\n        )\n        SELECT hour, tags.hostname, mean_usage_user\n        FROM cpu_avg\n        JOIN tags ON cpu_avg.tags_id = tags.id\n        ORDER BY hour, tags.hostname",
+        "host_counts": [
+          0
+        ],
+        "metric_sets": [
+          [
+            "usage_user"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          0
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q10",
+      "query_type": "double-groupby-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "avg"
+        ],
+        "buckets": [
+          "1 hour"
+        ],
+        "example_sql": "\n        WITH cpu_avg AS (\n          SELECT time_bucket('3600 seconds', time) as hour, tags_id,\n          avg(usage_user) as mean_usage_user, avg(usage_system) as mean_usage_system, avg(usage_idle) as mean_usage_idle, avg(usage_nice) as mean_usage_nice, avg(usage_iowait) as mean_usage_iowait\n          FROM cpu\n          WHERE time >= '2020-01-01 15:16:13.271996 +0000' AND time < '2020-01-02 03:16:13.271996 +0000'\n          GROUP BY 1, 2\n        )\n        SELECT hour, tags.hostname, mean_usage_user, mean_usage_system, mean_usage_idle, mean_usage_nice, mean_usage_iowait\n        FROM cpu_avg\n    ",
+        "host_counts": [
+          0
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          0
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q11",
+      "query_type": "double-groupby-5",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          "avg"
+        ],
+        "buckets": [
+          "1 hour"
+        ],
+        "example_sql": "\n        WITH cpu_avg AS (\n          SELECT time_bucket('3600 seconds', time) as hour, tags_id,\n          avg(usage_user) as mean_usage_user, avg(usage_system) as mean_usage_system, avg(usage_idle) as mean_usage_idle, avg(usage_nice) as mean_usage_nice, avg(usage_iowait) as mean_usage_iowait, avg(usage_irq) as mean_usage_irq, avg(usage_softirq) as mean_usage_softirq, avg(usage_steal) as mean_usage_steal, avg(usage_guest) as mean_usage_guest, avg(usage_guest_nice) as mean_usage_guest_nice\n          FROM cpu\n          WHERE time >= '2020-01-01 15:16:13.271996 +0000' AND time < '2020-01-02 03:16:",
+        "host_counts": [
+          0
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          0
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q12",
+      "query_type": "double-groupby-all",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          ""
+        ],
+        "buckets": [
+          ""
+        ],
+        "example_sql": "SELECT * FROM cpu WHERE usage_user > 90.0 and time >= '2020-01-01 06:54:43.788646 +0000' AND time < '2020-01-01 18:54:43.788646 +0000' AND tags_id IN (SELECT id FROM tags WHERE hostname IN ('host_29'))",
+        "host_counts": [
+          1
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          "usage_user > 90.0"
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          1
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q13",
+      "query_type": "high-cpu-1",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "predicate_usage_user_gt_90": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG"
+      ],
+      "official": {
+        "aggregations": [
+          ""
+        ],
+        "buckets": [
+          ""
+        ],
+        "example_sql": "SELECT * FROM cpu WHERE usage_user > 90.0 and time >= '2020-01-01 15:16:13.271996 +0000' AND time < '2020-01-02 03:16:13.271996 +0000' ",
+        "host_counts": [
+          0
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          "usage_user > 90.0"
+        ],
+        "start_alignment_ns": [
+          "SUBSECOND"
+        ],
+        "window_hours": [
+          12.0
+        ]
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          0
+        ],
+        "project_instances": 6,
+        "project_window_hours": [
+          12.0
+        ]
+      },
+      "query_id": "Q14",
+      "query_type": "high-cpu-all",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "predicate_usage_user_gt_90": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "SEMANTICALLY_EQUIVALENT",
+      "notes": [
+        "no free parameter upstream or in the project (1 distinct instance)"
+      ],
+      "official": {
+        "aggregations": [
+          ""
+        ],
+        "buckets": [
+          ""
+        ],
+        "example_sql": "SELECT DISTINCT ON (t.hostname) * FROM tags t INNER JOIN LATERAL(SELECT * FROM cpu c WHERE c.tags_id = t.id ORDER BY time DESC LIMIT 1) AS b ON true ORDER BY t.hostname, b.time DESC",
+        "host_counts": [
+          0
+        ],
+        "metric_sets": [
+          [
+            "usage_user",
+            "usage_system",
+            "usage_idle",
+            "usage_nice",
+            "usage_iowait",
+            "usage_irq",
+            "usage_softirq",
+            "usage_steal",
+            "usage_guest",
+            "usage_guest_nice"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          ""
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          null
+        ],
+        "window_hours": null
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 1,
+        "project_host_counts": [
+          0
+        ],
+        "project_instances": 6,
+        "project_window_hours": null
+      },
+      "query_id": "Q15",
+      "query_type": "lastpoint",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "no_time_window_latest_row_per_host": true,
+        "window": true
+      }
+    },
+    {
+      "classification": "PARAMETERIZATION_DIFFERENT_BUT_SAFE",
+      "notes": [
+        "official windows start at arbitrary nanosecond offsets drawn by the Go PRNG; project natural cohort draws whole seconds and the aligned cohort (minute/hour boundaries) is a project-specific controlled cohort; host sampling: official random distinct hosts vs project random.sample (sorted) — same distribution family, different PRNG",
+        "official groupby-orderby-limit draws a random END (no start bound) and keeps the 5 most recent minute buckets; the project draws a random end the same way"
+      ],
+      "official": {
+        "aggregations": [
+          "max"
+        ],
+        "buckets": [
+          "1 minute"
+        ],
+        "example_sql": "SELECT time_bucket('60 seconds', time) AS minute, max(usage_user)\n        FROM cpu\n        WHERE time < '2020-01-01 12:16:13.271996 +0000'\n        GROUP BY minute\n        ORDER BY minute DESC\n        LIMIT 5",
+        "host_counts": [
+          0
+        ],
+        "metric_sets": [
+          [
+            "usage_user"
+          ]
+        ],
+        "n_official_samples": 20,
+        "order_limit": [
+          "ORDER BY minute DESC LIMIT 5"
+        ],
+        "predicates": [
+          ""
+        ],
+        "start_alignment_ns": [
+          null
+        ],
+        "window_hours": null
+      },
+      "project": {
+        "project_cohorts": [
+          "aligned",
+          "natural"
+        ],
+        "project_distinct_params": 6,
+        "project_host_counts": [
+          0
+        ],
+        "project_instances": 6,
+        "project_window_hours": null
+      },
+      "query_id": "Q16",
+      "query_type": "groupby-orderby-limit",
+      "structural_checks": {
+        "aggregation": true,
+        "bucket": true,
+        "host_count": true,
+        "metrics_are_first_n_cpu_metrics": true,
+        "order_by_minute_desc_limit_5": true,
+        "upper_time_bound_only": true,
+        "window": true
+      }
+    }
+  ],
+  "upstream_commit": "8323e59c74027b108f4ad5ec5d3e498b0101a02e"
+}

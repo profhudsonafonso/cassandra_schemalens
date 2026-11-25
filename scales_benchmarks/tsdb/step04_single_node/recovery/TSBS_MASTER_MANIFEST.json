@@ -1,0 +1,67 @@
+{
+  "classification": "OFFICIAL_GENERATOR_DERIVED_NESTED_SUBSETS",
+  "created_utc": "2026-11-24T18:26:11.958648+00:00",
+  "extraction_implementation_sha256": "b356a3015bcb1a8cbab83f044e69fe33f82f065f810f8a5c9f2bff93496657be",
+  "generation_parameters": {
+    "format": "cassandra",
+    "log_interval": "600s",
+    "scale": 40000,
+    "seed": 20261117,
+    "timestamp_end": "2020-01-02T12:00:00Z",
+    "timestamp_start": "2020-01-01T00:00:00Z",
+    "use_case": "cpu-only"
+  },
+  "lib_step03_sha256": "eac3db974623003c029e51d4e518e652afed8cd647870f3d1fec1b52e73018c2",
+  "master_dataset_path": "scales_benchmarks_data/tsbs/S3/dataset/tsbs_cpu_only_cassandra.txt.gz",
+  "master_dataset_sha256": "6289533448a9ca35d5f86393dd7a9c42c08e89b192fd7765d3eee78f1c57bdcf",
+  "master_double_path": "scales_benchmarks_data/tsbs/S3/dataset/tsbs_cpu_only_cassandra_double.txt.gz",
+  "master_double_sha256": "244959072b9f6e7b99cb6a583abd450bb12acd98086a80131e7dbddec6587085",
+  "master_generation_record": {
+    "command": "tsbs_generate_data --use-case=cpu-only --seed=20261117 --scale=40000 --timestamp-start=2020-01-01T00:00:00Z --timestamp-end=2020-01-02T12:00:00Z --log-interval=600s --format=cassandra",
+    "dataset_manifest_sha256": "cfcb9b18840251ac1274378929f3b144d1a01c5b9b869a7003eb7984a3a84cf9",
+    "elapsed_seconds": 584.6,
+    "finished_at": "2026-11-24T15:56:48.596061+00:00",
+    "started_at": "2026-11-24T15:47:04.007960+00:00"
+  },
+  "master_lines": 86400000,
+  "not_claimed": "the smaller datasets are NOT independent native executions of tsbs_generate_data --scale=N",
+  "seed": 20261117,
+  "selection_rule": "host numeric id < N (hostname=host_<n>), preserving master line order; lines copied byte-for-byte",
+  "source_generator": "timescale/tsbs tsbs_generate_data (official, unmodified)",
+  "subsets": {
+    "S0-N": {
+      "adapted_lines": 86400,
+      "double_path": "scales_benchmarks_data/tsbs_nested/S0-N/tsbs_cpu_only_cassandra_double.txt.gz",
+      "double_sha256": "ba8f1aadf68c9c5a99bf807d250ca6de671859c0a79b364ef6c6a0398f54f817",
+      "hosts": 40,
+      "raw_path": "scales_benchmarks_data/tsbs_nested/S0-N/tsbs_cpu_only_cassandra.txt.gz",
+      "raw_sha256": "e2a9214488126b8da5f03e07477eb7f4cd50e67cf50041749f6b6c7b372569e2"
+    },
+    "S1-N": {
+      "adapted_lines": 864000,
+      "double_path": "scales_benchmarks_data/tsbs_nested/S1-N/tsbs_cpu_only_cassandra_double.txt.gz",
+      "double_sha256": "0df9ddb23e4cdf3fb5357f4976a7f5a6c12c5a235510ccb983258d5b6def62af",
+      "hosts": 400,
+      "raw_path": "scales_benchmarks_data/tsbs_nested/S1-N/tsbs_cpu_only_cassandra.txt.gz",
+      "raw_sha256": "e3c1a0dd0bd42dfe83fc134de858fe9ba2ccf40794bf65c7e6e485153443bb23"
+    },
+    "S2-N": {
+      "adapted_lines": 8640000,
+      "double_path": "scales_benchmarks_data/tsbs_nested/S2-N/tsbs_cpu_only_cassandra_double.txt.gz",
+      "double_sha256": "37bb8c6ddfb7f5269f9a3f3e0cb934745a97adb9a207047c3243de3286fb877c",
+      "hosts": 4000,
+      "raw_path": "scales_benchmarks_data/tsbs_nested/S2-N/tsbs_cpu_only_cassandra.txt.gz",
+      "raw_sha256": "c6b8ebda8e1b8346bb4616a39d42c8587fdb96ea8ecf25eab8f44dd82970a057"
+    },
+    "S3-N": {
+      "adapted_lines": null,
+      "double_path": "scales_benchmarks_data/tsbs/S3/dataset/tsbs_cpu_only_cassandra_double.txt.gz",
+      "double_sha256": "244959072b9f6e7b99cb6a583abd450bb12acd98086a80131e7dbddec6587085",
+      "hosts": 40000,
+      "raw_path": "scales_benchmarks_data/tsbs/S3/dataset/tsbs_cpu_only_cassandra.txt.gz",
+      "raw_sha256": "6289533448a9ca35d5f86393dd7a9c42c08e89b192fd7765d3eee78f1c57bdcf"
+    }
+  },
+  "type_adapter": "series_bigint -> series_double, identical rule to tsbs_v1/freeze.py::adapt_types",
+  "upstream_commit": "8323e59c74027b108f4ad5ec5d3e498b0101a02e"
+}

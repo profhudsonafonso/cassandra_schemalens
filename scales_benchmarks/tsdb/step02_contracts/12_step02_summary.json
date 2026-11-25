@@ -1,0 +1,69 @@
+{
+  "campaign_type": "FROZEN_SELECTION_ROBUSTNESS",
+  "cassandra_started": false,
+  "created_utc": "2026-11-19T03:27:42.350773+00:00",
+  "git_head": "d1f08478b52a82b5a7fa088ff990c9a845a02a6b",
+  "iot": {
+    "by_class": {
+      "Q1": 20,
+      "Q10": 20,
+      "Q11": 20,
+      "Q12": 20,
+      "Q2": 20,
+      "Q3": 20,
+      "Q4": 20,
+      "Q5": 9,
+      "Q6": 20,
+      "Q7": 20,
+      "Q8": 20,
+      "Q9": 20
+    },
+    "rejected_structural": 19,
+    "requires_upstream_semantic_validation": true,
+    "round0_identical_to_frozen": true,
+    "scale_contract": {
+      "IOT-S0": 54000,
+      "IOT-S1": 540000,
+      "IOT-S2": 5400000,
+      "IOT-S3": 54000000
+    },
+    "semantic_equivalence": "ALL_EQUAL_TO_FROZEN_SIGNATURE",
+    "unique_instances_prepared": 229
+  },
+  "progress": "25% complete, 75% remaining",
+  "protected_artifacts_changed": {},
+  "scale_naming": "S0/S1/S2/S3 != V20/V60: calibration points only; V20/V60 will be derived later from observed Cassandra storage usage",
+  "step": "SCALES_BENCHMARKS STEP 2 OF 8",
+  "tpcx_iot": {
+    "frozen_workload": [
+      "Q_INGEST",
+      "Q_READ_2_WINDOWS"
+    ],
+    "generator_supported": {
+      "TPCX-S0": true,
+      "TPCX-S1": true,
+      "TPCX-S2": true,
+      "TPCX-S3": false
+    },
+    "scale_contract": {
+      "TPCX-S0": 3780,
+      "TPCX-S1": 37800,
+      "TPCX-S2": 378000,
+      "TPCX-S3": 3780000
+    }
+  },
+  "tsbs": {
+    "query_fidelity": {
+      "PARAMETERIZATION_DIFFERENT_BUT_SAFE": 15,
+      "SEMANTICALLY_EQUIVALENT": 1
+    },
+    "recommendation": "OFFICIAL_TSBS_QUERY_GENERATOR",
+    "recommendation_activated": false,
+    "scale_contract": {
+      "TSBS-S0": 86400,
+      "TSBS-S1": 864000,
+      "TSBS-S2": 8640000,
+      "TSBS-S3": 86400000
+    }
+  }
+}
