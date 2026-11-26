@@ -1,0 +1,131 @@
+{
+  "aggregate_cluster_resources": {
+    "container_memory_gb": 18,
+    "jvm_heap_gb": 6,
+    "logical_cpus": 12
+  },
+  "client_resources": {
+    "benchmark_client_cpus": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "note": "same client affinity as Step 4 (P-cores 4-5)"
+  },
+  "created_utc": "2026-11-25T12:29:09.133048+00:00",
+  "df_B1": "Filesystem         1B-blocks         Used    Available Use% Mounted on\ntmpfs             6697734144      3911680   6693822464   1% /run\n/dev/nvme0n1p2 1005867986944 565058277376 389638938624  60% /\ntmpfs            33488666624     46448640  33442217984   1% /dev/shm\ntmpfs                5242880        12288      5230592   1% /run/lock\nefivarfs              196608       112831        78657  59% /sys/firmware/efi/efivars\n/dev/nvme0n1p1    1124999168      6438912   1118560256   1% /boot/efi\ntmpfs             6697730048      3956736   6693773312   1% /run/user/1002\n",
+  "docker_info": {
+    "DockerRootDir": "/var/snap/docker/common/var-lib-docker",
+    "Driver": "overlay2",
+    "MemTotal": 66977333248,
+    "NCPU": 24,
+    "ServerVersion": "29.10.0"
+  },
+  "docker_ps_a": [
+    "sl_scales_tsdb_rf3_n3\tcassandra\tUp 5 minutes",
+    "sl_scales_tsdb_rf3_n2\tcassandra\tUp 5 minutes",
+    "sl_scales_tsdb_rf3_n1\tcassandra\tUp 5 minutes",
+    "sl_s4_tsbs_hist\tcassandra\tExited (143) 15 hours ago",
+    "sl_s4_tsbs_nested\tcassandra\tExited (143) 15 hours ago",
+    "sl_s4_tpcx_s0\tcassandra\tExited (143) 17 hours ago",
+    "sl_s4_iot_s0_bench\tcassandra\tExited (143) 17 hours ago",
+    "sl_s4_iot_correctness\tcassandra\tExited (143) 18 hours ago",
+    "sl_v3_rubis311_cassandra\tcassandra\tExited (143) 6 days ago",
+    "sl_v3_rubis_cassandra\tcassandra\tExited (143) 6 days ago",
+    "sl_v3_tsbs_cassandra\tcassandra\tExited (143) 6 days ago",
+    "sl_v3_rubis311_cassandra_smoke\tcassandra\tExited (143) 7 days ago",
+    "sl_v3_rubis_cassandra_smoke\tcassandra\tExited (143) 7 days ago",
+    "sl_v3_tsbs_cassandra_smoke\tcassandra\tExited (143) 7 days ago",
+    "sl_v1_rubis311_cassandra\tcassandra\tExited (143) 7 days ago",
+    "sl_v1_rubis_cassandra\tcassandra\tExited (143) 7 days ago",
+    "sl_v1_tsbs_cassandra\tcassandra\tExited (143) 7 days ago",
+    "sl_v1_tpcx_cassandra\tcassandra\tExited (143) 7 days ago",
+    "sl_v1_iot_cassandra\tcassandra\tExited (143) 7 days ago",
+    "slqp-mysql-v15\tmysql:8.4\tExited (255) 2 weeks ago",
+    "schemalens-rubis-cassandra-9047\tcassandra:4.1\tExited (255) 2 weeks ago",
+    "schemalens-rubis-postgres-oracle\tpostgres:16\tExited (255) 2 weeks ago",
+    "schemalens-linkbench-stage9-cassandra\tcassandra:4.1\tExited (255) 2 weeks ago",
+    "schemalens-rubis-cassandra\tcassandra:4.1\tExited (100) 18 hours ago",
+    "schemalens_tpcx_cassandra\tcassandra:4.1.8\tExited (100) 18 hours ago",
+    "schemalens_iot_cassandra_pipeline-cassandra-1\tcassandra:4.1\tExited (127) 5 days ago",
+    "schemalens-tsbs-stage9-cassandra\tcassandra:4.1\tExited (255) 2 weeks ago",
+    "schema-paper-cassandra\tcassandra:4.0\tExited (255) 6 weeks ago",
+    "qpg-paper-cassandra\tcassandra:3.11.11\tExited (255) 2 months ago",
+    "imdb-cassandra-init\tcassandra:5.0.9\tCreated",
+    "imdb-postgres\tpostgres:18.6\tExited (255) 2 months ago",
+    "imdb-mongodb\tmongo:8.0.30\tCreated",
+    "imdb-cassandra\tcassandra:5.0.9\tExited (143) 2 months ago",
+    "ldbc_mongodb_bench\t73f09bc85313\tExited (255) 2 months ago",
+    "ldbc_mongodb_bench_crashed_sf3_20260825\tmongo:8.0\tExited (139) 3 months ago",
+    "imdb_mongodb_alt\tmongo:8\tUp 22 hours",
+    "whatsapp_scheduler\tbirthday_project-whatsapp-app\tExited (137) 6 months ago",
+    "whatsapp_mongo\tmongo:7\tExited (0) 6 months ago"
+  ],
+  "docker_stats": [
+    "sl_scales_tsdb_rf3_n3\t0.67%\t2.303GiB / 6GiB",
+    "sl_scales_tsdb_rf3_n2\t0.69%\t2.322GiB / 6GiB",
+    "sl_scales_tsdb_rf3_n1\t1.75%\t2.375GiB / 6GiB",
+    "imdb_mongodb_alt\t0.41%\t256.7MiB / 62.38GiB"
+  ],
+  "free_h": "               total        used        free      shared  buff/cache   available\nMem:            62Gi        17Gi        15Gi        45Mi        28Gi        45Gi\nSwap:          8.0Gi       3.0Gi       5.0Gi\n",
+  "interfering_workloads": [
+    "imdb_mongodb_alt\tmongo:8\tUp 22 hours"
+  ],
+  "loader_note": "client = 4 loader processes pinned to CPUs 8-11 (the Step 5 client CPUs); monitor/analysis on E-cores 16-23",
+  "loader_worker_cpus": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  24\nOn-line CPU(s) list:                     0-23\nVendor ID:                               GenuineIntel\nModel name:                              13th Gen Intel(R) Core(TM) i7-13700\nCPU family:                              6\nModel:                                   183\nThread(s) per core:                      2\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                1\nCPU(s) scaling MHz:                      36%\nCPU max MHz:                             5200.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                4224.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               640 KiB (16 instances)\nL1i cache:                               768 KiB (16 instances)\nL2 cache:                                24 MiB (10 instances)\nL3 cache:                                30 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-23\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace\n",
+  "meminfo": {
+    "Buffers": "2862216 kB",
+    "Cached": "23779540 kB",
+    "MemAvailable": "47529504 kB",
+    "MemFree": "16305264 kB",
+    "MemTotal": "65407552 kB"
+  },
+  "node_container_limits": {
+    "sl_scales_tsdb_rf3_n1": {
+      "cpuset": "0-3",
+      "memory": 6442450944
+    },
+    "sl_scales_tsdb_rf3_n2": {
+      "cpuset": "4-7",
+      "memory": 6442450944
+    },
+    "sl_scales_tsdb_rf3_n3": {
+      "cpuset": "12-15",
+      "memory": 6442450944
+    }
+  },
+  "oracle_analysis_monitoring_cpus": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "os_reserve": "E-cores 16-23 shared with analysis/monitoring (not used by Cassandra or the client)",
+  "per_node_cpu": {
+    "sl_scales_tsdb_rf3_n1": "0-3",
+    "sl_scales_tsdb_rf3_n2": "4-7",
+    "sl_scales_tsdb_rf3_n3": "12-15"
+  },
+  "per_node_heap": "2G",
+  "per_node_heap_newsize": "400M",
+  "per_node_ram": "6g",
+  "readiness": "READY",
+  "resource_overlap": {
+    "logical_cpu_overlap": [],
+    "none": true,
+    "physical_core_overlap": []
+  },
+  "resource_policy": "STEP4_EQUIVALENT_PER_NODE (each node = 2 hyper-threaded P-cores, 6 GB limit, 2 GB heap)",
+  "step5_policy_preserved": true
+}

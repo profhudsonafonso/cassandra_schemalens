@@ -1,0 +1,49 @@
+{
+  "DSR": {
+    "name": "Design-Space Reduction",
+    "formula": "DSR = 1 - |HBench| / |H|",
+    "meaning": "fraction of the complete frozen deployment space H removed by HBench selection; structural, independent of measurements",
+    "values_frozen_V3": {
+      "iot": {
+        "H": 3,
+        "HBench": 1,
+        "DSR": 0.6666666666666667
+      },
+      "tpcx": {
+        "H": 9,
+        "HBench": 2,
+        "DSR": 0.7777777777777778
+      },
+      "tsbs": {
+        "H": 24,
+        "HBench": 5,
+        "DSR": 0.7916666666666666
+      }
+    },
+    "note": "equals the field `reduction` already reported in METHOD_METRICS (Steps 4/5)"
+  },
+  "DStR": {
+    "name": "Decision Stability Rate",
+    "formula": "DStR = (# predeclared decision criteria unchanged between two scenarios) / (# criteria)",
+    "criteria_used_in_step5": [
+      "top1_strict",
+      "top1_within_noise",
+      "top3",
+      "near_best_5pct"
+    ],
+    "step5_values": {
+      "iot": 1.0,
+      "tpcx": 1.0,
+      "tsbs_natural": 1.0,
+      "tsbs_aligned": 1.0
+    },
+    "scope": "performance decisions; requires latency measurements in both scenarios (not computed in Step 6)"
+  },
+  "historical_usage": {
+    "file": "scales_benchmarks/tsdb/step05_cluster/STEP05_REPORT.md section 15, manifests/STEP05_SUMMARY.json, analysis/PRESERVATION_METRICS.json",
+    "label_used": "DSR / decision_stability_rate",
+    "actual_meaning": "DStR (Decision Stability Rate)",
+    "action": "historical files preserved unchanged (protected); all analyses from Step 6 on use DSR = Design-Space Reduction and DStR = Decision Stability Rate"
+  },
+  "measured_results_changed": false
+}

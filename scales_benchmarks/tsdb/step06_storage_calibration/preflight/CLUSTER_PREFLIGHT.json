@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "driver_discovers_3": true,
+    "local_quorum_default": true,
+    "replicas_3_distinct": true,
+    "replication_nts_dc1_3": true,
+    "schema_agreement": true,
+    "single_cluster": true,
+    "three_nodes_UN_every_view": true,
+    "token_metadata_16_per_node": true
+  },
+  "cluster_names": {
+    "sl_scales_tsdb_rf3_n1": "sl_scales_tsdb_rf3",
+    "sl_scales_tsdb_rf3_n2": "sl_scales_tsdb_rf3",
+    "sl_scales_tsdb_rf3_n3": "sl_scales_tsdb_rf3"
+  },
+  "created_utc": "2026-11-25T12:29:20.535222+00:00",
+  "driver_hosts": [
+    "172.31.250.11",
+    "172.31.250.12",
+    "172.31.250.13"
+  ],
+  "endpoints": {
+    "key_0000": [
+      "172.31.250.11",
+      "172.31.250.12",
+      "172.31.250.13"
+    ],
+    "key_0500": [
+      "172.31.250.11",
+      "172.31.250.12",
+      "172.31.250.13"
+    ],
+    "key_0999": [
+      "172.31.250.11",
+      "172.31.250.12",
+      "172.31.250.13"
+    ]
+  },
+  "environment_class": "SINGLE_HOST_MULTI_CONTAINER",
+  "schema_versions": {
+    "sl_scales_tsdb_rf3_n1": [
+      "a87a865b-0fbb-3d28-978d-319d611302e3"
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+      "a87a865b-0fbb-3d28-978d-319d611302e3"
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+      "a87a865b-0fbb-3d28-978d-319d611302e3"
+    ]
+  },
+  "status": "PASS",
+  "status_views": {
+    "sl_scales_tsdb_rf3_n1": {
+      "172.31.250.11": "UN",
+      "172.31.250.12": "UN",
+      "172.31.250.13": "UN"
+    },
+    "sl_scales_tsdb_rf3_n2": {
+      "172.31.250.11": "UN",
+      "172.31.250.12": "UN",
+      "172.31.250.13": "UN"
+    },
+    "sl_scales_tsdb_rf3_n3": {
+      "172.31.250.11": "UN",
+      "172.31.250.12": "UN",
+      "172.31.250.13": "UN"
+    }
+  },
+  "test_keyspace_replication": {
+    "class": "org.apache.cassandra.locator.NetworkTopologyStrategy",
+    "dc1": "3"
+  },
+  "tokens_per_ip": {
+    "172.31.250.11": 16,
+    "172.31.250.12": 16,
+    "172.31.250.13": 16
+  }
+}

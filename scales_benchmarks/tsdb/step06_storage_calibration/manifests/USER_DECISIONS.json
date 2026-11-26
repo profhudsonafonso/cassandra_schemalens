@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-25T15:25:53.619725+00:00",
+  "decisions": [
+    {
+      "topic": "TSBS S3 runtime",
+      "answer": "Add E-core loaders (Recommended)",
+      "effect": "declared amendment for S3 only: 6 extra loader processes on E-cores 16-21 (separate from Cassandra CPUs 0-7,12-15); monitor stays on 22-23; re-freeze after S2 completes; S0-S2 keep the original 4-process loader",
+      "context": "S1 throughput client-bound (nodes median 3-100% CPU of 400%); frozen loader estimate ~34 h for TSBS S3"
+    },
+    {
+      "topic": "cleanup of Step 6 keyspaces",
+      "answer": "Authorize if needed (Recommended)",
+      "scope": "only sl_s6_* keyspaces recorded in OWNED_KEYSPACES.jsonl whose measurements are archived (RESULT.json); S3 reference keyspaces kept; snapshots from DROP cleared for that keyspace only; reclamation measured; plan hash logged; Step 1-5 resources never touched",
+      "trigger": "only when the disk gate becomes tight"
+    }
+  ]
+}

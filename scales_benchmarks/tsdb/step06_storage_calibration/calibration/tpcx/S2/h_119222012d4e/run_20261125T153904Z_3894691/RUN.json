@@ -1,0 +1,413 @@
+{
+  "attempt": 1,
+  "benchmark": "tpcx",
+  "deployment": "h_119222012d4e",
+  "disk_after": {
+    "free_bytes": 381369888768,
+    "reserve_bytes": 201173597388,
+    "total_bytes": 1005867986944,
+    "usable_above_reserve_bytes": 180196291380
+  },
+  "disk_before": {
+    "free_bytes": 382355206144,
+    "reserve_bytes": 201173597388,
+    "total_bytes": 1005867986944,
+    "usable_above_reserve_bytes": 181181608756
+  },
+  "error": "RuntimeError('worker failed: OperationTimedOut(\"errors={\\'172.31.250.11:9042\\': \\'Client request timeout. See Session.execute[_async](timeout)\\'}, last_host=172.31.250.11:9042\")\\nTraceback (most recent call last):\\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 321, in worker\\n    n += getattr(B, f\\'{bench}_load_unit\\')(px, v, scale, u, False)\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 279, in tpcx_load_unit\\n    self.X.CassandraClient.execute_write(client, self.writes[t], e); n += 1\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/tpcx_iot/v2_protocolo_v1/frozen_design/methodology/tpcx_iot/stage9/experiment.py\", line 246, in execute_write\\n    stmt=self.get_prepared(cql)\\n         ^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 273, in get_prepared\\n    client.prepared[cql] = proxy.prepare(cql)\\n                           ^^^^^^^^^^^^^^^^^^\\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 88, in prepare\\n    return self.s.prepare(q)\\n           ^^^^^^^^^^^^^^^^^\\n  File \"cassandra/cluster.py\", line 3188, in cassandra.cluster.Session.prepare\\n  File \"cassandra/cluster.py\", line 3185, in cassandra.cluster.Session.prepare\\n  File \"cassandra/cluster.py\", line 5013, in cassandra.cluster.ResponseFuture.result\\ncassandra.OperationTimedOut: errors={\\'172.31.250.11:9042\\': \\'Client request timeout. See Session.execute[_async](timeout)\\'}, last_host=172.31.250.11:9042\\n')",
+  "finished_utc": "2026-11-25T15:44:55.994130+00:00",
+  "keyspace": "sl_s6_tpcx_s2_h_119222012d4e",
+  "kind": "cover",
+  "loads": {
+    "seed": {
+      "client_peak_rss_bytes_per_worker": [
+        94953472,
+        94953472,
+        94953472,
+        94953472
+      ],
+      "columns_per_table": {
+        "ts0_series_raw": [
+          "driver_system_id",
+          "sensor_name",
+          "event_ts",
+          "event_id",
+          "sensor_reading",
+          "padding"
+        ]
+      },
+      "digest_per_table": {
+        "ts0_series_raw": "cbec67c1aae042214f4bfbc9d267dd45cbcbeef98e5a2603b5b080d86fabb80d"
+      },
+      "frozen_writes_reported": 78000,
+      "global_merged_rows": {},
+      "keyspace": "sl_s6_tpcx_s2_h_119222012d4e",
+      "loader_workers": {
+        "worker_cpus": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "workers": 4
+      },
+      "retries": {},
+      "seconds": 6.82,
+      "stable_gate": {
+        "checks": [
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T15:39:17.243981+00:00"
+          },
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T15:39:48.986388+00:00"
+          }
+        ],
+        "compaction_wait_seconds": 33.4,
+        "flush_seconds": 1.9,
+        "gate_reached_utc": "2026-11-25T15:39:48.987069+00:00"
+      },
+      "units": 13,
+      "worker_seconds": [
+        3.7,
+        3.8,
+        4.0,
+        4.1
+      ],
+      "writes_per_table": {
+        "ts0_series_raw": 78000
+      }
+    }
+  },
+  "logical": {
+    "entities": 200,
+    "entity": "station",
+    "logical_units": 378000,
+    "records": 378000,
+    "unit": "event"
+  },
+  "measurements": [
+    {
+      "aggregate_allocated_bytes": 9990144,
+      "aggregate_apparent_bytes": 9880927,
+      "aggregate_live_sstable_bytes": 9880927,
+      "aggregate_snapshot_allocated_bytes": 0,
+      "aggregate_total_sstable_bytes": 9880927,
+      "commitlog_allocated_bytes": 4229849088,
+      "compression_params": {
+        "ts0_series_raw": {
+          "chunk_length_in_kb": "16",
+          "class": "org.apache.cassandra.io.compress.LZ4Compressor"
+        }
+      },
+      "load_elapsed_seconds": 50.7,
+      "per_node": {
+        "sl_scales_tsdb_rf3_n1": {
+          "compaction_history_rows_for_keyspace": 0,
+          "histograms": {
+            "ts0_series_raw": {
+              "50%": {
+                "cell_count": 6.0,
+                "partition_size_bytes": 3311.0
+              },
+              "75%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "95%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "98%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "99%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "Max": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "Min": {
+                "cell_count": 2.0,
+                "partition_size_bytes": 925.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T15:39:51.859786+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1465786368,
+            "commitlog_apparent_bytes": 1509953536,
+            "keyspace_allocated_bytes": 3342336,
+            "keyspace_apparent_bytes": 3299741,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts0_series_raw": {
+                "allocated_bytes": 3342336,
+                "apparent_bytes": 3299741,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts0_series_raw-59e07380e8e611f19d37b5b1c7e3947d"
+              }
+            }
+          },
+          "tablestats": {
+            "ts0_series_raw": {
+              "bloom_filter_bytes": 1536,
+              "compression_ratio": 0.04244058537959111,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 37890,
+              "partition_max_bytes": 126934,
+              "partition_mean_bytes": 64594,
+              "partition_min_bytes": 925,
+              "partitions_estimate": 600,
+              "space_used_live_bytes": 3299741,
+              "space_used_total_bytes": 3299741,
+              "sstable_count": 2
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n2": {
+          "compaction_history_rows_for_keyspace": 0,
+          "histograms": {
+            "ts0_series_raw": {
+              "50%": {
+                "cell_count": 29.0,
+                "partition_size_bytes": 14237.0
+              },
+              "75%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "95%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "98%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "99%": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "Max": {
+                "cell_count": 258.0,
+                "partition_size_bytes": 126934.0
+              },
+              "Min": {
+                "cell_count": 18.0,
+                "partition_size_bytes": 8240.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T15:39:54.656764+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1368268800,
+            "commitlog_apparent_bytes": 1409290240,
+            "keyspace_allocated_bytes": 3354624,
+            "keyspace_apparent_bytes": 3311234,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts0_series_raw": {
+                "allocated_bytes": 3354624,
+                "apparent_bytes": 3311234,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts0_series_raw-59e07380e8e611f19d37b5b1c7e3947d"
+              }
+            }
+          },
+          "tablestats": {
+            "ts0_series_raw": {
+              "bloom_filter_bytes": 1536,
+              "compression_ratio": 0.042594257227080205,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 37890,
+              "partition_max_bytes": 126934,
+              "partition_mean_bytes": 69907,
+              "partition_min_bytes": 8240,
+              "partitions_estimate": 600,
+              "space_used_live_bytes": 3311234,
+              "space_used_total_bytes": 3311234,
+              "sstable_count": 2
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n3": {
+          "compaction_history_rows_for_keyspace": 0,
+          "histograms": {
+            "ts0_series_raw": {
+              "50%": {
+                "cell_count": 310.0,
+                "partition_size_bytes": 126934.0
+              },
+              "75%": {
+                "cell_count": 310.0,
+                "partition_size_bytes": 126934.0
+              },
+              "95%": {
+                "cell_count": 310.0,
+                "partition_size_bytes": 126934.0
+              },
+              "98%": {
+                "cell_count": 310.0,
+                "partition_size_bytes": 126934.0
+              },
+              "99%": {
+                "cell_count": 310.0,
+                "partition_size_bytes": 126934.0
+              },
+              "Max": {
+                "cell_count": 310.0,
+                "partition_size_bytes": 126934.0
+              },
+              "Min": {
+                "cell_count": 259.0,
+                "partition_size_bytes": 105779.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T15:39:57.490644+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1395793920,
+            "commitlog_apparent_bytes": 1442844672,
+            "keyspace_allocated_bytes": 3293184,
+            "keyspace_apparent_bytes": 3269952,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts0_series_raw": {
+                "allocated_bytes": 3293184,
+                "apparent_bytes": 3269952,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 1,
+                "table_dir": "ts0_series_raw-59e07380e8e611f19d37b5b1c7e3947d"
+              }
+            }
+          },
+          "tablestats": {
+            "ts0_series_raw": {
+              "bloom_filter_bytes": 768,
+              "compression_ratio": 0.042374233129749,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 36957,
+              "partition_max_bytes": 126934,
+              "partition_mean_bytes": 126934,
+              "partition_min_bytes": 105779,
+              "partitions_estimate": 600,
+              "space_used_live_bytes": 3269952,
+              "space_used_total_bytes": 3269952,
+              "sstable_count": 1
+            }
+          }
+        }
+      },
+      "phase": "after_seed"
+    }
+  ],
+  "monitor": {
+    "abort_reasons": [],
+    "cgroup_found": {
+      "sl_scales_tsdb_rf3_n1": true,
+      "sl_scales_tsdb_rf3_n2": true,
+      "sl_scales_tsdb_rf3_n3": true
+    },
+    "container_anon_bytes": {
+      "sl_scales_tsdb_rf3_n1": 2621702144,
+      "sl_scales_tsdb_rf3_n2": 2712735744,
+      "sl_scales_tsdb_rf3_n3": 2619416576
+    },
+    "container_file_cache_bytes": {
+      "sl_scales_tsdb_rf3_n1": 2256957440,
+      "sl_scales_tsdb_rf3_n2": 2254884864,
+      "sl_scales_tsdb_rf3_n3": 2339598336
+    },
+    "container_limit_reclaim_events": {
+      "sl_scales_tsdb_rf3_n1": 0,
+      "sl_scales_tsdb_rf3_n2": 0,
+      "sl_scales_tsdb_rf3_n3": 0
+    },
+    "gc_max_pause_ms": {
+      "sl_scales_tsdb_rf3_n1": 83264.0,
+      "sl_scales_tsdb_rf3_n2": 90202.0,
+      "sl_scales_tsdb_rf3_n3": 88523.0
+    },
+    "heap_used_mb": {
+      "sl_scales_tsdb_rf3_n1": 1082.28,
+      "sl_scales_tsdb_rf3_n2": 910.72,
+      "sl_scales_tsdb_rf3_n3": 991.8
+    },
+    "host_mem_available_min_bytes": 48210993152,
+    "loader_rss_bytes": 424747008,
+    "min_free_bytes": 381484482560,
+    "oom_events": {
+      "sl_scales_tsdb_rf3_n1": 0,
+      "sl_scales_tsdb_rf3_n2": 0,
+      "sl_scales_tsdb_rf3_n3": 0
+    },
+    "peak_incremental_disk_bytes": 870715392,
+    "start_free_bytes": 382355197952
+  },
+  "projection": {
+    "basis": "measured S1 x 10",
+    "gate_needed_bytes": 25867105075,
+    "predicted_aggregate_bytes": 48168960
+  },
+  "run_id": "20261125T153904Z_3894691",
+  "scale": "S2",
+  "started_utc": "2026-11-25T15:39:04.286692+00:00",
+  "status": "BLOCKED_RUNTIME",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/calibrate6.py\", line 158, in run_deployment\n    ld = LD.load_deployment(bench, v, scale, ks, rd / 'driver_logs', phase=ph, create=(i == 0), flag=str(ABORT))\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 384, in load_deployment\n    raise RuntimeError('worker failed: ' + bad[0]['error'] + '\\n' + bad[0].get('traceback', '')[-2000:])\nRuntimeError: worker failed: OperationTimedOut(\"errors={'172.31.250.11:9042': 'Client request timeout. See Session.execute[_async](timeout)'}, last_host=172.31.250.11:9042\")\nTraceback (most recent call last):\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 321, in worker\n    n += getattr(B, f'{bench}_load_unit')(px, v, scale, u, False)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 279, in tpcx_load_unit\n    self.X.CassandraClient.execute_write(client, self.writes[t], e); n += 1\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/tpcx_iot/v2_protocolo_v1/frozen_design/methodology/tpcx_iot/stage9/experiment.py\", line 246, in execute_write\n    stmt=self.get_prepared(cql)\n         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 273, in get_prepared\n    client.prepared[cql] = proxy.prepare(cql)\n                           ^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py\", line 88, in prepare\n    return self.s.prepare(q)\n           ^^^^^^^^^^^^^^^^^\n  File \"cassandra/cluster.py\", line 3188, in cassandra.cluster.Session.prepare\n  File \"cassandra/cluster.py\", line 3185, in cassandra.cluster.Session.prepare\n  File \"cassandra/cluster.py\", line 5013, in cassandra.cluster.ResponseFuture.result\ncassandra.OperationTimedOut: errors={'172.31.250.11:9042': 'Client request timeout. See Session.execute[_async](timeout)'}, last_host=172.31.250.11:9042\n\n",
+  "v3_deployment_id": null,
+  "validation": {
+    "after_seed": {
+      "exhaustive": {
+        "reason": "sampled-only scale",
+        "status": "NOT_RUN"
+      },
+      "exhaustive_seconds": 0.0,
+      "keyspace": "sl_s6_tpcx_s2_h_119222012d4e",
+      "mode": "SAMPLED_ORACLE_ONLY",
+      "oracle": {
+        "checked": 12,
+        "failed": [],
+        "scope": "12 frozen probes (2 windows, all stations) vs closed-form independent oracle",
+        "status": "PASS",
+        "watermark_step": 129
+      },
+      "status": "PASS",
+      "utc": "2026-11-25T15:39:57.543269+00:00"
+    }
+  }
+}
