@@ -1,0 +1,74 @@
+{
+ "benchmark": "tpcx",
+ "scale": "S1",
+ "deployment": "h_119222012d4e",
+ "kind": "cover",
+ "seconds": 7.6,
+ "tables": {
+  "ts0_series_raw": {
+   "partition_key": [
+    "driver_system_id",
+    "sensor_name"
+   ],
+   "clustering_key": [
+    "event_ts",
+    "event_id"
+   ],
+   "temporal_bucket_columns": [],
+   "entity_columns": [
+    "driver_system_id",
+    "sensor_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts0_series_raw (\n    driver_system_id text,\n    sensor_name text,\n    event_ts bigint,\n    event_id uuid,\n    sensor_reading double,\n    padding text,\n    PRIMARY KEY ((driver_system_id, sensor_name), event_ts, event_id)\n) WITH CLUSTERING ORDER BY (event_ts ASC, event_id ASC);",
+   "physical_rows": 37800,
+   "distinct_partitions": 60,
+   "distinct_temporal_buckets": "NOT_APPLICABLE",
+   "distinct_entity_bucket_combinations": "NOT_APPLICABLE",
+   "rows_per_partition": {
+    "n": 60,
+    "min": 630,
+    "max": 630,
+    "mean": 630.0,
+    "std_pop": 0.0,
+    "p50": 630,
+    "p95": 630,
+    "p99": 630,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 60,
+    "min": 596610,
+    "max": 596610,
+    "mean": 596610.0,
+    "std_pop": 0.0,
+    "p50": 596610,
+    "p95": 596610,
+    "p99": 596610,
+    "cv": 0.0
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "ST000",
+      "sensor_000"
+     ],
+     630
+    ],
+    [
+     [
+      "ST000",
+      "sensor_001"
+     ],
+     630
+    ],
+    [
+     [
+      "ST000",
+      "sensor_002"
+     ],
+     630
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-29T21:58:54.611658+00:00",
+  "status": "PREDECLARED_BEFORE_COMPUTING_ANY_TOLERANCE_AWARE_RESULT",
+  "strict_pareto": "unchanged method_eval.measured_pareto: objectives read (decision metric, ms), storage (live SSTable bytes summed over replicas), write (load seconds); all minimized; strict dominance; HBench unchanged",
+  "tolerance_rule": "a epsilon-dominates b iff for every objective o: a_o <= b_o * (1 + eps_o) AND for at least one objective o: a_o * (1 + eps_o) < b_o",
+  "eps_read": "A/A noise floor of the scenario (same value used by the Step 4/7 tie test; per benchmark, cohort and scale)",
+  "eps_storage": "0.02 (materiality predeclared in Step 6 config / analysis; not tuned)",
+  "eps_write": "p95 of |ln(t1/t2)| over all deployments of the scenario, where t1/t2 are the two independent Step 7 loads of the same deployment (correctness keyspace and benchmark keyspace, same loader policy); exp(p95)-1. If a scenario has no paired loads (TPCx: ingestion is measured, objective = ingest_seconds of 5 repetitions): eps_write = A/A-free estimate UNAVAILABLE -> use the across-repetition coefficient of variation p95 of the variant ingest_seconds",
+  "not_allowed": "thresholds are not tuned to maximize HBench retention; strict results are always reported next to tolerance-aware ones"
+}

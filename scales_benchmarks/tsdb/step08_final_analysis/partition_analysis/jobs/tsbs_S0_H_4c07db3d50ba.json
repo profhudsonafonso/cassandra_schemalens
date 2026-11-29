@@ -1,0 +1,73 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S0",
+ "deployment": "H_4c07db3d50ba",
+ "kind": "cover",
+ "seconds": 1.3,
+ "tables": {
+  "ts0_cpu_metric_raw": {
+   "partition_key": [
+    "hostname",
+    "metric_name"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "temporal_bucket_columns": [],
+   "entity_columns": [
+    "hostname",
+    "metric_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts0_cpu_metric_raw (\n    hostname text,\n    metric_name text,\n    timestamp_ns bigint,\n    value double,\n    PRIMARY KEY ((hostname, metric_name), timestamp_ns)\n) WITH CLUSTERING ORDER BY (timestamp_ns DESC);",
+   "physical_rows": 86400,
+   "distinct_partitions": 400,
+   "distinct_temporal_buckets": "NOT_APPLICABLE",
+   "distinct_entity_bucket_combinations": "NOT_APPLICABLE",
+   "rows_per_partition": {
+    "n": 400,
+    "min": 216,
+    "max": 216,
+    "mean": 216.0,
+    "std_pop": 0.0,
+    "p50": 216,
+    "p95": 216,
+    "p99": 216,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 400,
+    "min": 6696,
+    "max": 8424,
+    "mean": 7376.4,
+    "std_pop": 422.5823470046992,
+    "p50": 7344,
+    "p95": 8424,
+    "p99": 8424,
+    "cv": 0.05728842619769796
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "host_0",
+      "usage_guest"
+     ],
+     216
+    ],
+    [
+     [
+      "host_0",
+      "usage_guest_nice"
+     ],
+     216
+    ],
+    [
+     [
+      "host_0",
+      "usage_idle"
+     ],
+     216
+    ]
+   ]
+  }
+ }
+}

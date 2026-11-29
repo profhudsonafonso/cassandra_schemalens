@@ -1,0 +1,73 @@
+{
+ "benchmark": "iot",
+ "scale": "S2",
+ "deployment": "R3H_934e5af2474c",
+ "kind": "cover",
+ "seconds": 27.5,
+ "tables": {
+  "ts0_iot_raw": {
+   "partition_key": [
+    "device_id",
+    "sensor_name"
+   ],
+   "clustering_key": [
+    "timestamp_ms"
+   ],
+   "temporal_bucket_columns": [],
+   "entity_columns": [
+    "device_id",
+    "sensor_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts0_iot_raw (device_id text, sensor_name text, timestamp_ms bigint, value_double double, PRIMARY KEY ((device_id,sensor_name),timestamp_ms)) WITH CLUSTERING ORDER BY (timestamp_ms DESC);",
+   "physical_rows": 5400000,
+   "distinct_partitions": 1800,
+   "distinct_temporal_buckets": "NOT_APPLICABLE",
+   "distinct_entity_bucket_combinations": "NOT_APPLICABLE",
+   "rows_per_partition": {
+    "n": 1800,
+    "min": 3000,
+    "max": 3000,
+    "mean": 3000.0,
+    "std_pop": 0.0,
+    "p50": 3000,
+    "p95": 3000,
+    "p99": 3000,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 1800,
+    "min": 66000,
+    "max": 72000,
+    "mean": 71633.33333333333,
+    "std_pop": 1079.608982713443,
+    "p50": 72000,
+    "p95": 72000,
+    "p99": 72000,
+    "cv": 0.015071321303584595
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "d_0",
+      "s_0"
+     ],
+     3000
+    ],
+    [
+     [
+      "d_0",
+      "s_1"
+     ],
+     3000
+    ],
+    [
+     [
+      "d_1",
+      "s_0"
+     ],
+     3000
+    ]
+   ]
+  }
+ }
+}

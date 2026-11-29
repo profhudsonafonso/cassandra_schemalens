@@ -1,0 +1,70 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S3",
+ "deployment": "B_tsbs_series_bigint",
+ "kind": "baseline",
+ "seconds": 1567.6,
+ "tables": {
+  "baseline_series_bigint": {
+   "partition_key": [
+    "series_id"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "temporal_bucket_columns": [
+    "series_id (embedded #YYYY-MM-DD day suffix)"
+   ],
+   "entity_columns": [
+    "series_id (embedded host tags + metric)"
+   ],
+   "ddl": "CREATE TABLE baseline_series_bigint (series_id text, timestamp_ns bigint, value bigint, PRIMARY KEY (series_id, timestamp_ns))",
+   "physical_rows": 86400000,
+   "distinct_partitions": 800000,
+   "distinct_temporal_buckets": 2,
+   "distinct_entity_bucket_combinations": 800000,
+   "rows_per_partition": {
+    "n": 800000,
+    "min": 72,
+    "max": 144,
+    "mean": 108.0,
+    "std_pop": 36.0,
+    "p50": 72,
+    "p95": 144,
+    "p99": 144,
+    "cv": 0.3333333333333333
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 800000,
+    "min": 13608,
+    "max": 31680,
+    "mean": 21954.3939,
+    "std_pop": 7347.913860004266,
+    "p50": 15840,
+    "p95": 30384,
+    "p99": 30960,
+    "cv": 0.33468989822598866
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "cpu,hostname=host_0,region=eu-west-1,datacenter=eu-west-1a,rack=69,os=Ubuntu15.10,arch=x86,team=NYC,service=3,service_version=1,service_environment=test#usage_user#2020-01-01"
+     ],
+     144
+    ],
+    [
+     [
+      "cpu,hostname=host_0,region=eu-west-1,datacenter=eu-west-1a,rack=69,os=Ubuntu15.10,arch=x86,team=NYC,service=3,service_version=1,service_environment=test#usage_system#2020-01-01"
+     ],
+     144
+    ],
+    [
+     [
+      "cpu,hostname=host_0,region=eu-west-1,datacenter=eu-west-1a,rack=69,os=Ubuntu15.10,arch=x86,team=NYC,service=3,service_version=1,service_environment=test#usage_idle#2020-01-01"
+     ],
+     144
+    ]
+   ]
+  }
+ }
+}
