@@ -1,0 +1,47 @@
+{
+  "scenario": "tpcx S2 benchmark",
+  "status": "FAILED_INFRASTRUCTURE",
+  "run": "benchmark/tpcx/S2/run1",
+  "cause": "frozen isolation guard (no compaction in the measured keyspace during the window) incompatible with self-induced compaction: the measured dynamic ingestion of b_tpcx_logical_raw (300 000 events x ~1 KB into one table) produced 1 STCS compaction per node in the measured keyspace in each of the 3 attempts of rep 1",
+  "infrastructure_checks": "swap 0, no OOM, no JVM pause > 5 s, all UN in every attempt",
+  "windows_before_failure": [
+    {
+      "variant": "h_aba788b8e7b7",
+      "attempt": 1,
+      "guard": true,
+      "events_per_second": 134.7494,
+      "window_s": 2230.1
+    },
+    {
+      "variant": "h_119222012d4e_aa",
+      "attempt": 1,
+      "guard": true,
+      "events_per_second": 128.2138,
+      "window_s": 2343.4
+    },
+    {
+      "variant": "b_tpcx_logical_raw",
+      "attempt": 1,
+      "guard": false,
+      "events_per_second": 128.3599,
+      "window_s": 2340.4
+    },
+    {
+      "variant": "b_tpcx_logical_raw",
+      "attempt": 2,
+      "guard": false,
+      "events_per_second": 134.0235,
+      "window_s": 2241.7
+    },
+    {
+      "variant": "b_tpcx_logical_raw",
+      "attempt": 3,
+      "guard": false,
+      "events_per_second": 128.2209,
+      "window_s": 2342.9
+    }
+  ],
+  "not_observed_at": "S0, S1 (ingested volume too small to trigger compaction in the window)",
+  "implication": "at S2 and above, the frozen TPCx protocol cannot produce valid windows for single-table designs with large ingest; compaction becomes part of the measured workload. Reported as a scientific finding; partial raw reads are NOT used.",
+  "decision": "user: record as finding, stop (manifests/USER_DECISIONS.json)"
+}

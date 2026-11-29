@@ -1,0 +1,227 @@
+{
+  "code_sha256": {
+    "scales_benchmarks/tsdb/step04_single_node/benchmark/run_iot.py": "bb6226f808b2181855c381e91a76dd5abdae685423d58186bbcb09254f14ab38",
+    "scales_benchmarks/tsdb/step04_single_node/benchmark/run_tpcx.py": "c53290b82693a6c26d866470f4fed0051452d0d7ebbbffc911bfc0feea93ecf5",
+    "scales_benchmarks/tsdb/step04_single_node/benchmark/run_tsbs.py": "85689bb1ffb45c54061f4f4cb88b84694cf63d2fb2f5e4b147a6e044e3b71260",
+    "scales_benchmarks/tsdb/step04_single_node/common_s4.py": "3e72594c34c15cb0bd14a07f13cae2a841bd0656a0cfe2126e46cd2a1a9045ad",
+    "scales_benchmarks/tsdb/step04_single_node/tsbs_instances.py": "f776bc178d5ff532ef7562ab866ba70a36f295933085a160e929b590675299cc",
+    "scales_benchmarks/tsdb/step05_cluster/cluster/cluster_ctl.py": "d9ffce54e9cc0c3ca648ac73289b0f86f113fbb3daa4eaf1b22f469d9a75e8af",
+    "scales_benchmarks/tsdb/step05_cluster/cluster_env.py": "c88866bbb24efff6f0346216190e960ca356b5975a54001dac9fdf54178d0eac",
+    "scales_benchmarks/tsdb/step05_cluster/config/cluster_config.json": "a4edc5d837ac0fc6c95e917481809804b66611b30ca064e2b3eab2b0fad9f6c5",
+    "scales_benchmarks/tsdb/step06_storage_calibration/common6.py": "9e532b4ab7d3fa4e28492a3c4bce2a85f42c308ac97e2ba14a9027c65eeebfa8",
+    "scales_benchmarks/tsdb/step06_storage_calibration/config/calibration_config.json": "d34b952e876e4a6826f7782d9c38d7f269495aa43fe9087427902ce532363e3a",
+    "scales_benchmarks/tsdb/step06_storage_calibration/loader6.py": "de2df296b1aeda2db55f813cf44aab1b392132064728ae42c7366348882d8efb",
+    "scales_benchmarks/tsdb/step06_storage_calibration/validate6.py": "a33fb1c6bc10e15951726ef2cc67309caecf22afcfb2bab8fcb82aa30b70ddf4",
+    "scales_benchmarks/tsdb/step07_performance/monitor7.py": "6ff4194cdd96e7cc38bbf3f24c5ff66f2127befb622a877e6d866baa344e54e8",
+    "scales_benchmarks/tsdb/step07_performance/run7.py": "bf14d9de4c38afd209ecce583ebed86656eb668fe969c6d2846fe51b6df04d14"
+  },
+  "correctness_gate": {
+    "iot": "correctness mode: 229 instances x 6 variants vs source oracle (d_0..d_8); every timed result re-checked",
+    "tpcx": "frozen smoke mode at the scale (12 variants, every read vs closed-form oracle, material audit <= 50k events)",
+    "tsbs": "correctness mode: 1 repetition, harness pre-check of all 96 instance keys (36 full-roster re-bound to the actual host inventory) x 26 variants vs the independent in-memory Oracle + 1 checked round"
+  },
+  "created_utc": "2026-11-26T17:53:25.441281+00:00",
+  "disk_gate_bytes": {
+    "iot": {
+      "S0": 25774030848,
+      "S1": 25810649088,
+      "S2": 26174390272,
+      "S3": 29813194752
+    },
+    "tpcx": {
+      "S0": 25772556288,
+      "S1": 25789317120,
+      "S2": 25956712448,
+      "S3": 26234560512
+    },
+    "tsbs": {
+      "S0": 25781010432,
+      "S1": 25875144704,
+      "S2": 26834616320,
+      "S3": 36523737088
+    }
+  },
+  "environment": {
+    "cluster": "Step 5 cluster, SINGLE_HOST_MULTI_CONTAINER, 4.1.12 pinned digest, NTS dc1:3, LOCAL_QUORUM",
+    "cpus": "nodes 0-3/4-7/12-15; benchmark client 8-11; monitor 22-23",
+    "heap": "2 GiB per node (unchanged)",
+    "swap": "container memory-swap = memory = 6 GiB (verified swap.max = 0, swap.current = 0); host unchanged"
+  },
+  "execution_order": "S0 control -> S1 -> S2 -> S3; within a scale iot -> tpcx -> tsbs; correctness before benchmark; a failed gate blocks the scenario",
+  "first_freeze_utc": "2026-11-26T15:24:49.340249+00:00",
+  "identifiers": {
+    "historical_s0": "RF3_S0_STEP05_HISTORICAL",
+    "new_s0": "RF3_S0_STEP07_CONTROL (primary for cross-scale comparisons)"
+  },
+  "inherits": {
+    "file": "scales_benchmarks/tsdb/step04_single_node/manifests/PROTOCOL_FREEZE.json",
+    "iot": {
+      "container": "sl_s4_iot_s0_bench",
+      "decision_metric": "uniform-class workload mean = mean of the 12 class means (class mean = mean over the class instances); pooled-instance mean reported as diagnostic; Q1 with/without Q1_I00 as sensitivity",
+      "deployments": 6,
+      "expected_operations_per_repetition": 96180,
+      "expected_timed_operations_total": 412200,
+      "instances": 229,
+      "measurement_seed_base": 20261124,
+      "port": 9181,
+      "repetitions": 5,
+      "rounds_decision": "NO ADJUSTMENT: the V2 protocol (10 warm-ups + 60 rounds) is applied PER INSTANCE; estimated ~10 min/repetition from the V2 mean execution time (6.1 ms); decided before observing any Step 4 latency",
+      "timed_rounds_per_instance_variant": 60,
+      "warmup_per_instance_variant": 10
+    },
+    "sha256": "3638afc9b65bf1180ff088b94e75195fa4361b192e4d54bb71da60943941b3bc",
+    "step5_differences": "scales_benchmarks/tsdb/step05_cluster/manifests/PROTOCOL_FREEZE.json (3-node RF3 adapter)",
+    "tpcx": {
+      "container": "sl_s4_tpcx_s0",
+      "measurement_seed_base": 20261125,
+      "port": 9182,
+      "repetitions": 5,
+      "run_tag": "a40c11",
+      "state_isolation": "fresh keyspace per (repetition, variant, attempt)",
+      "variants": "the 12 V2 variants (9 V3-viable deployments + logical baseline + 2 A/A replicas)",
+      "workload": "unchanged frozen WORKLOAD (2 x 3 sensors, 130 + 500 steps, 120 reads, 2 read threads, watermark semantics)"
+    },
+    "tsbs": {
+      "container": "sl_s4_tsbs_nested",
+      "decision_cohort": "natural (primary); aligned reported as separate condition",
+      "deviation": "TSBS declared deviation of V2/V3 kept (2 warm-ups + 12 rounds per repetition)",
+      "measurement_seed_base": 20261126,
+      "port": 9183,
+      "repetitions": 5,
+      "rounds": 12,
+      "run_tag": "4c5e01",
+      "variants": "the 26 V3 variants (24 V3-viable + series_bigint baseline + A/A of rank 1)",
+      "warmup": 2
+    }
+  },
+  "invalidation_rules_predeclared": [
+    "isolation guard (compaction in the window) as in Steps 4/5",
+    "any node swap.current > 0",
+    "any new OOM/oom_kill event",
+    "any JVM pause > 5 s in the window (GCInspector)",
+    "any node not UN at the end of the window",
+    "invalid window -> discarded and repeated (harness: max 3 attempts) -> else FAILED_INFRASTRUCTURE",
+    "slow executions are never discarded; timeouts recorded separately, never as latencies"
+  ],
+  "isolation_policy": "all variants of one (benchmark, scale) loaded together, then measured in the frozen interleaved counterbalanced blocks (as in Step 5); one benchmark-scale at a time; same policy for the new S0 control",
+  "latency_outputs_before_this_freeze": [
+    "benchmark/iot/S0/run1/raw_latencies.csv",
+    "benchmark/tpcx/S0/run1/raw_reads.csv"
+  ],
+  "loading_policy": {
+    "applies_to": "IoT and TSBS materialization at ALL scales including the new S0 control (Step 6 loader; Step 5 loaded synchronously inside the harness: declared difference)",
+    "validation": "exhaustive row count + multiset digest of every keyspace before any measurement",
+    "worker_cpus": [
+      8,
+      9,
+      10,
+      11,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "workers": 10
+  },
+  "measurement_boundaries": {
+    "iot": "M.execute (CQL + all pages + client reconstruction); oracle comparison outside",
+    "tpcx": "read_probe (all requests/pages + merge); expected_rows_from_watermark outside; ingestion seconds as in Step 5",
+    "tsbs": "bind_read_requests + all requests/pages + execute_mock_rows; comparison outside"
+  },
+  "measurement_client": {
+    "loading_parallelism_is_not_benchmark_concurrency": true,
+    "policy": "Step 5 unchanged: one client process on CPUs 8-11; IoT/TSBS sequential queries; TPCx 2 read threads concurrent with the frozen synchronous ingestion (persist_all/persist_step with SQLite outbox)"
+  },
+  "run_tags": {
+    "iot": {
+      "S0": {
+        "benchmark": "a7b00b",
+        "correctness": "a7c00a"
+      },
+      "S1": {
+        "benchmark": "a7b10b",
+        "correctness": "a7c10a"
+      },
+      "S2": {
+        "benchmark": "a7b20b",
+        "correctness": "a7c20a"
+      },
+      "S3": {
+        "benchmark": "a7b30b",
+        "correctness": "a7c30a"
+      }
+    },
+    "tpcx": {
+      "S0": {
+        "benchmark": "a7b01b",
+        "correctness": "a7c01a"
+      },
+      "S1": {
+        "benchmark": "a7b11b",
+        "correctness": "a7c11a"
+      },
+      "S2": {
+        "benchmark": "a7b21b",
+        "correctness": "a7c21a"
+      },
+      "S3": {
+        "benchmark": "a7b31b",
+        "correctness": "a7c31a"
+      }
+    },
+    "tsbs": {
+      "S0": {
+        "benchmark": "a7b02b",
+        "correctness": "a7c02a"
+      },
+      "S1": {
+        "benchmark": "a7b12b",
+        "correctness": "a7c12a"
+      },
+      "S2": {
+        "benchmark": "a7b22b",
+        "correctness": "a7c22a"
+      },
+      "S3": {
+        "benchmark": "a7b32b",
+        "correctness": "a7c32a"
+      }
+    }
+  },
+  "scope": {
+    "blocked": {
+      "tpcx": {
+        "S3": "BLOCKED_RUNTIME (user decision; frozen protocol ~62 h, ~88 GB outbox)"
+      },
+      "tsbs": {
+        "S2": "BLOCKED_RUNTIME (user decision; frozen protocol lower bound ~127 h)",
+        "S3": "BLOCKED_RUNTIME (lower bound ~1 270 h)"
+      }
+    },
+    "decisions": "manifests/USER_DECISIONS.json",
+    "measured": {
+      "iot": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "tpcx": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "tsbs": [
+        "S0",
+        "S1"
+      ]
+    }
+  },
+  "seeds_and_schedules": "Step 4 measurement seeds and counterbalanced schedules reused unchanged (identical schedules across scales)",
+  "status": "FROZEN_AMENDMENT",
+  "superseded": [
+    "manifests/superseded/PROTOCOL_FREEZE_1.json"
+  ]
+}

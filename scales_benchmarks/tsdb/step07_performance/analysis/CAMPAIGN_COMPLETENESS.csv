@@ -1,0 +1,13 @@
+benchmark,scale,status,run,run_id,attempt,variants,timed_records,monitor_swap_bytes_peak,monitor_oom_delta,monitor_gc_max_pause_ms,monitor_pgmajfault_delta,monitor_dropped_messages,reason,attempts
+iot,S0,COMPLETE,run1,20261126T152930Z_2042573,1,6,412200,,,,,,,
+tpcx,S0,COMPLETE,run1,20261126T171132Z_2165705,1,12,7200,,,,,,,
+tsbs,S0,COMPLETE,run1,20261126T182524Z_2482488,1,26,49920,0,0,95.0,167,0,,
+iot,S1,COMPLETE,run1,20261126T205610Z_2809471,1,6,412200,0,0,86.0,76,0,,
+tpcx,S1,COMPLETE,run1,20261126T224656Z_3067323,1,12,7200,0,0,123.0,1369,0,,
+tsbs,S1,COMPLETE,run1,20261127T034942Z_3833490,1,26,49920,,,,,,,
+iot,S2,COMPLETE,run1,20261127T234335Z_1123197,1,6,412200,0,0,125.0,135,0,,
+iot,S3,COMPLETE,run1,20261128T174303Z_118108,1,6,412200,0,0,3188.0,5004,0,,
+tpcx,S3,BLOCKED_RUNTIME,,,,,,,,,,,"BLOCKED_RUNTIME (user decision; frozen protocol ~62 h, ~88 GB outbox)",
+tsbs,S2,BLOCKED_RUNTIME,,,,,,,,,,,BLOCKED_RUNTIME (user decision; frozen protocol lower bound ~127 h),
+tsbs,S3,BLOCKED_RUNTIME,,,,,,,,,,,BLOCKED_RUNTIME (lower bound ~1 270 h),
+tpcx,S2,FAILED_INFRASTRUCTURE,,,,,,,,,,,RuntimeError('isolation guard failed 3 times for b_tpcx_logical_raw rep 1'),1

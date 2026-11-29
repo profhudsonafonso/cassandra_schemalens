@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T21:44:02.877056+00:00",
+  "what_happened": "run7 reused the Step 5 adapter (cluster_env.apply); its start_container calls Step 5 cluster_ctl.verify(), which rewrites step05_cluster/cluster/raw/*.txt (12 nodetool snapshots) and appends to CLUSTER_VALIDATION_HISTORY.jsonl, once per harness start",
+  "files": 13,
+  "detected_by": "Step 7 PROTECTED_HASHES_AFTER comparison",
+  "recovery": "exact originals restored from git commit 3ab8a50 (trusted copy, provenance established); Step 5 CLUSTER_VALIDATION.json was never rewritten (write-once)",
+  "step7_versions_archived": "manifests/step05_files_written_during_step7",
+  "step7_verifications_recorded": 30,
+  "all_step7_verifications_pass": true,
+  "impact": "none on measurements; the archived records are themselves Step 7 evidence of cluster health before each harness"
+}

@@ -1,0 +1,40 @@
+{
+  "commitlog_bytes_per_node": {
+    "sl_scales_tsdb_rf3_n1": 28672,
+    "sl_scales_tsdb_rf3_n2": 28672,
+    "sl_scales_tsdb_rf3_n3": 24576
+  },
+  "created_utc": "2026-11-26T14:55:02.287954+00:00",
+  "device": "/dev/nvme0n1p2 (single shared filesystem: datasets, Docker root, 3 volumes, commitlogs, outputs)",
+  "existing_cassandra_bytes_per_node": {
+    "sl_scales_tsdb_rf3_n1": 42292965376,
+    "sl_scales_tsdb_rf3_n2": 42293858304,
+    "sl_scales_tsdb_rf3_n3": 42295775232
+  },
+  "free_bytes": 259867951104,
+  "gate_rule": "reserve = max(20 GiB, 20%); per benchmark-scale peak = retained + largest deployment (compaction) + 24 GiB commitlog + outputs",
+  "per_benchmark_scale_retained_bytes": {
+    "iot S0": 6955008.0,
+    "iot S1": 65126400.0,
+    "iot S2": 647942144.0,
+    "iot S3": 6496178176.0,
+    "tpcx S0": 60948480.0,
+    "tpcx S1": 436899840.0,
+    "tpcx S2": 4177305600.0,
+    "tpcx S3": 10426757120.0,
+    "tsbs S0-N": 109154304.0,
+    "tsbs S1-N": 1039769600.0,
+    "tsbs S2-N": 10524991488.0,
+    "tsbs S3-N": 106653564928.0
+  },
+  "reserve_bytes": 201173597388,
+  "total_bytes": 1005867986944,
+  "tpcx_outbox_bytes": {
+    "tpcx S0": 353808000,
+    "tpcx S1": 3538080000,
+    "tpcx S2": 35380800000,
+    "tpcx S3": 88452000000
+  },
+  "usable_above_reserve_bytes": 58694353716,
+  "usable_after_full_step6_cleanup_bytes": 185127584564
+}
