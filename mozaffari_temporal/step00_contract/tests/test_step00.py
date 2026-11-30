@@ -120,7 +120,8 @@ FIREWALL = re.compile(r'source[/\\]reported|reported_results')
 def firewall_violations(root):
     bad = []
     for p in root.rglob('*'):
-        if p.suffix in ('.py', '.sh', '.ipynb') and p.is_file() and not any(x in p.parts for x in ('step00_contract', 'step07_analysis', 'mzf_code', '.venv_mzf')):
+        # tests/ are excluded: they only assert the ABSENCE of these strings in the code they check (fixed in Step 03)
+        if p.suffix in ('.py', '.sh', '.ipynb') and p.is_file() and not any(x in p.parts for x in ('step00_contract', 'step07_analysis', 'mzf_code', '.venv_mzf', 'tests')):
             if FIREWALL.search(p.read_text(errors='ignore')):
                 bad.append(str(p))
     return bad
