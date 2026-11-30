@@ -1,0 +1,11 @@
+{
+  "tpcx_smoke_attempt1": {"error": "ValueError: Cannot set Session.default_timeout while using Configuration Profiles",
+    "cause": "frozen TPCx harness sets session.default_timeout=30; driver forbids legacy setters once the adapter uses execution profiles",
+    "fix": "cluster_env maps default_timeout onto the default profile request_timeout (same 30 s as Step 4); legacy consistency setters are logged and ignored (LOCAL_QUORUM kept)",
+    "data_effect": "failed before creating any keyspace; no measurement"},
+  "tsbs_live_attempt1_rounds0": {"error": "ValueError: empty csv raw_latencies.csv",
+    "cause": "correctness mode used 0 measured rounds; the harness refuses to write an empty raw CSV after the window",
+    "evidence_retained": "status reached window_start, which the harness emits only after the oracle pre-check of all 96 instances x 26 variants passed (any mismatch raises AssertionError first)",
+    "fix": "repeat with 1 oracle-checked round and a new keyspace tag c5c002; the c5c001 keyspaces are kept (never dropped), quiescent and flushed",
+    "data_effect": "no latency used anywhere"}
+}

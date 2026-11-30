@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-11-25T12:28:11.329278+00:00",
+  "incident_record": "scales_benchmarks/tsdb/step05_cluster/manifests/STEP04_EVIDENCE_INCIDENT.json (preserved unchanged)",
+  "affected_file": "scales_benchmarks/tsdb/step04_single_node/preflight/DISK_PREFLIGHT.json",
+  "current_file_sha256": "1efedeffa7d2d3652df40c933868c8a44a068589081ad85b1c0072d5f3c00ee4",
+  "current_file_content_nature": "disk snapshot written at the START OF STEP 5 (2026-11-24), not the Step 4 original",
+  "current_file_created_utc_field": "2026-11-24T23:38:31.542367+00:00",
+  "search_for_trusted_copy": {
+    "git_history": "never committed before the overwrite (first commit of scales_benchmarks/ is 3ab8a50, after the incident)",
+    "step4_manifests": "no SHA-256 of the original exists (Step 4 PROTECTED_HASHES and BENCHMARK_OUTPUTS_SHA256 do not cover preflight/)",
+    "filesystem_search": "only two DISK_PREFLIGHT.json exist (Step 4 overwritten copy, Step 5 own file); no backup",
+    "session_transcript": "the original content was never printed in full, and with no reference hash its provenance could not be established anyway"
+  },
+  "recovery_status": "NOT_RECOVERABLE_NO_TRUSTED_COPY",
+  "reconstruction": "NOT_PERFORMED (historical disk values are not reconstructed or presented as original evidence)",
+  "what_remains_trustworthy": [
+    "Step 4 run log / STEP04_REPORT.md section 4 (narrative values: one filesystem /dev/nvme0n1p2, ~364 GiB free at 4C start, ~390.7 GB at end)",
+    "Step 4 CAPACITY_PROJECTION_RF1_RF3.csv (available_disk_bytes column recorded at Step 4 time)"
+  ],
+  "impact": "none on measurements, gates or selection: the file is a pre-run disk snapshot; all Step 4 disk gates were also logged per load in disk_checks.jsonl",
+  "git_checkpoint_label": "the committed copy (3ab8a50) is the Step 5-start snapshot and is labelled by this report and by the Step 5 incident record",
+  "prevention": "Step 5 preflight5.disk_roles() and Step 6 preflight6 write only inside their own step folder; Step 6 does not call any function that writes outside step06_storage_calibration"
+}

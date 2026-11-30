@@ -1,0 +1,35 @@
+{
+  "iot": {
+    "certified_benchmark": "NOT_APPLICABLE (IoT-Benchmark has no certification)",
+    "classification": "OFFICIAL_KIT_ADAPTED",
+    "custom_cassandra_adapter": "YES (SchemaLens Cassandra tables TS0/TS2/TS4 + reference table; iot_v1/measure.py)",
+    "custom_fixed_query_replay": "YES: the same 12 parameter objects are replayed 300 times per variant",
+    "official_generator": "YES (data): generateDataMode of the pinned commit; CSV hash equals the generation manifest",
+    "official_query_semantics": "PARTIAL: parameter objects sampled from the official GenerateQueryWorkLoad Java API (1 sample per operation, QUERY_SEED 531107), then translated to Cassandra; \"dialect SQL equivalence not independently verified\" (query_instances_pilot.json correctness_status); native_query_seed_replayed=false (A1 manifest)",
+    "official_source": "YES - thulab/iot-benchmark @ 62e0dc100e56443978c8b4c66472b1d8a7ef0238",
+    "research_adaptation": "YES",
+    "upstream_use_case_subset": "12 of 15 upstream Operation values; excluded: DEVICE_QUERY, INGESTION, VERIFICATION_QUERY; DOUBLE-only data (INSERT_DATATYPE_PROPORTION 0:0:0:0:1:...); table dialect"
+  },
+  "tpcx_iot": {
+    "certified_benchmark": "NO - repository states it \"must not be represented as compliant TPCx-IoT 2.1.2\"",
+    "classification": "RESEARCH_REIMPLEMENTATION",
+    "custom_cassandra_adapter": "YES (stage9 CQL driver, SQLite outbox)",
+    "custom_fixed_query_replay": "YES (frozen probe schedule)",
+    "official_generator": "NO - in-project deterministic generator (stage9/experiment.py events())",
+    "official_query_semantics": "NO/UNVERIFIED - Q_READ_2_WINDOWS predicate_confidence=ASSUMPTION_TO_VERIFY_IN_KIT (query_manifest.csv)",
+    "official_source": "NO - the TPCx-IoT kit is not used; Stage 1-3 workload hypothesis \"sensor-name-only / raw_read\"",
+    "research_adaptation": "YES",
+    "upstream_use_case_subset": "research adaptation of one ingest + one two-window read"
+  },
+  "tsbs": {
+    "certified_benchmark": "NOT_APPLICABLE",
+    "classification": "OFFICIAL_KIT_ADAPTED",
+    "custom_cassandra_adapter": "YES (SchemaLens tables + original series_bigint baseline)",
+    "custom_fixed_query_replay": "YES (96 frozen instance keys)",
+    "official_generator": "YES (data): tsbs_generate_data built from the pinned module (tsbs_build_info.txt), series_bigint -> series_double lossless adapter",
+    "official_query_semantics": "PARTIAL: the 16 template names/definitions are the official cpu-only/devops set, but query instances come from the in-project generator (stage9/instances.py) and are executed as SchemaLens CQL plans; tsbs_generate_queries is not used",
+    "official_source": "YES - timescale/tsbs @ 8323e59c74027b108f4ad5ec5d3e498b0101a02e",
+    "research_adaptation": "YES (Cassandra target, instance generator, oracle)",
+    "upstream_use_case_subset": "selected_upstream_use_case = cpu-only; upstream use cases at the commit: cpu-only, devops, iot (cpu-only is an alias of devops queries); iot use case not used"
+  }
+}

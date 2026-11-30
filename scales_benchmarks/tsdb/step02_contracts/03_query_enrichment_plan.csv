@@ -1,0 +1,31 @@
+benchmark,query_class,upstream_operation,current_unique_instances,target_unique_instances,prepared_unique_instances,status,distinct_parameter_domain_note,source,semantic_guard,stage7_reselection,adds_workload_operation
+iot_benchmark,Q1,PRECISE_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q2,RANGE_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q3,VALUE_RANGE_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q4,AGG_RANGE_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q5,AGG_VALUE_QUERY,1,20,9,UNAVAILABLE_DISTINCT_SAMPLES,only 9 distinct parameter objects in 200 generator rounds (parameter domain exhausted),"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q6,AGG_RANGE_VALUE_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q7,GROUP_BY_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q8,LATEST_POINT_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q9,RANGE_QUERY_ORDER_BY_TIME_DESC,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q10,VALUE_RANGE_QUERY_ORDER_BY_TIME_DESC,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q11,GROUP_BY_QUERY_ORDER_BY_TIME_DESC,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+iot_benchmark,Q12,SET_OP_QUERY,1,20,20,TARGET_REACHED,,"official GenerateQueryWorkLoad (QUERY_SEED 531107, client 0), round-robin capture",structural_signature == frozen signature,False,False
+tpcx_iot,Q_INGEST,Q_INGEST,3780,3780,3780,FROZEN_UNCHANGED,probes per execution / events per execution at S0,frozen research generator,06_tpcx_query_contract.json,False,False
+tpcx_iot,Q_READ_2_WINDOWS,Q_READ_2_WINDOWS,120,120,120,FROZEN_UNCHANGED,probes per execution / events per execution at S0,frozen research generator,06_tpcx_query_contract.json,False,False
+tsbs,Q01,single-groupby-1-1-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q02,single-groupby-1-1-12,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q03,single-groupby-1-8-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q04,single-groupby-5-1-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q05,single-groupby-5-1-12,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q06,single-groupby-5-8-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q07,cpu-max-all-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q08,cpu-max-all-8,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q09,cpu-max-all-32-24,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q10,double-groupby-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q11,double-groupby-5,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q12,double-groupby-all,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q13,high-cpu-1,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q14,high-cpu-all,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q15,lastpoint,1,1,1,FROZEN_UNCHANGED,fidelity: SEMANTICALLY_EQUIVALENT,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False
+tsbs,Q16,groupby-orderby-limit,6,6,6,FROZEN_UNCHANGED,fidelity: PARAMETERIZATION_DIFFERENT_BUT_SAFE,frozen project generator (seed 20261118),05_tsbs_query_fidelity_check.json,False,False

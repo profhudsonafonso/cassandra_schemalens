@@ -1,0 +1,50 @@
+{
+  "authorization": "NOT GRANTED YET",
+  "cgroup_driver": "systemd",
+  "cgroup_version": "2",
+  "commands": [
+    "docker update --memory 6g --memory-swap 6g sl_scales_tsdb_rf3_n1",
+    "docker update --memory 6g --memory-swap 6g sl_scales_tsdb_rf3_n2",
+    "docker update --memory 6g --memory-swap 6g sl_scales_tsdb_rf3_n3",
+    "start sequentially (seed first) with cluster_ctl cold-restart procedure"
+  ],
+  "created_utc": "2026-11-26T14:55:02.251740+00:00",
+  "current": {
+    "sl_scales_tsdb_rf3_n1": {
+      "CpusetCpus": "0-3",
+      "Memory": 6442450944,
+      "MemorySwap": 12884901888
+    },
+    "sl_scales_tsdb_rf3_n2": {
+      "CpusetCpus": "4-7",
+      "Memory": 6442450944,
+      "MemorySwap": 12884901888
+    },
+    "sl_scales_tsdb_rf3_n3": {
+      "CpusetCpus": "12-15",
+      "Memory": 6442450944,
+      "MemorySwap": 12884901888
+    }
+  },
+  "docker_server": "29.10.0",
+  "failure_status": "BLOCKED_SWAP_REMEDIATION (no latency measurement)",
+  "host_swap": "NAME      TYPE SIZE USED PRIO\n/swap.img file   8G 2.4G   -1",
+  "host_vm_swappiness": "60",
+  "kernel": "7.0.0-38-generic",
+  "observed_problem": "MemorySwap = 12 GiB (6 GiB RAM + 6 GiB swap); Step 6: ~0.5 GB swapped per node, ~18k major faults, JVM pauses 60-90 s",
+  "proposed": {
+    "host": "vm.swappiness and host swap NOT changed",
+    "jvm_heap": "2G (unchanged, MAX_HEAP_SIZE env)",
+    "memory": "6g",
+    "memory_swap": "6g (no swap allowance: cgroup memory.swap.max = 0)",
+    "unchanged": "image digest, cpusets, network/IPs, volumes, cluster name, DC/rack, snitch, HEAP_NEWSIZE, labels"
+  },
+  "swap_limit_support": true,
+  "verification": [
+    "docker inspect HostConfig.MemorySwap == 6442450944",
+    "cgroup memory.swap.max == 0",
+    "cgroup memory.swap.current == 0 after start",
+    "memory.events oom/oom_kill unchanged",
+    "all 3 UN, schema agreement, driver discovers 3, replica endpoints 3"
+  ]
+}

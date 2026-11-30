@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-11-26T15:04:18.028218+00:00",
+  "decisions": [
+    {
+      "topic": "cleanup",
+      "answer": "Plan + smoke (Recommended)",
+      "authorized_plans": {
+        "../step06_storage_calibration/manifests/CLEANUP_PLAN.json": "b698b1fe58e963b1f314ab0d3c254f660f865a65127e19686767ac3b324deee2",
+        "preflight/CLEANUP_SMOKE_PLAN.json": "15e50ce8a9a1cfbaeb8bc67d054bf3c0bbf60f93baddca831bbb243fd6446fee"
+      }
+    },
+    {
+      "topic": "swap remediation",
+      "answer": "Authorize (Recommended)",
+      "change": "docker update --memory 6g --memory-swap 6g on sl_scales_tsdb_rf3_n{1,2,3}; host unchanged"
+    },
+    {
+      "topic": "TPCx S3",
+      "answer": "Mark BLOCKED_RUNTIME (Recommended)",
+      "effect": "TPCx S0-S2 frozen protocol; S3 BLOCKED_RUNTIME with estimate (~62 h, ~88 GB outbox)"
+    },
+    {
+      "topic": "TSBS S2",
+      "answer": "Frozen protocol; S2/S3 blocked (Recommended)",
+      "effect": "TSBS S0-N, S1-N frozen 5 x (2+12); S2-N, S3-N BLOCKED_RUNTIME with estimates"
+    },
+    {
+      "topic": "TPCx S2 after power outage",
+      "answer": "Run it (~62 h)",
+      "recorded_utc": "2026-11-28T16:57:25.655536+00:00",
+      "context": "interrupted smoke measured 83-130 ev/s at 200 stations; frozen protocol estimate revised from ~25 h to ~62 h; outbox ~35 GB"
+    },
+    {
+      "topic": "TPCx S2 isolation-guard incompatibility",
+      "answer": "Record as finding, stop (Recommended)",
+      "recorded_utc": "2026-11-29T21:42:32.134383+00:00",
+      "effect": "TPCx S2 = FAILED_INFRASTRUCTURE; no rule changed after outcomes"
+    }
+  ]
+}

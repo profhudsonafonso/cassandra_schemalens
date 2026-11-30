@@ -1,0 +1,32 @@
+{
+  "all_scales_pass_rule_up_front": true,
+  "created_utc": "2026-11-24T15:26:57.497134+00:00",
+  "estimates_bytes": {
+    "iot_S1": 18900000,
+    "iot_S2": 189000000,
+    "iot_S3": 1890000000,
+    "tpcx_S1": 56700000,
+    "tpcx_S2": 567000000,
+    "tpcx_S3": 1417500000,
+    "tsbs_S1": 39600000,
+    "tsbs_S2": 396000000,
+    "tsbs_S3": 3960000000
+  },
+  "filesystem": {
+    "1B-blocks": "1005867986944",
+    "Avail": "394766786560",
+    "Filesystem": "/dev/nvme0n1p2",
+    "Mounted": "/",
+    "Type": "ext4",
+    "Used": "559930429440"
+  },
+  "free_bytes": 394766786560,
+  "min_free_after_rule_bytes": 201173597388,
+  "note": "each scale is re-checked immediately before its generation (generation_log.json / manifests)",
+  "path": "/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks_data",
+  "projected_free_after_all_bytes": 386232086560,
+  "rule": "skip a scale if free - estimated_bytes < max(20 GiB, 20% filesystem capacity) -> SKIPPED_CAPACITY",
+  "total_bytes": 1005867986944,
+  "total_estimate_bytes": 8534700000,
+  "used_bytes": 559930429440
+}

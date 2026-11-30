@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-25T18:43:12.164295+00:00",
+  "run": "calibration/tpcx/S2/h_119222012d4e/run_20261125T153904Z_3894691",
+  "recorded_status": "BLOCKED_RUNTIME",
+  "cause": "prepare() OperationTimedOut during whole-node JVM stall: ParNew GC 83264-90202 ms on all 3 nodes (Cassandra system.log GCInspector), caused by host swapping of container memory (cgroup swap ~0.48-0.54 GB per node, pgmajfault ~18k, vm.swappiness=60, docker default memory-swap = 2x memory)",
+  "partial_keyspace": "sl_s6_tpcx_s2_h_119222012d4e kept (after_seed measured, dynamic incomplete); not used",
+  "fix": "config amendment 4 (retry scope + backoff); cluster and host settings unchanged",
+  "original_RUN_json_modified": false
+}

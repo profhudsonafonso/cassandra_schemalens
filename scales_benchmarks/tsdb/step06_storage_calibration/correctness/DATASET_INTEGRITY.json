@@ -1,0 +1,128 @@
+{
+  "created_utc": "2026-11-25T12:27:38.650984+00:00",
+  "iot": {
+    "S1": {
+      "all_ok": true,
+      "devices_expected": 90,
+      "devices_present": 90,
+      "failures": [],
+      "files": 542,
+      "manifest": "scales_benchmarks_data/iot/S1/dataset/MANIFEST.sha256",
+      "step3_cross_scale": "True"
+    },
+    "S2": {
+      "all_ok": true,
+      "devices_expected": 900,
+      "devices_present": 900,
+      "failures": [],
+      "files": 5402,
+      "manifest": "scales_benchmarks_data/iot/S2/dataset/MANIFEST.sha256",
+      "step3_cross_scale": "True"
+    },
+    "S3": {
+      "all_ok": true,
+      "devices_expected": 9000,
+      "devices_present": 9000,
+      "failures": [],
+      "files": 54002,
+      "manifest": "scales_benchmarks_data/iot/S3/dataset/MANIFEST.sha256",
+      "step3_cross_scale": "True"
+    },
+    "nested_step3": {
+      "S0R": "PASS",
+      "S1": "PASS",
+      "S2": "PASS",
+      "S3": "PASS"
+    },
+    "query_instances": "229 catalog instances; all reference only d_0..d_8 (present at every scale)"
+  },
+  "status": "PASS",
+  "tpcx": {
+    "S0": {
+      "all_ok": true,
+      "events_expected": 3780,
+      "failures": [],
+      "files": 1,
+      "manifest": "scales_benchmarks_data/tpcx/S0/dataset/MANIFEST.sha256",
+      "stations_expected": 2,
+      "step3_cross_scale": "True"
+    },
+    "S1": {
+      "all_ok": true,
+      "events_expected": 37800,
+      "failures": [],
+      "files": 1,
+      "manifest": "scales_benchmarks_data/tpcx/S1/dataset/MANIFEST.sha256",
+      "stations_expected": 20,
+      "step3_cross_scale": "True"
+    },
+    "S2": {
+      "all_ok": true,
+      "events_expected": 378000,
+      "failures": [],
+      "files": 1,
+      "manifest": "scales_benchmarks_data/tpcx/S2/dataset/MANIFEST.sha256",
+      "stations_expected": 200,
+      "step3_cross_scale": "True"
+    },
+    "S3": {
+      "all_ok": true,
+      "events_expected": 945000,
+      "failures": [],
+      "files": 1,
+      "manifest": "scales_benchmarks_data/tpcx/S3/dataset/MANIFEST.sha256",
+      "stations_expected": 500,
+      "step3_cross_scale": "True"
+    },
+    "nested_step3": {
+      "S0": "PASS",
+      "S1": "PASS",
+      "S2": "PASS",
+      "S3": "PASS"
+    }
+  },
+  "tsbs": {
+    "S0": {
+      "adapted_lines": 86400,
+      "all_ok": true,
+      "expected_sha256": "ba8f1aadf68c9c5a99bf807d250ca6de671859c0a79b364ef6c6a0398f54f817",
+      "file": "scales_benchmarks_data/tsbs_nested/S0-N/tsbs_cpu_only_cassandra_double.txt.gz",
+      "hosts": 40,
+      "hosts_expected": 40,
+      "population": "S0-N (Step 4 recovery from the S3 master)"
+    },
+    "S1": {
+      "adapted_lines": 864000,
+      "all_ok": true,
+      "expected_sha256": "0df9ddb23e4cdf3fb5357f4976a7f5a6c12c5a235510ccb983258d5b6def62af",
+      "file": "scales_benchmarks_data/tsbs_nested/S1-N/tsbs_cpu_only_cassandra_double.txt.gz",
+      "hosts": 400,
+      "hosts_expected": 400,
+      "population": "S1-N (Step 4 recovery from the S3 master)"
+    },
+    "S2": {
+      "adapted_lines": 8640000,
+      "all_ok": true,
+      "expected_sha256": "37bb8c6ddfb7f5269f9a3f3e0cb934745a97adb9a207047c3243de3286fb877c",
+      "file": "scales_benchmarks_data/tsbs_nested/S2-N/tsbs_cpu_only_cassandra_double.txt.gz",
+      "hosts": 4000,
+      "hosts_expected": 4000,
+      "population": "S2-N (Step 4 recovery from the S3 master)"
+    },
+    "S3": {
+      "adapted_lines": null,
+      "all_ok": true,
+      "expected_sha256": "244959072b9f6e7b99cb6a583abd450bb12acd98086a80131e7dbddec6587085",
+      "file": "scales_benchmarks_data/tsbs/S3/dataset/tsbs_cpu_only_cassandra_double.txt.gz",
+      "hosts": 40000,
+      "hosts_expected": 40000,
+      "population": "S3 master (S3-N)"
+    },
+    "step4_nested_validation": {
+      "NESTED_RECOVERY": "PASS",
+      "all_adjacent_equal": true,
+      "all_counts_match": true
+    },
+    "step4_query_compatibility": "PASS"
+  }
+}

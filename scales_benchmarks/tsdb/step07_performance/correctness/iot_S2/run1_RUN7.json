@@ -1,0 +1,113 @@
+{
+  "attempt": 1,
+  "benchmark": "iot",
+  "finished_utc": "2026-11-27T23:43:34.996644+00:00",
+  "loads": [
+    {
+      "exhaustive_validation": {
+        "iot_reference_table": {
+          "count_equal": true,
+          "digest_equal": true,
+          "rows_read": 2700000,
+          "rows_written": 2700000
+        }
+      },
+      "keyspace": "sl_s7_iotc_s2_reference",
+      "label": "BASELINE_ORIGINAL",
+      "load_seconds": 39.94,
+      "retries": {},
+      "seconds_total": 46.9,
+      "validation_status": "PASS",
+      "writes": 2700000
+    },
+    {
+      "exhaustive_validation": {
+        "ts0_iot_raw": {
+          "count_equal": true,
+          "digest_equal": true,
+          "rows_read": 5400000,
+          "rows_written": 5400000
+        }
+      },
+      "keyspace": "sl_s7_iotc_s2_r3h_934e5af2474c",
+      "label": "R3H_934e5af2474c",
+      "load_seconds": 79.76,
+      "retries": {},
+      "seconds_total": 88.0,
+      "validation_status": "PASS",
+      "writes": 5400000
+    },
+    {
+      "exhaustive_validation": {
+        "ts2_iot_wide": {
+          "count_equal": true,
+          "digest_equal": true,
+          "rows_read": 2700000,
+          "rows_written": 2700000
+        }
+      },
+      "keyspace": "sl_s7_iotc_s2_r3h_d2ea1974de53",
+      "label": "R3H_d2ea1974de53",
+      "load_seconds": 48.82,
+      "retries": {},
+      "seconds_total": 56.0,
+      "validation_status": "PASS",
+      "writes": 2700000
+    },
+    {
+      "exhaustive_validation": {
+        "ts2_iot_wide_unbucketed": {
+          "count_equal": true,
+          "digest_equal": true,
+          "rows_read": 2700000,
+          "rows_written": 2700000
+        }
+      },
+      "keyspace": "sl_s7_iotc_s2_r3h_38939db96444",
+      "label": "R3H_38939db96444",
+      "load_seconds": 42.01,
+      "retries": {},
+      "seconds_total": 49.9,
+      "validation_status": "PASS",
+      "writes": 2700000
+    },
+    {
+      "exhaustive_validation": {
+        "ts2_iot_wide_unbucketed": {
+          "count_equal": true,
+          "digest_equal": true,
+          "rows_read": 2700000,
+          "rows_written": 2700000
+        }
+      },
+      "keyspace": "sl_s7_iotc_s2_r3h_38939db96444_aa",
+      "label": "R3H_38939db96444_AA",
+      "load_seconds": 42.12,
+      "retries": {},
+      "seconds_total": 48.5,
+      "validation_status": "PASS",
+      "writes": 2700000
+    }
+  ],
+  "mode": "correctness",
+  "monitor": {
+    "abort_reasons": [],
+    "anon_bytes": 2713030656,
+    "client_rss_bytes": 126246912,
+    "dropped_messages": 0,
+    "file_cache_bytes": 990597120,
+    "gc_max_pause_ms": 96.0,
+    "heap_used_mb": 1546.7,
+    "min_free_bytes": 377444831232,
+    "oom_delta": 0,
+    "pending_compactions": 2,
+    "pgmajfault_delta": 59,
+    "swap_bytes": 0
+  },
+  "out": "/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step07_performance/correctness/iot_S2/run1",
+  "run_id": "20261127T233734Z_1104747",
+  "run_tag": "a7c20a",
+  "scale": "S2",
+  "started_utc": "2026-11-27T23:37:34.559698+00:00",
+  "status": "COMPLETE"
+}

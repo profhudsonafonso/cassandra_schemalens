@@ -1,0 +1,424 @@
+{
+  "attempt": 1,
+  "benchmark": "iot",
+  "deployment": "R3H_38939db96444",
+  "disk_after": {
+    "free_bytes": 383250989056,
+    "reserve_bytes": 201173597388,
+    "total_bytes": 1005867986944,
+    "usable_above_reserve_bytes": 182077391668
+  },
+  "disk_before": {
+    "free_bytes": 384092798976,
+    "reserve_bytes": 201173597388,
+    "total_bytes": 1005867986944,
+    "usable_above_reserve_bytes": 182919201588
+  },
+  "finished_utc": "2026-11-25T15:36:30.959869+00:00",
+  "keyspace": "sl_s6_iot_s2_r3h_38939db96444",
+  "kind": "cover",
+  "loads": {
+    "load": {
+      "client_peak_rss_bytes_per_worker": [
+        120283136,
+        120283136,
+        120283136,
+        120283136
+      ],
+      "columns_per_table": {
+        "ts2_iot_wide_unbucketed": [
+          "device_id",
+          "timestamp_ms",
+          "m_s_0",
+          "m_s_1"
+        ]
+      },
+      "digest_per_table": {
+        "ts2_iot_wide_unbucketed": "df3294aa5ec76da3741dea943842f544d1bf57bb35baecaa951ef8855b24b6ec"
+      },
+      "frozen_writes_reported": 2700000,
+      "global_merged_rows": {},
+      "keyspace": "sl_s6_iot_s2_r3h_38939db96444",
+      "loader_workers": {
+        "worker_cpus": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "workers": 4
+      },
+      "retries": {},
+      "seconds": 70.66,
+      "stable_gate": {
+        "checks": [
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T15:35:30.350713+00:00"
+          },
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T15:36:02.104029+00:00"
+          }
+        ],
+        "compaction_wait_seconds": 33.5,
+        "flush_seconds": 1.9,
+        "gate_reached_utc": "2026-11-25T15:36:02.104309+00:00"
+      },
+      "units": 900,
+      "worker_seconds": [
+        66.4,
+        66.9,
+        67.4,
+        67.7
+      ],
+      "writes_per_table": {
+        "ts2_iot_wide_unbucketed": 2700000
+      }
+    }
+  },
+  "logical": {
+    "entities": 900,
+    "entity": "device",
+    "logical_units": 5400000,
+    "records": 5400000,
+    "unit": "metric cell"
+  },
+  "measurements": [
+    {
+      "aggregate_allocated_bytes": 110551040,
+      "aggregate_apparent_bytes": 110382086,
+      "aggregate_live_sstable_bytes": 110382086,
+      "aggregate_snapshot_allocated_bytes": 0,
+      "aggregate_total_sstable_bytes": 110382086,
+      "commitlog_allocated_bytes": 3191889920,
+      "compression_params": {
+        "ts2_iot_wide_unbucketed": {
+          "chunk_length_in_kb": "16",
+          "class": "org.apache.cassandra.io.compress.LZ4Compressor"
+        }
+      },
+      "load_elapsed_seconds": 114.9,
+      "per_node": {
+        "sl_scales_tsdb_rf3_n1": {
+          "compaction_history_rows_for_keyspace": 3,
+          "histograms": {
+            "ts2_iot_wide_unbucketed": {
+              "50%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "75%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "95%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "98%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "99%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "Max": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "Min": {
+                "cell_count": 447.0,
+                "partition_size_bytes": 6867.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T15:36:05.014825+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1063788544,
+            "commitlog_apparent_bytes": 1107300352,
+            "keyspace_allocated_bytes": 36843520,
+            "keyspace_apparent_bytes": 36795952,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts2_iot_wide_unbucketed": {
+                "allocated_bytes": 36843520,
+                "apparent_bytes": 36795952,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts2_iot_wide_unbucketed-ad0644a0e8e511f1addff930c0b22644"
+              }
+            }
+          },
+          "tablestats": {
+            "ts2_iot_wide_unbucketed": {
+              "bloom_filter_bytes": 1160,
+              "compression_ratio": 0.3998770020273811,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 46064,
+              "partition_max_bytes": 105778,
+              "partition_mean_bytes": 105330,
+              "partition_min_bytes": 6867,
+              "partitions_estimate": 900,
+              "space_used_live_bytes": 36795952,
+              "space_used_total_bytes": 36795952,
+              "sstable_count": 2
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n2": {
+          "compaction_history_rows_for_keyspace": 3,
+          "histograms": {
+            "ts2_iot_wide_unbucketed": {
+              "50%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "75%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "95%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "98%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "99%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "Max": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "Min": {
+                "cell_count": 180.0,
+                "partition_size_bytes": 2760.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T15:36:07.906584+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1066934272,
+            "commitlog_apparent_bytes": 1107300352,
+            "keyspace_allocated_bytes": 36864000,
+            "keyspace_apparent_bytes": 36793035,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts2_iot_wide_unbucketed": {
+                "allocated_bytes": 36864000,
+                "apparent_bytes": 36793035,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 3,
+                "table_dir": "ts2_iot_wide_unbucketed-ad0644a0e8e511f1addff930c0b22644"
+              }
+            }
+          },
+          "tablestats": {
+            "ts2_iot_wide_unbucketed": {
+              "bloom_filter_bytes": 1176,
+              "compression_ratio": 0.4001196935139549,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 46057,
+              "partition_max_bytes": 105778,
+              "partition_mean_bytes": 104902,
+              "partition_min_bytes": 2760,
+              "partitions_estimate": 900,
+              "space_used_live_bytes": 36793035,
+              "space_used_total_bytes": 36793035,
+              "sstable_count": 3
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n3": {
+          "compaction_history_rows_for_keyspace": 3,
+          "histograms": {
+            "ts2_iot_wide_unbucketed": {
+              "50%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "75%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "95%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "98%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "99%": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "Max": {
+                "cell_count": 6866.0,
+                "partition_size_bytes": 105778.0
+              },
+              "Min": {
+                "cell_count": 771.0,
+                "partition_size_bytes": 14238.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T15:36:10.735433+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1061167104,
+            "commitlog_apparent_bytes": 1107300352,
+            "keyspace_allocated_bytes": 36843520,
+            "keyspace_apparent_bytes": 36793099,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts2_iot_wide_unbucketed": {
+                "allocated_bytes": 36843520,
+                "apparent_bytes": 36793099,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts2_iot_wide_unbucketed-ad0644a0e8e511f1addff930c0b22644"
+              }
+            }
+          },
+          "tablestats": {
+            "ts2_iot_wide_unbucketed": {
+              "bloom_filter_bytes": 1152,
+              "compression_ratio": 0.39978113440133417,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 46062,
+              "partition_max_bytes": 105778,
+              "partition_mean_bytes": 105433,
+              "partition_min_bytes": 14238,
+              "partitions_estimate": 900,
+              "space_used_live_bytes": 36793099,
+              "space_used_total_bytes": 36793099,
+              "sstable_count": 2
+            }
+          }
+        }
+      },
+      "phase": "after_load"
+    }
+  ],
+  "monitor": {
+    "abort_reasons": [],
+    "cgroup_found": {
+      "sl_scales_tsdb_rf3_n1": true,
+      "sl_scales_tsdb_rf3_n2": true,
+      "sl_scales_tsdb_rf3_n3": true
+    },
+    "container_anon_bytes": {
+      "sl_scales_tsdb_rf3_n1": 2633940992,
+      "sl_scales_tsdb_rf3_n2": 2613739520,
+      "sl_scales_tsdb_rf3_n3": 2593792000
+    },
+    "container_file_cache_bytes": {
+      "sl_scales_tsdb_rf3_n1": 1609543680,
+      "sl_scales_tsdb_rf3_n2": 1688711168,
+      "sl_scales_tsdb_rf3_n3": 1714495488
+    },
+    "container_limit_reclaim_events": {
+      "sl_scales_tsdb_rf3_n1": 0,
+      "sl_scales_tsdb_rf3_n2": 0,
+      "sl_scales_tsdb_rf3_n3": 0
+    },
+    "gc_max_pause_ms": {
+      "sl_scales_tsdb_rf3_n1": 67.0,
+      "sl_scales_tsdb_rf3_n2": 32.0,
+      "sl_scales_tsdb_rf3_n3": 64.0
+    },
+    "heap_used_mb": {
+      "sl_scales_tsdb_rf3_n1": 1107.48,
+      "sl_scales_tsdb_rf3_n2": 1174.88,
+      "sl_scales_tsdb_rf3_n3": 1205.98
+    },
+    "host_mem_available_min_bytes": 48124227584,
+    "loader_rss_bytes": 481734656,
+    "min_free_bytes": 383251021824,
+    "oom_events": {
+      "sl_scales_tsdb_rf3_n1": 0,
+      "sl_scales_tsdb_rf3_n2": 0,
+      "sl_scales_tsdb_rf3_n3": 0
+    },
+    "peak_incremental_disk_bytes": 841777152,
+    "start_free_bytes": 384092798976
+  },
+  "projection": {
+    "basis": "measured S1 x 10",
+    "gate_needed_bytes": 25993944268,
+    "predicted_aggregate_bytes": 110960640
+  },
+  "run_id": "20261125T153413Z_3873612",
+  "scale": "S2",
+  "started_utc": "2026-11-25T15:34:13.344459+00:00",
+  "status": "PASS",
+  "v3_deployment_id": "V3IOT_ts2_iot_wide_unbucketed",
+  "validation": {
+    "final": {
+      "exhaustive": {
+        "per_table": {
+          "ts2_iot_wide_unbucketed": {
+            "columns_extra_in_table": [],
+            "count_equal": true,
+            "digest_equal": true,
+            "rows_read": 2700000,
+            "rows_written": 2700000,
+            "scan_seconds": 5.2
+          }
+        },
+        "status": "PASS",
+        "table_set_equal": true,
+        "tables_expected": [
+          "ts2_iot_wide_unbucketed"
+        ],
+        "tables_in_keyspace": [
+          "ts2_iot_wide_unbucketed"
+        ]
+      },
+      "exhaustive_seconds": 5.3,
+      "keyspace": "sl_s6_iot_s2_r3h_38939db96444",
+      "mode": "EXHAUSTIVE_READBACK + SAMPLED_ORACLE",
+      "oracle": {
+        "checked": 229,
+        "failed": [],
+        "scope": "229 instances per label vs source oracle over d_0..d_8 (INTERNAL; upstream BLOCKED_UPSTREAM_SEMANTIC_VALIDATION)",
+        "status": "PASS"
+      },
+      "status": "PASS",
+      "utc": "2026-11-25T15:36:10.886074+00:00"
+    }
+  }
+}

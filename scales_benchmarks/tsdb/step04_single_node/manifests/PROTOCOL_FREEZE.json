@@ -1,0 +1,82 @@
+{
+  "cassandra_image": "cassandra@sha256:25f6a4d5c258fa7295cb4f4ccd7d94a21e565a1040ba1c205455fc11ff8041fc",
+  "cassandra_version": "4.1.12",
+  "consistency": {
+    "historical": "driver default LOCAL_ONE (V2/V3); with RF=1 both need exactly one replica, declared as a protocol difference",
+    "reads_writes": "LOCAL_QUORUM"
+  },
+  "created_utc": "2026-11-24T18:38:15.883945+00:00",
+  "dataset_matrix": {
+    "iot": "S0",
+    "tpcx": "S0",
+    "tsbs": "S0-NESTED (main) + S0-HISTORICAL (separate population-sensitivity run)"
+  },
+  "harness_sha256": {
+    "benchmark/run_iot.py": "bb6226f808b2181855c381e91a76dd5abdae685423d58186bbcb09254f14ab38",
+    "benchmark/run_tpcx.py": "c53290b82693a6c26d866470f4fed0051452d0d7ebbbffc911bfc0feea93ecf5",
+    "benchmark/run_tsbs.py": "85689bb1ffb45c54061f4f4cb88b84694cf63d2fb2f5e4b147a6e044e3b71260",
+    "common_s4.py": "3e72594c34c15cb0bd14a07f13cae2a841bd0656a0cfe2126e46cd2a1a9045ad",
+    "preflight/preflight.py": "347c524a42aced114586e81235a43db4c76374d15e5320edbf2cfd8c4150f228",
+    "tsbs_instances.py": "f776bc178d5ff532ef7562ab866ba70a36f295933085a160e929b590675299cc"
+  },
+  "iot": {
+    "container": "sl_s4_iot_s0_bench",
+    "decision_metric": "uniform-class workload mean = mean of the 12 class means (class mean = mean over the class instances); pooled-instance mean reported as diagnostic; Q1 with/without Q1_I00 as sensitivity",
+    "deployments": 6,
+    "expected_operations_per_repetition": 96180,
+    "expected_timed_operations_total": 412200,
+    "instances": 229,
+    "measurement_seed_base": 20261124,
+    "port": 9181,
+    "repetitions": 5,
+    "rounds_decision": "NO ADJUSTMENT: the V2 protocol (10 warm-ups + 60 rounds) is applied PER INSTANCE; estimated ~10 min/repetition from the V2 mean execution time (6.1 ms); decided before observing any Step 4 latency",
+    "timed_rounds_per_instance_variant": 60,
+    "warmup_per_instance_variant": 10
+  },
+  "protocol_file_sha256": "14d5940616015e3ea9d605ec623cfaf6dc9e642bf6cfef0a4496b3756643f1b8",
+  "status": "FROZEN_BEFORE_ANY_STEP4_LATENCY",
+  "topology": {
+    "nodes": 1,
+    "replication": "SimpleStrategy RF=1"
+  },
+  "tpcx": {
+    "container": "sl_s4_tpcx_s0",
+    "measurement_seed_base": 20261125,
+    "port": 9182,
+    "repetitions": 5,
+    "run_tag": "a40c11",
+    "state_isolation": "fresh keyspace per (repetition, variant, attempt)",
+    "variants": "the 12 V2 variants (9 V3-viable deployments + logical baseline + 2 A/A replicas)",
+    "workload": "unchanged frozen WORKLOAD (2 x 3 sensors, 130 + 500 steps, 120 reads, 2 read threads, watermark semantics)"
+  },
+  "tsbs_historical_comparison": {
+    "container": "sl_s4_tsbs_hist",
+    "measurement_seed_base": 20261127,
+    "paired_against": "the same labels inside the S0-NESTED run",
+    "population": "S0-HISTORICAL (tsbs/v2_protocolo_v1/data)",
+    "port": 9184,
+    "predeclared_variants": [
+      "H_b232019d3428",
+      "H_a3de37f3ff0e",
+      "H_86ec1f5bf644",
+      "H_b9a08f03123b",
+      "H_4829284e27af",
+      "B_tsbs_series_bigint",
+      "H_b232019d3428_aa"
+    ],
+    "run_tag": "4c5e02",
+    "separate_results": true
+  },
+  "tsbs_nested": {
+    "container": "sl_s4_tsbs_nested",
+    "decision_cohort": "natural (primary); aligned reported as separate condition",
+    "deviation": "TSBS declared deviation of V2/V3 kept (2 warm-ups + 12 rounds per repetition)",
+    "measurement_seed_base": 20261126,
+    "port": 9183,
+    "repetitions": 5,
+    "rounds": 12,
+    "run_tag": "4c5e01",
+    "variants": "the 26 V3 variants (24 V3-viable + series_bigint baseline + A/A of rank 1)",
+    "warmup": 2
+  }
+}

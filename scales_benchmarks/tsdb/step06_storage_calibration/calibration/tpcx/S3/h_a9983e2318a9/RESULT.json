@@ -1,0 +1,1130 @@
+{
+  "attempt": 1,
+  "benchmark": "tpcx",
+  "deployment": "h_a9983e2318a9",
+  "disk_after": {
+    "free_bytes": 364679925760,
+    "reserve_bytes": 201173597388,
+    "total_bytes": 1005867986944,
+    "usable_above_reserve_bytes": 163506328372
+  },
+  "disk_before": {
+    "free_bytes": 343981776896,
+    "reserve_bytes": 201173597388,
+    "total_bytes": 1005867986944,
+    "usable_above_reserve_bytes": 142808179508
+  },
+  "finished_utc": "2026-11-25T20:29:07.599515+00:00",
+  "keyspace": "sl_s6_tpcx_s3_h_a9983e2318a9",
+  "kind": "cover",
+  "loads": {
+    "dynamic": {
+      "client_peak_rss_bytes_per_worker": [
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952
+      ],
+      "columns_per_table": {
+        "ts1_series_60s": [
+          "driver_system_id",
+          "sensor_name",
+          "event_ts",
+          "event_id",
+          "sensor_reading",
+          "padding",
+          "bucket_start_ms"
+        ],
+        "ts3_sensor_60s": [
+          "driver_system_id",
+          "sensor_name",
+          "event_ts",
+          "event_id",
+          "sensor_reading",
+          "padding",
+          "bucket_start_ms"
+        ]
+      },
+      "digest_per_table": {
+        "ts1_series_60s": "41d720db3b7401027e6c5cbad1c4606e05cde26246d7fb49f0e54dc816c5e2c",
+        "ts3_sensor_60s": "a3011b3665ea206cb0569772d716c27591c7cb31af742480b1108c0b59fb76f3"
+      },
+      "frozen_writes_reported": 1500000,
+      "global_merged_rows": {},
+      "keyspace": "sl_s6_tpcx_s3_h_a9983e2318a9",
+      "loader_workers": {
+        "worker_cpus": [
+          8,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "workers": 10
+      },
+      "retries": {},
+      "seconds": 56.66,
+      "stable_gate": {
+        "checks": [
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T20:28:02.138229+00:00"
+          },
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T20:28:33.883912+00:00"
+          }
+        ],
+        "compaction_wait_seconds": 33.5,
+        "flush_seconds": 4.1,
+        "gate_reached_utc": "2026-11-25T20:28:33.884239+00:00"
+      },
+      "units": 50,
+      "worker_seconds": [
+        44.6,
+        44.9,
+        45.7,
+        46.0,
+        53.1,
+        53.9,
+        54.9,
+        54.9,
+        55.3,
+        56.2
+      ],
+      "writes_per_table": {
+        "ts1_series_60s": 750000,
+        "ts3_sensor_60s": 750000
+      }
+    },
+    "seed": {
+      "client_peak_rss_bytes_per_worker": [
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952,
+        119549952
+      ],
+      "columns_per_table": {
+        "ts1_series_60s": [
+          "driver_system_id",
+          "sensor_name",
+          "event_ts",
+          "event_id",
+          "sensor_reading",
+          "padding",
+          "bucket_start_ms"
+        ],
+        "ts3_sensor_60s": [
+          "driver_system_id",
+          "sensor_name",
+          "event_ts",
+          "event_id",
+          "sensor_reading",
+          "padding",
+          "bucket_start_ms"
+        ]
+      },
+      "digest_per_table": {
+        "ts1_series_60s": "a0d473e70da8c2c90284e4ea80041f913d8144e67ee7dd7b996067c91a96f6fb",
+        "ts3_sensor_60s": "85d7a4a4f5e4d4b1ecd6002db5c28799473459cb5660409330cd080dead77031"
+      },
+      "frozen_writes_reported": 390000,
+      "global_merged_rows": {},
+      "keyspace": "sl_s6_tpcx_s3_h_a9983e2318a9",
+      "loader_workers": {
+        "worker_cpus": [
+          8,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "workers": 10
+      },
+      "retries": {},
+      "seconds": 18.04,
+      "stable_gate": {
+        "checks": [
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T20:26:14.316999+00:00"
+          },
+          {
+            "per_node": {
+              "sl_scales_tsdb_rf3_n1": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n2": {
+                "active": 0,
+                "pending": 0
+              },
+              "sl_scales_tsdb_rf3_n3": {
+                "active": 0,
+                "pending": 0
+              }
+            },
+            "quiet": true,
+            "utc": "2026-11-25T20:26:46.061309+00:00"
+          }
+        ],
+        "compaction_wait_seconds": 33.5,
+        "flush_seconds": 1.9,
+        "gate_reached_utc": "2026-11-25T20:26:46.061570+00:00"
+      },
+      "units": 13,
+      "worker_seconds": [
+        5.4,
+        5.5,
+        6.4,
+        6.6,
+        6.7,
+        6.8,
+        6.9,
+        6.8,
+        10.5,
+        10.6
+      ],
+      "writes_per_table": {
+        "ts1_series_60s": 195000,
+        "ts3_sensor_60s": 195000
+      }
+    }
+  },
+  "logical": {
+    "entities": 500,
+    "entity": "station",
+    "logical_units": 945000,
+    "records": 945000,
+    "unit": "event"
+  },
+  "measurements": [
+    {
+      "aggregate_allocated_bytes": 49885184,
+      "aggregate_apparent_bytes": 49625911,
+      "aggregate_live_sstable_bytes": 49625911,
+      "aggregate_snapshot_allocated_bytes": 0,
+      "aggregate_total_sstable_bytes": 49625911,
+      "commitlog_allocated_bytes": 24903499776,
+      "compression_params": {
+        "ts1_series_60s": {
+          "chunk_length_in_kb": "16",
+          "class": "org.apache.cassandra.io.compress.LZ4Compressor"
+        },
+        "ts3_sensor_60s": {
+          "chunk_length_in_kb": "16",
+          "class": "org.apache.cassandra.io.compress.LZ4Compressor"
+        }
+      },
+      "load_elapsed_seconds": 64.1,
+      "per_node": {
+        "sl_scales_tsdb_rf3_n1": {
+          "compaction_history_rows_for_keyspace": 1,
+          "histograms": {
+            "ts1_series_60s": {
+              "50%": {
+                "cell_count": 42.0,
+                "partition_size_bytes": 20501.0
+              },
+              "75%": {
+                "cell_count": 50.0,
+                "partition_size_bytes": 24601.0
+              },
+              "95%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 35425.0
+              },
+              "98%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "99%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "Max": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "Min": {
+                "cell_count": 2.0,
+                "partition_size_bytes": 925.0
+              }
+            },
+            "ts3_sensor_60s": {
+              "50%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "75%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "95%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "98%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "99%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Max": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Min": {
+                "cell_count": 9888.0,
+                "partition_size_bytes": 4055270.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T20:26:49.538025+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 8274866176,
+            "commitlog_apparent_bytes": 8321519616,
+            "keyspace_allocated_bytes": 16629760,
+            "keyspace_apparent_bytes": 16542338,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts1_series_60s": {
+                "allocated_bytes": 8839168,
+                "apparent_bytes": 8777068,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 3,
+                "table_dir": "ts1_series_60s-698e8d80e90e11f19d37b5b1c7e3947d"
+              },
+              "ts3_sensor_60s": {
+                "allocated_bytes": 7790592,
+                "apparent_bytes": 7765270,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 1,
+                "table_dir": "ts3_sensor_60s-6a394c70e90e11f1bf4fc9ac41ec891c"
+              }
+            }
+          },
+          "tablestats": {
+            "ts1_series_60s": {
+              "bloom_filter_bytes": 13176,
+              "compression_ratio": 0.04446372822093887,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 107128,
+              "partition_max_bytes": 42510,
+              "partition_mean_bytes": 18969,
+              "partition_min_bytes": 925,
+              "partitions_estimate": 4500,
+              "space_used_live_bytes": 8777068,
+              "space_used_total_bytes": 8777068,
+              "sstable_count": 3
+            },
+            "ts3_sensor_60s": {
+              "bloom_filter_bytes": 24,
+              "compression_ratio": 0.04017050483733243,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 90708,
+              "partition_max_bytes": 30130992,
+              "partition_mean_bytes": 21709436,
+              "partition_min_bytes": 4055270,
+              "partitions_estimate": 9,
+              "space_used_live_bytes": 7765270,
+              "space_used_total_bytes": 7765270,
+              "sstable_count": 1
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n2": {
+          "compaction_history_rows_for_keyspace": 1,
+          "histograms": {
+            "ts1_series_60s": {
+              "50%": {
+                "cell_count": 42.0,
+                "partition_size_bytes": 20501.0
+              },
+              "75%": {
+                "cell_count": 50.0,
+                "partition_size_bytes": 24601.0
+              },
+              "95%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 35425.0
+              },
+              "98%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "99%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "Max": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "Min": {
+                "cell_count": 2.0,
+                "partition_size_bytes": 925.0
+              }
+            },
+            "ts3_sensor_60s": {
+              "50%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "75%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "95%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "98%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "99%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Max": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Min": {
+                "cell_count": 9888.0,
+                "partition_size_bytes": 4055270.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T20:26:53.051147+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 8355999744,
+            "commitlog_apparent_bytes": 8422182912,
+            "keyspace_allocated_bytes": 16625664,
+            "keyspace_apparent_bytes": 16540581,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts1_series_60s": {
+                "allocated_bytes": 8835072,
+                "apparent_bytes": 8775311,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 3,
+                "table_dir": "ts1_series_60s-698e8d80e90e11f19d37b5b1c7e3947d"
+              },
+              "ts3_sensor_60s": {
+                "allocated_bytes": 7790592,
+                "apparent_bytes": 7765270,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 1,
+                "table_dir": "ts3_sensor_60s-6a394c70e90e11f1bf4fc9ac41ec891c"
+              }
+            }
+          },
+          "tablestats": {
+            "ts1_series_60s": {
+              "bloom_filter_bytes": 13176,
+              "compression_ratio": 0.04445437445155609,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 107128,
+              "partition_max_bytes": 42510,
+              "partition_mean_bytes": 18985,
+              "partition_min_bytes": 925,
+              "partitions_estimate": 4500,
+              "space_used_live_bytes": 8775311,
+              "space_used_total_bytes": 8775311,
+              "sstable_count": 3
+            },
+            "ts3_sensor_60s": {
+              "bloom_filter_bytes": 24,
+              "compression_ratio": 0.04017050483733243,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 90708,
+              "partition_max_bytes": 30130992,
+              "partition_mean_bytes": 21709436,
+              "partition_min_bytes": 4055270,
+              "partitions_estimate": 9,
+              "space_used_live_bytes": 7765270,
+              "space_used_total_bytes": 7765270,
+              "sstable_count": 1
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n3": {
+          "compaction_history_rows_for_keyspace": 1,
+          "histograms": {
+            "ts1_series_60s": {
+              "50%": {
+                "cell_count": 42.0,
+                "partition_size_bytes": 20501.0
+              },
+              "75%": {
+                "cell_count": 50.0,
+                "partition_size_bytes": 24601.0
+              },
+              "95%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 35425.0
+              },
+              "98%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "99%": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "Max": {
+                "cell_count": 86.0,
+                "partition_size_bytes": 42510.0
+              },
+              "Min": {
+                "cell_count": 2.0,
+                "partition_size_bytes": 925.0
+              }
+            },
+            "ts3_sensor_60s": {
+              "50%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "75%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "95%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "98%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "99%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Max": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Min": {
+                "cell_count": 9888.0,
+                "partition_size_bytes": 4055270.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T20:26:56.503971+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 8272633856,
+            "commitlog_apparent_bytes": 8321519616,
+            "keyspace_allocated_bytes": 16629760,
+            "keyspace_apparent_bytes": 16542992,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts1_series_60s": {
+                "allocated_bytes": 8839168,
+                "apparent_bytes": 8777722,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 3,
+                "table_dir": "ts1_series_60s-698e8d80e90e11f19d37b5b1c7e3947d"
+              },
+              "ts3_sensor_60s": {
+                "allocated_bytes": 7790592,
+                "apparent_bytes": 7765270,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 1,
+                "table_dir": "ts3_sensor_60s-6a394c70e90e11f1bf4fc9ac41ec891c"
+              }
+            }
+          },
+          "tablestats": {
+            "ts1_series_60s": {
+              "bloom_filter_bytes": 13176,
+              "compression_ratio": 0.04446732719224781,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 107128,
+              "partition_max_bytes": 42510,
+              "partition_mean_bytes": 18992,
+              "partition_min_bytes": 925,
+              "partitions_estimate": 4500,
+              "space_used_live_bytes": 8777722,
+              "space_used_total_bytes": 8777722,
+              "sstable_count": 3
+            },
+            "ts3_sensor_60s": {
+              "bloom_filter_bytes": 24,
+              "compression_ratio": 0.04017050483733243,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 90708,
+              "partition_max_bytes": 30130992,
+              "partition_mean_bytes": 21709436,
+              "partition_min_bytes": 4055270,
+              "partitions_estimate": 9,
+              "space_used_live_bytes": 7765270,
+              "space_used_total_bytes": 7765270,
+              "sstable_count": 1
+            }
+          }
+        }
+      },
+      "phase": "after_seed"
+    },
+    {
+      "aggregate_allocated_bytes": 232378368,
+      "aggregate_apparent_bytes": 232118373,
+      "aggregate_live_sstable_bytes": 232118373,
+      "aggregate_snapshot_allocated_bytes": 0,
+      "aggregate_total_sstable_bytes": 232118373,
+      "commitlog_allocated_bytes": 3393277952,
+      "compression_params": {
+        "ts1_series_60s": {
+          "chunk_length_in_kb": "16",
+          "class": "org.apache.cassandra.io.compress.LZ4Compressor"
+        },
+        "ts3_sensor_60s": {
+          "chunk_length_in_kb": "16",
+          "class": "org.apache.cassandra.io.compress.LZ4Compressor"
+        }
+      },
+      "load_elapsed_seconds": 105.6,
+      "per_node": {
+        "sl_scales_tsdb_rf3_n1": {
+          "compaction_history_rows_for_keyspace": 9,
+          "histograms": {
+            "ts1_series_60s": {
+              "50%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "75%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "95%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "98%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "99%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "Max": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "Min": {
+                "cell_count": 13.0,
+                "partition_size_bytes": 5723.0
+              }
+            },
+            "ts3_sensor_60s": {
+              "50%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "75%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "95%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "98%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "99%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Max": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Min": {
+                "cell_count": 29522.0,
+                "partition_size_bytes": 12108971.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T20:28:37.631523+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1373143040,
+            "commitlog_apparent_bytes": 1409306624,
+            "keyspace_allocated_bytes": 77438976,
+            "keyspace_apparent_bytes": 77367483,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts1_series_60s": {
+                "allocated_bytes": 39792640,
+                "apparent_bytes": 39755025,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts1_series_60s-698e8d80e90e11f19d37b5b1c7e3947d"
+              },
+              "ts3_sensor_60s": {
+                "allocated_bytes": 37646336,
+                "apparent_bytes": 37612458,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 1,
+                "table_dir": "ts3_sensor_60s-6a394c70e90e11f1bf4fc9ac41ec891c"
+              }
+            }
+          },
+          "tablestats": {
+            "ts1_series_60s": {
+              "bloom_filter_bytes": 24344,
+              "compression_ratio": 0.043015107418514664,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 468012,
+              "partition_max_bytes": 61214,
+              "partition_mean_bytes": 49182,
+              "partition_min_bytes": 5723,
+              "partitions_estimate": 16451,
+              "space_used_live_bytes": 39755025,
+              "space_used_total_bytes": 39755025,
+              "sstable_count": 2
+            },
+            "ts3_sensor_60s": {
+              "bloom_filter_bytes": 56,
+              "compression_ratio": 0.04017123614722339,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 439372,
+              "partition_max_bytes": 30130992,
+              "partition_mean_bytes": 28712790,
+              "partition_min_bytes": 12108971,
+              "partitions_estimate": 33,
+              "space_used_live_bytes": 37612458,
+              "space_used_total_bytes": 37612458,
+              "sstable_count": 1
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n2": {
+          "compaction_history_rows_for_keyspace": 9,
+          "histograms": {
+            "ts1_series_60s": {
+              "50%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "75%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "95%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "98%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "99%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "Max": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "Min": {
+                "cell_count": 13.0,
+                "partition_size_bytes": 5723.0
+              }
+            },
+            "ts3_sensor_60s": {
+              "50%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "75%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "95%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "98%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "99%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Max": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Min": {
+                "cell_count": 29522.0,
+                "partition_size_bytes": 12108971.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T20:28:41.387648+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1018195968,
+            "commitlog_apparent_bytes": 1073762304,
+            "keyspace_allocated_bytes": 77447168,
+            "keyspace_apparent_bytes": 77375940,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts1_series_60s": {
+                "allocated_bytes": 39804928,
+                "apparent_bytes": 39763482,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts1_series_60s-698e8d80e90e11f19d37b5b1c7e3947d"
+              },
+              "ts3_sensor_60s": {
+                "allocated_bytes": 37642240,
+                "apparent_bytes": 37612458,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 1,
+                "table_dir": "ts3_sensor_60s-6a394c70e90e11f1bf4fc9ac41ec891c"
+              }
+            }
+          },
+          "tablestats": {
+            "ts1_series_60s": {
+              "bloom_filter_bytes": 24344,
+              "compression_ratio": 0.04302427208949416,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 468012,
+              "partition_max_bytes": 61214,
+              "partition_mean_bytes": 49301,
+              "partition_min_bytes": 5723,
+              "partitions_estimate": 16451,
+              "space_used_live_bytes": 39763482,
+              "space_used_total_bytes": 39763482,
+              "sstable_count": 2
+            },
+            "ts3_sensor_60s": {
+              "bloom_filter_bytes": 56,
+              "compression_ratio": 0.04017123614722339,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 439372,
+              "partition_max_bytes": 30130992,
+              "partition_mean_bytes": 28712790,
+              "partition_min_bytes": 12108971,
+              "partitions_estimate": 33,
+              "space_used_live_bytes": 37612458,
+              "space_used_total_bytes": 37612458,
+              "sstable_count": 1
+            }
+          }
+        },
+        "sl_scales_tsdb_rf3_n3": {
+          "compaction_history_rows_for_keyspace": 8,
+          "histograms": {
+            "ts1_series_60s": {
+              "50%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "75%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "95%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "98%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "99%": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "Max": {
+                "cell_count": 124.0,
+                "partition_size_bytes": 61214.0
+              },
+              "Min": {
+                "cell_count": 11.0,
+                "partition_size_bytes": 4769.0
+              }
+            },
+            "ts3_sensor_60s": {
+              "50%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "75%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "95%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "98%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "99%": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Max": {
+                "cell_count": 61214.0,
+                "partition_size_bytes": 30130992.0
+              },
+              "Min": {
+                "cell_count": 2760.0,
+                "partition_size_bytes": 1358103.0
+              }
+            }
+          },
+          "measured_utc": "2026-11-25T20:28:45.125894+00:00",
+          "storage": {
+            "commitlog_allocated_bytes": 1001938944,
+            "commitlog_apparent_bytes": 1040207872,
+            "keyspace_allocated_bytes": 77492224,
+            "keyspace_apparent_bytes": 77374950,
+            "keyspace_snapshot_allocated_bytes": 0,
+            "tables": {
+              "ts1_series_60s": {
+                "allocated_bytes": 39796736,
+                "apparent_bytes": 39753273,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 2,
+                "table_dir": "ts1_series_60s-698e8d80e90e11f19d37b5b1c7e3947d"
+              },
+              "ts3_sensor_60s": {
+                "allocated_bytes": 37695488,
+                "apparent_bytes": 37621677,
+                "snapshot_allocated_bytes": 0,
+                "sstable_files": 3,
+                "table_dir": "ts3_sensor_60s-6a394c70e90e11f1bf4fc9ac41ec891c"
+              }
+            }
+          },
+          "tablestats": {
+            "ts1_series_60s": {
+              "bloom_filter_bytes": 24344,
+              "compression_ratio": 0.04301313568261755,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 468004,
+              "partition_max_bytes": 61214,
+              "partition_mean_bytes": 49202,
+              "partition_min_bytes": 4769,
+              "partitions_estimate": 16451,
+              "space_used_live_bytes": 39753273,
+              "space_used_total_bytes": 39753273,
+              "sstable_count": 2
+            },
+            "ts3_sensor_60s": {
+              "bloom_filter_bytes": 96,
+              "compression_ratio": 0.0401714886615003,
+              "memtable_cell_count": 0,
+              "off_heap_bytes": 439444,
+              "partition_max_bytes": 30130992,
+              "partition_mean_bytes": 21579305,
+              "partition_min_bytes": 1358103,
+              "partitions_estimate": 33,
+              "space_used_live_bytes": 37621677,
+              "space_used_total_bytes": 37621677,
+              "sstable_count": 3
+            }
+          }
+        }
+      },
+      "phase": "after_ingestion"
+    }
+  ],
+  "monitor": {
+    "abort_reasons": [],
+    "cgroup_found": {
+      "sl_scales_tsdb_rf3_n1": true,
+      "sl_scales_tsdb_rf3_n2": true,
+      "sl_scales_tsdb_rf3_n3": true
+    },
+    "container_anon_bytes": {
+      "sl_scales_tsdb_rf3_n1": 2348261376,
+      "sl_scales_tsdb_rf3_n2": 2378801152,
+      "sl_scales_tsdb_rf3_n3": 2315341824
+    },
+    "container_file_cache_bytes": {
+      "sl_scales_tsdb_rf3_n1": 4002738176,
+      "sl_scales_tsdb_rf3_n2": 3987542016,
+      "sl_scales_tsdb_rf3_n3": 3960344576
+    },
+    "container_limit_reclaim_events": {
+      "sl_scales_tsdb_rf3_n1": 887,
+      "sl_scales_tsdb_rf3_n2": 1522,
+      "sl_scales_tsdb_rf3_n3": 1161
+    },
+    "gc_max_pause_ms": {
+      "sl_scales_tsdb_rf3_n1": 47.0,
+      "sl_scales_tsdb_rf3_n2": 36.0,
+      "sl_scales_tsdb_rf3_n3": 49.0
+    },
+    "heap_used_mb": {
+      "sl_scales_tsdb_rf3_n1": 1016.84,
+      "sl_scales_tsdb_rf3_n2": 1323.51,
+      "sl_scales_tsdb_rf3_n3": 1376.79
+    },
+    "host_mem_available_min_bytes": 48581427200,
+    "loader_rss_bytes": 813756416,
+    "min_free_bytes": 342943334400,
+    "oom_events": {
+      "sl_scales_tsdb_rf3_n1": 0,
+      "sl_scales_tsdb_rf3_n2": 0,
+      "sl_scales_tsdb_rf3_n3": 0
+    },
+    "peak_incremental_disk_bytes": 1038438400,
+    "start_free_bytes": 343981772800
+  },
+  "projection": {
+    "basis": "measured S2 x 2.5",
+    "gate_needed_bytes": 26241748172,
+    "predicted_aggregate_bytes": 233635840
+  },
+  "run_id": "20261125T202549Z_214595",
+  "scale": "S3",
+  "started_utc": "2026-11-25T20:25:49.979537+00:00",
+  "status": "PASS",
+  "v3_deployment_id": null,
+  "validation": {
+    "after_seed": {
+      "exhaustive": {
+        "reason": "sampled-only scale",
+        "status": "NOT_RUN"
+      },
+      "exhaustive_seconds": 0.0,
+      "keyspace": "sl_s6_tpcx_s3_h_a9983e2318a9",
+      "mode": "SAMPLED_ORACLE_ONLY",
+      "oracle": {
+        "checked": 12,
+        "failed": [],
+        "scope": "12 frozen probes (2 windows, all stations) vs closed-form independent oracle",
+        "status": "PASS",
+        "watermark_step": 129
+      },
+      "status": "PASS",
+      "utc": "2026-11-25T20:26:56.583192+00:00"
+    },
+    "final": {
+      "exhaustive": {
+        "per_table": {
+          "ts1_series_60s": {
+            "columns_extra_in_table": [],
+            "count_equal": true,
+            "digest_equal": true,
+            "rows_read": 945000,
+            "rows_written": 945000,
+            "scan_seconds": 2.7
+          },
+          "ts3_sensor_60s": {
+            "columns_extra_in_table": [],
+            "count_equal": true,
+            "digest_equal": true,
+            "rows_read": 945000,
+            "rows_written": 945000,
+            "scan_seconds": 3.7
+          }
+        },
+        "status": "PASS",
+        "table_set_equal": true,
+        "tables_expected": [
+          "ts1_series_60s",
+          "ts3_sensor_60s"
+        ],
+        "tables_in_keyspace": [
+          "ts1_series_60s",
+          "ts3_sensor_60s"
+        ]
+      },
+      "exhaustive_seconds": 6.4,
+      "keyspace": "sl_s6_tpcx_s3_h_a9983e2318a9",
+      "mode": "EXHAUSTIVE_READBACK + SAMPLED_ORACLE",
+      "oracle": {
+        "checked": 12,
+        "failed": [],
+        "scope": "12 frozen probes (2 windows, all stations) vs closed-form independent oracle",
+        "status": "PASS",
+        "watermark_step": 629
+      },
+      "status": "PASS",
+      "utc": "2026-11-25T20:28:45.181533+00:00"
+    }
+  }
+}

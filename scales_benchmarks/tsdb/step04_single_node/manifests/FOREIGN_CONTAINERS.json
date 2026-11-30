@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-24T18:38:30.700158+00:00",
+  "decision": "user authorized: stop during Step 4C (no deletion, no automatic restart)",
+  "containers": [
+    "schemalens-rubis-cassandra",
+    "schemalens_tpcx_cassandra"
+  ],
+  "reason": "crash loop (~220 restarts, restart policy unless-stopped, no cpuset) would contend for the benchmark CPUs 0-3",
+  "before": [
+    "schemalens-rubis-cassandra-9047|Exited (255) 2 weeks ago",
+    "schemalens-rubis-cassandra|Restarting (100) Less than a second ago",
+    "schemalens_tpcx_cassandra|Restarting (100) About a minute ago"
+  ],
+  "after": [
+    "schemalens-rubis-cassandra-9047|Exited (255) 2 weeks ago",
+    "schemalens-rubis-cassandra|Exited (100) 4 seconds ago",
+    "schemalens_tpcx_cassandra|Exited (100) Less than a second ago"
+  ],
+  "restart_command_for_owner": "docker start schemalens-rubis-cassandra schemalens_tpcx_cassandra"
+}

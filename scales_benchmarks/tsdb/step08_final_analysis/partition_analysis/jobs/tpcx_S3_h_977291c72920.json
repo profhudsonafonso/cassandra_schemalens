@@ -1,0 +1,141 @@
+{
+ "benchmark": "tpcx",
+ "scale": "S3",
+ "deployment": "h_977291c72920",
+ "kind": "cover",
+ "seconds": 195.7,
+ "tables": {
+  "ts0_series_raw": {
+   "partition_key": [
+    "driver_system_id",
+    "sensor_name"
+   ],
+   "clustering_key": [
+    "event_ts",
+    "event_id"
+   ],
+   "temporal_bucket_columns": [],
+   "entity_columns": [
+    "driver_system_id",
+    "sensor_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts0_series_raw (\n    driver_system_id text,\n    sensor_name text,\n    event_ts bigint,\n    event_id uuid,\n    sensor_reading double,\n    padding text,\n    PRIMARY KEY ((driver_system_id, sensor_name), event_ts, event_id)\n) WITH CLUSTERING ORDER BY (event_ts ASC, event_id ASC);",
+   "physical_rows": 945000,
+   "distinct_partitions": 1500,
+   "distinct_temporal_buckets": "NOT_APPLICABLE",
+   "distinct_entity_bucket_combinations": "NOT_APPLICABLE",
+   "rows_per_partition": {
+    "n": 1500,
+    "min": 630,
+    "max": 630,
+    "mean": 630.0,
+    "std_pop": 0.0,
+    "p50": 630,
+    "p95": 630,
+    "p99": 630,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 1500,
+    "min": 596610,
+    "max": 596610,
+    "mean": 596610.0,
+    "std_pop": 0.0,
+    "p50": 596610,
+    "p95": 596610,
+    "p99": 596610,
+    "cv": 0.0
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "ST000",
+      "sensor_000"
+     ],
+     630
+    ],
+    [
+     [
+      "ST000",
+      "sensor_001"
+     ],
+     630
+    ],
+    [
+     [
+      "ST000",
+      "sensor_002"
+     ],
+     630
+    ]
+   ]
+  },
+  "ts3_sensor_60s": {
+   "partition_key": [
+    "sensor_name",
+    "bucket_start_ms"
+   ],
+   "clustering_key": [
+    "event_ts",
+    "driver_system_id",
+    "event_id"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_start_ms"
+   ],
+   "entity_columns": [
+    "sensor_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts3_sensor_60s (\n    driver_system_id text,\n    sensor_name text,\n    event_ts bigint,\n    event_id uuid,\n    sensor_reading double,\n    padding text,\n    bucket_start_ms bigint,\n    PRIMARY KEY ((sensor_name, bucket_start_ms), event_ts, driver_system_id, event_id)\n) WITH CLUSTERING ORDER BY (event_ts ASC, driver_system_id ASC, event_id ASC);",
+   "physical_rows": 945000,
+   "distinct_partitions": 33,
+   "distinct_temporal_buckets": 11,
+   "distinct_entity_bucket_combinations": 33,
+   "rows_per_partition": {
+    "n": 33,
+    "min": 15000,
+    "max": 30000,
+    "mean": 28636.363636363636,
+    "std_pop": 4312.196809320517,
+    "p50": 30000,
+    "p95": 30000,
+    "p99": 30000,
+    "cv": 0.15058465048420852
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 33,
+    "min": 14325000,
+    "max": 28650000,
+    "mean": 27347727.272727273,
+    "std_pop": 4118147.9529010938,
+    "p50": 28650000,
+    "p95": 28650000,
+    "p99": 28650000,
+    "cv": 0.15058465048420852
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "sensor_000",
+      "1767225600000"
+     ],
+     30000
+    ],
+    [
+     [
+      "sensor_001",
+      "1767225600000"
+     ],
+     30000
+    ],
+    [
+     [
+      "sensor_002",
+      "1767225600000"
+     ],
+     30000
+    ]
+   ]
+  }
+ }
+}

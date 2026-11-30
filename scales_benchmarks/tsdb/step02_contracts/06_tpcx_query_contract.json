@@ -1,0 +1,97 @@
+{
+  "benchmark": "tpcx_iot",
+  "created_utc": "2026-11-19T03:25:40.307344+00:00",
+  "fidelity": "RESEARCH_REIMPLEMENTATION (not TPCx-IoT 2.1.2 compliant)",
+  "forbidden_not_activated": {
+    "status": "present in inputs/workload/sql as the unused aggregate_templates alternative; NOT in query_manifest.csv; activating them requires SchemaLens reactivation",
+    "templates": [
+      "Q_READ_AVG",
+      "Q_READ_COUNT",
+      "Q_READ_MIN",
+      "Q_READ_MAX"
+    ]
+  },
+  "frozen_query_classes": [
+    "Q_INGEST",
+    "Q_READ_2_WINDOWS"
+  ],
+  "generator_limits_found": {
+    "stage9.experiment.events": "1 <= stations <= 500 and 1 <= sensors <= 200 (guard in frozen code)",
+    "stage91.cli": "1 <= stations <= 500"
+  },
+  "ingest": {
+    "bench_steps": 500,
+    "class": "Q_INGEST",
+    "events_per_execution": 3780,
+    "formula": "stations x sensors x (seed_steps + bench_steps)",
+    "seed_steps": 130,
+    "tick_ms": 1000
+  },
+  "official_kit_connected": false,
+  "oracle": {
+    "bound": "at most 15 001 steps per window",
+    "method": "stage91.experiment.expected_rows_from_watermark",
+    "type": "INDEPENDENT_ORACLE (regenerates events for the probe windows; no plans, no tables)"
+  },
+  "padding_bytes": 900,
+  "probe_schedule_rule": {
+    "function": "stage91.experiment.schedule_by_step",
+    "reads": 120,
+    "replayed_identically_in_every_repetition": true,
+    "rule": "read j is issued after committed bench step max(0, (j+1)*bench_steps//reads - 1); sensor = sensor_{j mod sensors}"
+  },
+  "q_read_2_windows_logical_sql": "SELECT r.event_ts, r.sensor_reading\nFROM Reading r\nWHERE r.sensor_name = :sensor_name\n  AND ((r.event_ts BETWEEN :ti1_start AND :ti1_end)\n    OR (r.event_ts BETWEEN :ti2_start AND :ti2_end));\n",
+  "query_manifest": [
+    {
+      "frequency_status": "NOT_SPECIFIED_AS_QUERY_MIX_WEIGHT",
+      "official_workload_operation": "continuous_sensor_ingestion",
+      "operation": "INSERT",
+      "predicate_confidence": "SOURCE_DEFINED",
+      "query_class": "insert",
+      "query_id": "Q_INGEST",
+      "query_name": "Ingest sensor reading",
+      "sql_file": "Q_INGEST.sql"
+    },
+    {
+      "frequency_status": "NOT_SPECIFIED_AS_QUERY_MIX_WEIGHT",
+      "official_workload_operation": "one_query_two_intervals",
+      "operation": "SELECT",
+      "predicate_confidence": "ASSUMPTION_TO_VERIFY_IN_KIT",
+      "query_class": "temporal_range",
+      "query_id": "Q_READ_2_WINDOWS",
+      "query_name": "Read recent and historical windows",
+      "sql_file": "Q_READ_2_WINDOWS.sql"
+    }
+  ],
+  "read_parameterization": {
+    "historical_window": "ends gap ms before recent.start, gap = sha256(f\"{index}:{step}:lookback\") mod (min(1 795 000, recent.start - BASE - 5 000) + 1)",
+    "history_horizon_ms": 1800000,
+    "parameters": [
+      "sensor_name",
+      "recent window (closed)",
+      "historical window (closed)"
+    ],
+    "probe_gap_ms_min_max": [
+      972,
+      527720
+    ],
+    "recent_window": "[watermark - 5 s, watermark]",
+    "station_scope": "complete station roster (sensor-name-only predicate over every station)",
+    "unique_probes_per_execution": 120,
+    "window_bounds": "inclusive (ClosedWindow)",
+    "window_width_ms": 5000
+  },
+  "sensor_identity": {
+    "BASE_MS": 1767225600000,
+    "event_ts": "BASE_MS + step*tick_ms",
+    "sensor_name": "sensor_{sensor:03}",
+    "source_record_id": "research:{station}:{sensor}:{step}",
+    "station_id": "ST{station:03}",
+    "value": "station*100 + sensor*10 + (step mod 37)/10"
+  },
+  "writer_read_concurrency": {
+    "read_threads": 2,
+    "semantics": "reads issued against a watermark of fully committed steps while ingestion continues (completed_during_ingestion recorded)",
+    "warmup_reads": 10
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "created_utc": "2026-11-19T03:21:25.668094+00:00",
+  "facts_used_by_step02": {
+    "freeze_status": {
+      "iot": "VERIFIED",
+      "tpcx_iot": "VERIFIED",
+      "tsbs": "VERIFIED"
+    },
+    "iot": {
+      "classes": 12,
+      "timed_executions_per_class_per_variant": 300,
+      "unique_instances_per_class": 1
+    },
+    "iot_correctness": "INTERNAL_ORACLE",
+    "tpcx": {
+      "Q_INGEST_events_per_execution": 3780,
+      "Q_READ_2_WINDOWS_unique_probes": 120,
+      "classes": 2,
+      "repetitions": 5
+    },
+    "tpcx_active_queries": [
+      "Q_INGEST",
+      "Q_READ_2_WINDOWS"
+    ],
+    "tsbs": {
+      "executions_per_instance_key_per_variant_v3": 20,
+      "instance_keys": 96,
+      "templates": 16,
+      "unique_template_param_pairs": 91
+    },
+    "tsbs_use_case": "cpu-only"
+  },
+  "iot_frozen_capture_matches_query_instances": true,
+  "iot_frozen_capture_sha256": "59e3056b34c3795585b6c22eefd68df5ff3161deaf55e3b32b99a54aa6d3e7d0",
+  "status": "VERIFIED",
+  "step": "SCALES_BENCHMARKS STEP 2 - integrity verification of Step 1 (not a redo)",
+  "step01_dir": "scales_benchmarks/tsdb/step01_audit",
+  "step01_evidence_sha256": {
+    "iot_campaignB_native_queries.jsonl": "59e3056b34c3795585b6c22eefd68df5ff3161deaf55e3b32b99a54aa6d3e7d0",
+    "iot_upstream_62e0dc10_LICENSE": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "iot_upstream_62e0dc10_Operation.java": "35f87e79d32e4f3e9dca09202c463817150c08ee6b98fa0bb90de6acd4520ae3",
+    "tsbs_upstream_8323e59c_LICENSE": "45c11c79cfadac7f8a1717b766bd36df99cf042aaace0571116a39249656ccb2",
+    "tsbs_upstream_8323e59c_cmd_tsbs_generate_queries_main.go": "a6abd934f77c1ae6a094e46a251f868422b33f5d5b7dfae59dc5c9d468cd020f"
+  },
+  "step01_files_sha256": {
+    "01_repository_state.json": "4209c6cdb6d9bcd9d8eb28a4db37bf8097daa72866b2c8e4417ab2360405a501",
+    "02_benchmark_inventory.csv": "3e8fd0af6bc82ed89a349a78c6a649d81571473fbde7a923f6460765364b1935",
+    "03_workload_completeness.csv": "a8358e2a27f74329bf6334928837954ef400aea8ddf2a96b70f4dd82eb0ddf4c",
+    "04_query_instance_inventory.csv": "510c4334fc2c68a351e9ce167ff0b0912ab29a98c02c3cbb422eb675aa529a5c",
+    "05_data_scale_inventory.csv": "841215c49a77143a720c7fb103619f1ae6e45e264cbbb307ffc373d06fe44e53",
+    "06_candidate_measurement_coverage.csv": "351b559defe677032677183cb5b1f607a9ed8729a1404456dd50cfd64ff24956",
+    "07_upstream_fidelity.json": "80a323fe2db198df6c51ee396bf7d5d3ca9ee3c590f3981244c732a1663610b9",
+    "08_freeze_verification.json": "8472f357b1e1c6ffdaabc49d2d06db3c29825b4f2a691c2e81453ac6a18e820d",
+    "09_gaps_and_risks.csv": "64de049140b75cf95194a88fe7def194ecf3f0ef505a14e2d75c4fc2e757968d",
+    "10_step01_summary.json": "c4ec85c3d928e8f578abb1f64bd130786cc55c73ed4339b92db2ad1c5c32328e",
+    "STEP01_AUDIT_REPORT.md": "b97c3d1a10dcc2fd71e4d735dbb8db002c4010475485fc57a5dc956fe0f2beae",
+    "reproduction_controls.json": "6780046bbc92e06009343d958de103a3ba24ecab180fa7e453cd6960a9cbe917",
+    "run_step01_audit.py": "3d7b66c518da620cd96695f4e8928852f40abe7087ed4445db0acd5e4c0b66da",
+    "run_step01_audit.sh": "cb1d667fe3f5817e0ef86d6f2baca40bbde3dc414f220708aee062116e8b2607"
+  },
+  "step01_tests": {
+    "command": "python -m pytest scales_benchmarks/tsdb/step01_audit/tests -q",
+    "returncode": 0,
+    "tail": "12 passed in 0.26s"
+  }
+}

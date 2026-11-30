@@ -1,0 +1,330 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S0",
+ "deployment": "H_4829284e27af",
+ "kind": "cover",
+ "seconds": 1.7,
+ "tables": {
+  "ts0_cpu_metric_raw": {
+   "partition_key": [
+    "hostname",
+    "metric_name"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "temporal_bucket_columns": [],
+   "entity_columns": [
+    "hostname",
+    "metric_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts0_cpu_metric_raw (\n    hostname text,\n    metric_name text,\n    timestamp_ns bigint,\n    value double,\n    PRIMARY KEY ((hostname, metric_name), timestamp_ns)\n) WITH CLUSTERING ORDER BY (timestamp_ns DESC);",
+   "physical_rows": 86400,
+   "distinct_partitions": 400,
+   "distinct_temporal_buckets": "NOT_APPLICABLE",
+   "distinct_entity_bucket_combinations": "NOT_APPLICABLE",
+   "rows_per_partition": {
+    "n": 400,
+    "min": 216,
+    "max": 216,
+    "mean": 216.0,
+    "std_pop": 0.0,
+    "p50": 216,
+    "p95": 216,
+    "p99": 216,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 400,
+    "min": 6696,
+    "max": 8424,
+    "mean": 7376.4,
+    "std_pop": 422.5823470046992,
+    "p50": 7344,
+    "p95": 8424,
+    "p99": 8424,
+    "cv": 0.05728842619769796
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "host_0",
+      "usage_guest"
+     ],
+     216
+    ],
+    [
+     [
+      "host_0",
+      "usage_guest_nice"
+     ],
+     216
+    ],
+    [
+     [
+      "host_0",
+      "usage_idle"
+     ],
+     216
+    ]
+   ]
+  },
+  "ts2_cpu_wide_1d": {
+   "partition_key": [
+    "hostname",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_day"
+   ],
+   "entity_columns": [
+    "hostname"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts2_cpu_wide_1d (\n    hostname text,\n    bucket_day date,\n    timestamp_ns bigint,\n    usage_user double,\n    usage_system double,\n    usage_idle double,\n    usage_nice double,\n    usage_iowait double,\n    usage_irq double,\n    usage_softirq double,\n    usage_steal double,\n    usage_guest double,\n    usage_guest_nice double,\n    PRIMARY KEY ((hostname, bucket_day), timestamp_ns)\n) WITH CLUSTERING ORDER BY (timestamp_ns ASC);",
+   "physical_rows": 8640,
+   "distinct_partitions": 80,
+   "distinct_temporal_buckets": 2,
+   "distinct_entity_bucket_combinations": 80,
+   "rows_per_partition": {
+    "n": 80,
+    "min": 72,
+    "max": 144,
+    "mean": 108.0,
+    "std_pop": 36.0,
+    "p50": 72,
+    "p95": 144,
+    "p99": 144,
+    "cv": 0.3333333333333333
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 80,
+    "min": 7056,
+    "max": 14256,
+    "mean": 10665.0,
+    "std_pop": 3555.341755724757,
+    "p50": 7128,
+    "p95": 14256,
+    "p99": 14256,
+    "cv": 0.33336537793949905
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "host_0",
+      "2020-01-01"
+     ],
+     144
+    ],
+    [
+     [
+      "host_1",
+      "2020-01-01"
+     ],
+     144
+    ],
+    [
+     [
+      "host_10",
+      "2020-01-01"
+     ],
+     144
+    ]
+   ]
+  },
+  "ts5_cpu_global_max_minute": {
+   "partition_key": [
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "minute_ns"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_day"
+   ],
+   "entity_columns": [
+    "metric_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts5_cpu_global_max_minute (\n    metric_name text,\n    bucket_day date,\n    minute_ns bigint,\n    max_value double,\n    PRIMARY KEY ((metric_name, bucket_day), minute_ns)\n) WITH CLUSTERING ORDER BY (minute_ns DESC);",
+   "physical_rows": 216,
+   "distinct_partitions": 2,
+   "distinct_temporal_buckets": 2,
+   "distinct_entity_bucket_combinations": 2,
+   "rows_per_partition": {
+    "n": 2,
+    "min": 72,
+    "max": 144,
+    "mean": 108.0,
+    "std_pop": 36.0,
+    "p50": 72,
+    "p95": 144,
+    "p99": 144,
+    "cv": 0.3333333333333333
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 2,
+    "min": 2160,
+    "max": 4320,
+    "mean": 3240.0,
+    "std_pop": 1080.0,
+    "p50": 2160,
+    "p95": 4320,
+    "p99": 4320,
+    "cv": 0.3333333333333333
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "usage_user",
+      "2020-01-01"
+     ],
+     144
+    ],
+    [
+     [
+      "usage_user",
+      "2020-01-02"
+     ],
+     72
+    ]
+   ]
+  },
+  "ts5_cpu_max_by_host_hour": {
+   "partition_key": [
+    "hostname",
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "hour_ns"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_day"
+   ],
+   "entity_columns": [
+    "hostname",
+    "metric_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts5_cpu_max_by_host_hour (\n    hostname text,\n    metric_name text,\n    bucket_day date,\n    hour_ns bigint,\n    max_value double,\n    PRIMARY KEY ((hostname, metric_name, bucket_day), hour_ns)\n) WITH CLUSTERING ORDER BY (hour_ns ASC);",
+   "physical_rows": 14400,
+   "distinct_partitions": 800,
+   "distinct_temporal_buckets": 2,
+   "distinct_entity_bucket_combinations": 800,
+   "rows_per_partition": {
+    "n": 800,
+    "min": 12,
+    "max": 24,
+    "mean": 18.0,
+    "std_pop": 6.0,
+    "p50": 12,
+    "p95": 24,
+    "p99": 24,
+    "cv": 0.3333333333333333
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 800,
+    "min": 420,
+    "max": 1032,
+    "mean": 686.7,
+    "std_pop": 231.89029733906506,
+    "p50": 516,
+    "p95": 960,
+    "p99": 1032,
+    "cv": 0.3376879238955367
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "host_0",
+      "usage_guest",
+      "2020-01-01"
+     ],
+     24
+    ],
+    [
+     [
+      "host_0",
+      "usage_guest_nice",
+      "2020-01-01"
+     ],
+     24
+    ],
+    [
+     [
+      "host_0",
+      "usage_idle",
+      "2020-01-01"
+     ],
+     24
+    ]
+   ]
+  },
+  "ts6_cpu_by_hour_host": {
+   "partition_key": [
+    "bucket_day",
+    "hour_ns"
+   ],
+   "clustering_key": [
+    "hostname"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_day",
+    "hour_ns"
+   ],
+   "entity_columns": [],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts6_cpu_by_hour_host (\n    bucket_day date,\n    hour_ns bigint,\n    hostname text,\n    sum_usage_user double,\n    count_usage_user bigint,\n    sum_usage_system double,\n    count_usage_system bigint,\n    sum_usage_idle double,\n    count_usage_idle bigint,\n    sum_usage_nice double,\n    count_usage_nice bigint,\n    sum_usage_iowait double,\n    count_usage_iowait bigint,\n    sum_usage_irq double,\n    count_usage_irq bigint,\n    sum_usage_softirq double,\n    count_usage_softirq bigint,\n    sum_usage_steal double,\n    count_usage_steal bigint,\n    sum_usage_guest double,\n    count_usage_guest bigint,\n    sum_usage_guest_nice double,\n    count_usage_guest_nice bigint,\n    PRIMARY KEY ((bucket_day, hour_ns), hostname)\n) WITH CLUSTERING ORDER BY (hostname ASC);",
+   "physical_rows": 1440,
+   "distinct_partitions": 36,
+   "distinct_temporal_buckets": 36,
+   "distinct_entity_bucket_combinations": "NOT_APPLICABLE",
+   "rows_per_partition": {
+    "n": 36,
+    "min": 40,
+    "max": 40,
+    "mean": 40.0,
+    "std_pop": 0.0,
+    "p50": 40,
+    "p95": 40,
+    "p99": 40,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 36,
+    "min": 7150,
+    "max": 7150,
+    "mean": 7150.0,
+    "std_pop": 0.0,
+    "p50": 7150,
+    "p95": 7150,
+    "p99": 7150,
+    "cv": 0.0
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "2020-01-01",
+      "1577836800000000000"
+     ],
+     40
+    ],
+    [
+     [
+      "2020-01-01",
+      "1577840400000000000"
+     ],
+     40
+    ],
+    [
+     [
+      "2020-01-01",
+      "1577844000000000000"
+     ],
+     40
+    ]
+   ]
+  }
+ }
+}

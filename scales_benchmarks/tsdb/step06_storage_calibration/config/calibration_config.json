@@ -1,0 +1,222 @@
+{
+  "campaign": "FROZEN_SELECTION_ROBUSTNESS",
+  "purpose": "storage calibration only (no latency benchmark, no selection)",
+  "cluster": "Step 5 campaign cluster sl_scales_tsdb_rf3_n{1,2,3} (Cassandra 4.1.12, pinned digest, NTS dc1:3, LOCAL_QUORUM)",
+  "scales": {
+    "iot": {
+      "S0": {
+        "devices": 9,
+        "metric_cells": 54000
+      },
+      "S1": {
+        "devices": 90,
+        "metric_cells": 540000
+      },
+      "S2": {
+        "devices": 900,
+        "metric_cells": 5400000
+      },
+      "S3": {
+        "devices": 9000,
+        "metric_cells": 54000000
+      }
+    },
+    "tpcx": {
+      "S0": {
+        "stations": 2,
+        "events": 3780
+      },
+      "S1": {
+        "stations": 20,
+        "events": 37800
+      },
+      "S2": {
+        "stations": 200,
+        "events": 378000
+      },
+      "S3": {
+        "stations": 500,
+        "events": 945000
+      }
+    },
+    "tsbs": {
+      "S0": {
+        "hosts": 40,
+        "metric_cells": 86400
+      },
+      "S1": {
+        "hosts": 400,
+        "metric_cells": 864000
+      },
+      "S2": {
+        "hosts": 4000,
+        "metric_cells": 8640000
+      },
+      "S3": {
+        "hosts": 40000,
+        "metric_cells": 86400000
+      }
+    }
+  },
+  "scale_factor_vs_S0": {
+    "iot": {
+      "S0": 1,
+      "S1": 10,
+      "S2": 100,
+      "S3": 1000
+    },
+    "tpcx": {
+      "S0": 1,
+      "S1": 10,
+      "S2": 100,
+      "S3": 250
+    },
+    "tsbs": {
+      "S0": 1,
+      "S1": 10,
+      "S2": 100,
+      "S3": 1000
+    }
+  },
+  "tpcx_workload": {
+    "seed_steps": 130,
+    "dynamic_steps": 500,
+    "sensors": 3,
+    "pad_bytes": 900,
+    "tick_ms": 1000,
+    "generator_station_limit": 500
+  },
+  "tsbs_population": "OFFICIAL_GENERATOR_DERIVED_NESTED_SUBSETS of the S3 master (S3-N = master); host shards of 40 hosts, shard k = hosts 40k..40k+39",
+  "tsbs_shard_hosts": 40,
+  "loader": {
+    "workers": 4,
+    "worker_cpus": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "inflight_per_worker": 96,
+    "retry": {
+      "max_attempts": 10,
+      "backoff_s": [
+        1,
+        2,
+        4,
+        8,
+        15,
+        30,
+        60,
+        60,
+        60
+      ],
+      "retryable": [
+        "WriteTimeout",
+        "OperationTimedOut",
+        "Unavailable",
+        "OverloadedErrorMessage",
+        "NoHostAvailable",
+        "WriteFailure",
+        "ReadTimeout",
+        "ReadFailure"
+      ],
+      "scope": "bound-statement writes, prepare(), metadata/system statements, token-range scans (whole range re-read) and the sampled oracle step; all idempotent"
+    },
+    "declared_difference": "Frozen materializers/WritePlans/row mappings are executed unchanged on bounded units (IoT: 1 device; TSBS: 1 shard of 40 hosts; TPCx: 10 steps) through a session proxy that replaces synchronous execute() by bounded concurrent execute_async() with idempotent retry. Only the cross-host table ts5_global_max_minute is merged exactly (max of per-shard maxima) and written once. TPCx SQLite outbox (local crash-safety ledger, not stored in Cassandra) is not used. Equivalence with the one-shot frozen materialization is proven offline at S0 and S1 before any load.",
+    "by_scale": {
+      "S3": {
+        "workers": 10,
+        "worker_cpus": [
+          8,
+          9,
+          10,
+          11,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "reason": "user decision 2026-11-25 (manifests/USER_DECISIONS.json): S1 load was client-bound; extra loader processes on E-cores 16-21, separate from Cassandra CPUs; monitor on 22-23; written rows unchanged (LOADER_EQUIVALENCE)"
+      }
+    }
+  },
+  "stable_gate": {
+    "definition": "flush on every node; then pending tasks 0 and no active compaction on every node in 2 consecutive checks",
+    "interval_s": 30,
+    "timeout_s": 7200
+  },
+  "safety": {
+    "disk_margin_bytes": 10737418240,
+    "heap_used_abort_fraction": 0.97,
+    "heap_consecutive_samples": 3,
+    "host_mem_available_min_bytes": 4294967296,
+    "monitor_interval_s": 15,
+    "jvm_interval_s": 60,
+    "anon_mem_abort_fraction": 0.9,
+    "oom_events_abort": true,
+    "memory_metric": "cgroup v2 memory.stat anon (JVM heap + off-heap, non-reclaimable) vs memory.max; memory.events oom/oom_kill; file cache and memory.events max (reclaim at limit) recorded as diagnostics only"
+  },
+  "projection_for_gate": {
+    "compaction_headroom": 1.0,
+    "commitlog_peak_bytes_cluster": 25769803776,
+    "outputs_fraction": 0.02
+  },
+  "growth_classification": {
+    "metric": "bytes_per_logical_unit(Sk) / bytes_per_logical_unit(S(k-1)) - 1 (aggregate allocated bytes)",
+    "approximately_linear_abs": 0.1,
+    "sublinear_below": -0.1,
+    "superlinear_above": 0.1,
+    "insufficient_evidence": "fewer than 2 measured scales, or S0 bytes dominated by fixed per-SSTable overhead (< 1 MiB per node)"
+  },
+  "validation": {
+    "exhaustive_scales": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "S3": "exhaustive row counts + order-independent content digest unless BLOCKED_RUNTIME is declared; sampled oracle queries always"
+  },
+  "references": {
+    "iot": "BASELINE_ORIGINAL (iot_reference_table; keyspace shared with BASELINE_Q8_OPTIMIZED, same physical table)",
+    "tpcx": "b_tpcx_logical_raw",
+    "tsbs": "B_tsbs_series_bigint"
+  },
+  "excluded": {
+    "aa_replicas": "A/A replicas are physically identical copies used only for latency noise; not re-materialized for storage"
+  },
+  "amendments": [
+    {
+      "n": 1,
+      "utc": "2026-11-25",
+      "what": "safety memory rule: docker stats usage (includes active file cache) replaced by cgroup anon + OOM events",
+      "why": "false abort at iot S2 R3H_934e5af2474c: docker usage 97.5% of limit while anon ~2.6 GB, heap 0.93 GB / 2 GB, oom=0, oom_kill=0"
+    },
+    {
+      "n": 2,
+      "utc": "2026-11-25",
+      "what": "S3 loader parallelism 4 -> 10 processes (E-cores 16-21 added)",
+      "why": "user decision; client-bound throughput"
+    },
+    {
+      "n": 3,
+      "utc": "2026-11-25",
+      "what": "validation.exhaustive_scales includes S3 (as already declared in validation.S3)",
+      "why": "S1 scan rate ~430k rows/s makes exhaustive S3 read-back affordable"
+    },
+    {
+      "n": 4,
+      "utc": "2026-11-25",
+      "what": "retry scope extended to prepare/metadata/scans/oracle; backoff up to ~4 min cumulative; calibrate exits nonzero on a failed scale",
+      "why": "tpcx S2 h_119222012d4e: prepare() timed out during an 83-90 s whole-node JVM stall (ParNew GC 83264 ms) caused by host swapping of container memory (cgroup swap ~0.5 GB/node, vm.swappiness=60, docker default memory-swap); no cluster/host setting changed"
+    },
+    {
+      "n": 5,
+      "utc": "2026-11-26",
+      "what": "ReadTimeout/ReadFailure retryable; schema-metadata reads (column types) wrapped in the declared retry",
+      "why": "tsbs S3 H_4c07db3d50ba: server ReadTimeout on a metadata read during another node stall (same swap-induced cause); reads are idempotent"
+    }
+  ]
+}

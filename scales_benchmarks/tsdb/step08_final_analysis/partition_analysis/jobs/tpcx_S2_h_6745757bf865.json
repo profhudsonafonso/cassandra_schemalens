@@ -1,0 +1,147 @@
+{
+ "benchmark": "tpcx",
+ "scale": "S2",
+ "deployment": "h_6745757bf865",
+ "kind": "cover",
+ "seconds": 138.9,
+ "tables": {
+  "ts1_series_3600s": {
+   "partition_key": [
+    "driver_system_id",
+    "sensor_name",
+    "bucket_start_ms"
+   ],
+   "clustering_key": [
+    "event_ts",
+    "event_id"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_start_ms"
+   ],
+   "entity_columns": [
+    "driver_system_id",
+    "sensor_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts1_series_3600s (\n    driver_system_id text,\n    sensor_name text,\n    event_ts bigint,\n    event_id uuid,\n    sensor_reading double,\n    padding text,\n    bucket_start_ms bigint,\n    PRIMARY KEY ((driver_system_id, sensor_name, bucket_start_ms), event_ts, event_id)\n) WITH CLUSTERING ORDER BY (event_ts ASC, event_id ASC);",
+   "physical_rows": 378000,
+   "distinct_partitions": 600,
+   "distinct_temporal_buckets": 1,
+   "distinct_entity_bucket_combinations": 600,
+   "rows_per_partition": {
+    "n": 600,
+    "min": 630,
+    "max": 630,
+    "mean": 630.0,
+    "std_pop": 0.0,
+    "p50": 630,
+    "p95": 630,
+    "p99": 630,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 600,
+    "min": 601650,
+    "max": 601650,
+    "mean": 601650.0,
+    "std_pop": 0.0,
+    "p50": 601650,
+    "p95": 601650,
+    "p99": 601650,
+    "cv": 0.0
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "ST000",
+      "sensor_000",
+      "1767225600000"
+     ],
+     630
+    ],
+    [
+     [
+      "ST000",
+      "sensor_001",
+      "1767225600000"
+     ],
+     630
+    ],
+    [
+     [
+      "ST000",
+      "sensor_002",
+      "1767225600000"
+     ],
+     630
+    ]
+   ]
+  },
+  "ts3_sensor_3600s": {
+   "partition_key": [
+    "sensor_name",
+    "bucket_start_ms"
+   ],
+   "clustering_key": [
+    "event_ts",
+    "driver_system_id",
+    "event_id"
+   ],
+   "temporal_bucket_columns": [
+    "bucket_start_ms"
+   ],
+   "entity_columns": [
+    "sensor_name"
+   ],
+   "ddl": "CREATE TABLE IF NOT EXISTS ts3_sensor_3600s (\n    driver_system_id text,\n    sensor_name text,\n    event_ts bigint,\n    event_id uuid,\n    sensor_reading double,\n    padding text,\n    bucket_start_ms bigint,\n    PRIMARY KEY ((sensor_name, bucket_start_ms), event_ts, driver_system_id, event_id)\n) WITH CLUSTERING ORDER BY (event_ts ASC, driver_system_id ASC, event_id ASC);",
+   "physical_rows": 378000,
+   "distinct_partitions": 3,
+   "distinct_temporal_buckets": 1,
+   "distinct_entity_bucket_combinations": 3,
+   "rows_per_partition": {
+    "n": 3,
+    "min": 126000,
+    "max": 126000,
+    "mean": 126000.0,
+    "std_pop": 0.0,
+    "p50": 126000,
+    "p95": 126000,
+    "p99": 126000,
+    "cv": 0.0
+   },
+   "logical_payload_bytes_per_partition": {
+    "n": 3,
+    "min": 120330000,
+    "max": 120330000,
+    "mean": 120330000.0,
+    "std_pop": 0.0,
+    "p50": 120330000,
+    "p95": 120330000,
+    "p99": 120330000,
+    "cv": 0.0
+   },
+   "top_partitions_by_rows": [
+    [
+     [
+      "sensor_000",
+      "1767225600000"
+     ],
+     126000
+    ],
+    [
+     [
+      "sensor_001",
+      "1767225600000"
+     ],
+     126000
+    ],
+    [
+     [
+      "sensor_002",
+      "1767225600000"
+     ],
+     126000
+    ]
+   ]
+  }
+ }
+}

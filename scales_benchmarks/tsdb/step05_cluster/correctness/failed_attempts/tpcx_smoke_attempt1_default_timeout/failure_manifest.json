@@ -1,0 +1,91 @@
+{
+  "container": "sl_v1_tpcx_cassandra_smoke",
+  "error": "ValueError('Cannot set Session.default_timeout while using Configuration Profiles. Set this in a profile instead.')",
+  "orders": {
+    "1": [
+      "b_tpcx_logical_raw",
+      "b_tpcx_logical_raw_aa",
+      "h_aba788b8e7b7",
+      "h_977291c72920",
+      "h_b4bea9150d2e",
+      "h_bdd6bbdce69f",
+      "h_a9983e2318a9",
+      "h_6745757bf865",
+      "h_6276d5b68197",
+      "h_119222012d4e_aa",
+      "h_3f1449e05468",
+      "h_119222012d4e"
+    ]
+  },
+  "port": 9162,
+  "preflight": {
+    "cassandra_release_version": "4.1.12",
+    "client_affinity": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "cluster": {
+      "sl_scales_tsdb_rf3_n1": "sha256:d4f138ee00e8fc2664905ef566645a152a2bf87ce36a48b4b76366913126a203",
+      "sl_scales_tsdb_rf3_n2": "sha256:d4f138ee00e8fc2664905ef566645a152a2bf87ce36a48b4b76366913126a203",
+      "sl_scales_tsdb_rf3_n3": "sha256:d4f138ee00e8fc2664905ef566645a152a2bf87ce36a48b4b76366913126a203"
+    },
+    "cluster_nodes": [
+      "sl_scales_tsdb_rf3_n1",
+      "sl_scales_tsdb_rf3_n2",
+      "sl_scales_tsdb_rf3_n3"
+    ],
+    "container": "cluster:sl_scales_tsdb_rf3_n1,sl_scales_tsdb_rf3_n2,sl_scales_tsdb_rf3_n3",
+    "cpu_count": 24,
+    "cpuset": "0-3",
+    "docker_stats": [
+      "sl_scales_tsdb_rf3_n3\t5.11%\t2.34GiB / 6GiB",
+      "sl_scales_tsdb_rf3_n2\t0.99%\t2.331GiB / 6GiB",
+      "sl_scales_tsdb_rf3_n1\t0.96%\t2.326GiB / 6GiB",
+      "imdb_mongodb_alt\t1.11%\t256.5MiB / 62.38GiB"
+    ],
+    "driver": "3.30.1",
+    "host": "ceos-PC",
+    "image": "cassandra@sha256:25f6a4d5c258fa7295cb4f4ccd7d94a21e565a1040ba1c205455fc11ff8041fc",
+    "image_id": "sha256:d4f138ee00e8fc2664905ef566645a152a2bf87ce36a48b4b76366913126a203",
+    "kernel": "7.0.0-38-generic",
+    "loadavg": [
+      1.955078125,
+      1.318359375,
+      0.78369140625
+    ],
+    "meminfo": [
+      "MemTotal:       65407552 kB",
+      "MemFree:        20410448 kB",
+      "MemAvailable:   47833732 kB"
+    ],
+    "memory_limit_bytes": 6442450944,
+    "port": 9162,
+    "python": "3.12.3",
+    "running_containers": [
+      "sl_scales_tsdb_rf3_n3\tcassandra\tUp 4 minutes",
+      "sl_scales_tsdb_rf3_n2\tcassandra\tUp 8 minutes",
+      "sl_scales_tsdb_rf3_n1\tcassandra\tUp 9 minutes",
+      "imdb_mongodb_alt\tmongo:8\tUp 9 hours"
+    ],
+    "utc": "2026-11-24T23:50:05.593156+00:00"
+  },
+  "protocol": "SCHEMALENS_CASSANDRA_EXEC_PROTOCOL_V1",
+  "reps_planned": 1,
+  "runs": [],
+  "smoke": true,
+  "status": "FAILED",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/tpcx_iot/v2_protocolo_v1/tpcx_v1/measure.py\", line 234, in main\n    raw, run = run_variant(v, rep, pos, attempt, reg['run_tag'], out, comp, reads, writes, ddl, W, port, container, status)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/tpcx_iot/v2_protocolo_v1/tpcx_v1/measure.py\", line 141, in run_variant\n    client = CassandraClient(['127.0.0.1'], port)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 5, in __init__\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/tpcx_iot/v2_protocolo_v1/frozen_design/methodology/tpcx_iot/stage9/experiment.py\", line 214, in __post_init__\n    self.session.default_timeout=30\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"cassandra/cluster.py\", line 2383, in cassandra.cluster.Session.default_timeout\n  File \"cassandra/cluster.py\", line 3467, in cassandra.cluster.Session._validate_set_legacy_config\nValueError: Cannot set Session.default_timeout while using Configuration Profiles. Set this in a profile instead.\n",
+  "workload": {
+    "bench_steps": 40,
+    "pad_bytes": 900,
+    "read_operations": 12,
+    "read_threads": 2,
+    "seed_steps": 130,
+    "sensors": 3,
+    "stations": 2,
+    "tick_ms": 1000,
+    "warmup_reads": 2
+  }
+}

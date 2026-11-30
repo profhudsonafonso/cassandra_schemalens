@@ -1,0 +1,11 @@
+metric,status,source
+distinct occupied temporal buckets,EXACT_RECONSTRUCTED,frozen materializers + frozen DDL (NOT_APPLICABLE when no temporal bucket in the partition key)
+distinct entity-bucket combinations,EXACT_RECONSTRUCTED,idem
+distinct complete partition keys,EXACT_RECONSTRUCTED,idem
+total physical records,EXACT_RECONSTRUCTED + VALIDATED,equal to Step 6 rows written (exhaustive read-back in Step 6)
+records per partition (mean/min/max/std/p50/p95/p99/CV),EXACT_RECONSTRUCTED,nearest-rank quantiles; population std
+logical payload bytes per partition,RECONSTRUCTED_ESTIMATE,uncompressed cell payload; no Cassandra overhead or compression
+Cassandra partition size (mean/max),CASSANDRA_ESTIMATE,Step 6 nodetool tablestats (compacted partition bytes)
+partition size percentiles,CASSANDRA_HISTOGRAM_ESTIMATE,Step 6 nodetool tablehistograms
+allocated table bytes per node,MEASURED,Step 6 du -B1 per table directory and node
+exact compressed physical bytes per partition,UNAVAILABLE,not exposed by Cassandra; Step 6 keyspaces removed in Step 7

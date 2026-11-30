@@ -1,0 +1,24 @@
+{
+  "utc": "2026-11-25T15:28:16.319921+00:00",
+  "run": "calibration/iot/S2/R3H_934e5af2474c/run_20261125T151223Z_3854847",
+  "recorded_status": "SKIPPED_CAPACITY",
+  "corrected_status": "BLOCKED_MEMORY_FALSE_POSITIVE (monitor rule)",
+  "evidence": {
+    "abort_reason": "docker MemUsage 0.975 of 6 GiB limit on n1",
+    "heap_at_abort_mb": [
+      928.43,
+      963.32,
+      1026.99
+    ],
+    "cgroup_after": {
+      "anon_bytes_n1": 2612670464,
+      "oom": 0,
+      "oom_kill": 0,
+      "limit_reclaim_events_n1": 599
+    }
+  },
+  "explanation": "docker stats usage includes active file cache (reclaimable); the kernel reclaimed cache at the limit 599 times without any OOM; JVM heap ~47% of 2 GB",
+  "consequence": "partial keyspace sl_s6_iot_s2_r3h_934e5af2474c kept (not dropped); next attempt uses _a2; no measurement from this run is used",
+  "amendment": "config amendment 1 (cgroup anon >= 90% or any OOM event)",
+  "original_RUN_json_modified": false
+}
