@@ -1,0 +1,64 @@
+{
+ "ALL_PASS": true,
+ "commit": "56a76a99ec409d70764319a97fa426f7ecaa1ffe",
+ "files_sha256": {
+  "employees.sql": "cfe3f89f7b21326c516ba65d253e35e795877e9bb60c388520d915f348403a9a",
+  "load_departments.dump": "2271cfef20852e395ec72ce269a119b2c799a973a9277c971409ea53d5a17cfa",
+  "load_dept_emp.dump": "52cc6dbc1b139254533264bd5d44a6012377f34ecf1eef693ddfb349aeb40ed6",
+  "load_dept_manager.dump": "d9cff691f09f2399f5490e435deb8c932946246aaf483b8f1cbef0bc556aa1dc",
+  "load_employees.dump": "ba004ebc5fcdad59544fd8ced262d1793ca02c7936c5d7668a355c6a683d6fa8",
+  "load_salaries1.dump": "aa485ea7b1553f1660d6db5a93e9ede0a0c182cb923f9471a39594f7ca967c5b",
+  "load_salaries2.dump": "cad589bff736cb575358d7806e4e4a13e28a2e9c714c2fb51fbe4db74a5706fa",
+  "load_salaries3.dump": "75fc473d2472341fbfd635d6f4853c63645051829a9c7a1a18ee819fe5816f45",
+  "load_titles.dump": "dcd382989c46719e1e216ffef4919483f0f71d52da517c37c22d39cdaf9bc044",
+  "test_employees_md5.sql": "0f3ba5bf7abdb009357b60676626ea782bb5c6787ee0859b56c9464a70d40dfe"
+ },
+ "method": "official test_employees_md5.sql procedure reproduced in Python (counts + chained MD5 in the documented order); no MySQL",
+ "source": "https://github.com/datacharmer/test_db",
+ "tables": {
+  "departments": {
+   "chained_md5": "d1af5e170d2d1591d776d5638d71fc5f",
+   "expected_md5": "d1af5e170d2d1591d776d5638d71fc5f",
+   "expected_records": 9,
+   "pass": true,
+   "records": 9
+  },
+  "dept_emp": {
+   "chained_md5": "ccf6fe516f990bdaa49713fc478701b7",
+   "expected_md5": "ccf6fe516f990bdaa49713fc478701b7",
+   "expected_records": 331603,
+   "pass": true,
+   "records": 331603
+  },
+  "dept_manager": {
+   "chained_md5": "8720e2f0853ac9096b689c14664f847e",
+   "expected_md5": "8720e2f0853ac9096b689c14664f847e",
+   "expected_records": 24,
+   "pass": true,
+   "records": 24
+  },
+  "employees": {
+   "chained_md5": "4ec56ab5ba37218d187cf6ab09ce1aa1",
+   "expected_md5": "4ec56ab5ba37218d187cf6ab09ce1aa1",
+   "expected_records": 300024,
+   "pass": true,
+   "records": 300024
+  },
+  "salaries": {
+   "chained_md5": "fd220654e95aea1b169624ffe3fca934",
+   "expected_md5": "fd220654e95aea1b169624ffe3fca934",
+   "expected_records": 2844047,
+   "pass": true,
+   "records": 2844047
+  },
+  "titles": {
+   "chained_md5": "bfa016c472df68e70a03facafa1bc0a8",
+   "expected_md5": "bfa016c472df68e70a03facafa1bc0a8",
+   "expected_records": 443308,
+   "pass": true,
+   "records": 443308
+  }
+ },
+ "total_records": 3919015,
+ "utc": "2026-11-30T22:11:30.820680+00:00"
+}
