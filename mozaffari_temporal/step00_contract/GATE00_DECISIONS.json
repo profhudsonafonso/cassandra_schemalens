@@ -1,0 +1,63 @@
+{
+ "utc": "2026-11-30T22:07:22.757199+00:00",
+ "authority": "user delegated: \"faça o que for mais correto cientificamente\" (2026-11-30)",
+ "G1": {
+  "decision": "RECONSTRUCT_MISSING_PLANS",
+  "referencing": "serial client-side join",
+  "denormalized_read": "single read on copy",
+  "updates": "base write + support reads + one write per copy",
+  "label": "RECONSTRUCTED",
+  "must_match_published_plans_where_available": true
+ },
+ "G2": {
+  "decision": "DDL_FROM_THEIR_NOTEBOOK",
+  "loader": "ours, deterministic, from test_db"
+ },
+ "G3": {
+  "decision": "MIX_FROM_MODEL_INPUT_SEMANTICS",
+  "sensitivity": "MIX_AS_SCRIPTS (arm R only)"
+ },
+ "G4": {
+  "decision": "U1_PAPER_SEMANTICS",
+  "population": "all 300024 employees (uniform)",
+  "propagation": "all copies",
+  "sensitivity": "U1_MANAGERS_ONLY (arm R only)"
+ },
+ "G5": {
+  "decision": "COMPLETE_ANSWERS_ORACLE_CHECKED",
+  "sensitivity": "AS_PUBLISHED_FIRST_PAGE (arm R, once)"
+ },
+ "G6": {
+  "arm_R": {
+   "replication": "SimpleStrategy RF1",
+   "consistency": "LOCAL_ONE (driver default)",
+   "nodes": 3,
+   "cassandra": "4.1.1"
+  },
+  "arm_A": {
+   "replication": "NetworkTopologyStrategy dc1:3",
+   "consistency": "LOCAL_QUORUM",
+   "cassandra": "4.1.12"
+  },
+  "arm_B": {
+   "cassandra": "4.1.1",
+   "config": "arm A",
+   "scales": [
+    "SF1"
+   ]
+  }
+ },
+ "G7": {
+  "decision": "IMPLEMENT_SCALING_FROM_PAPER_V_D",
+  "rc_ti_per_sf": true,
+  "mzf_per_sf": "their notebook with per-SF statistics"
+ },
+ "G8": {
+  "seed": 20261130,
+  "state_reset": "every run starts from the same loaded state"
+ },
+ "G9": {
+  "decision": "W5_KEYCASE_NORMALISED",
+  "file": "step00_contract/extracted/operations_frequency_W5_KEYCASE_NORMALISED_DIAGNOSTIC.json"
+ }
+}
