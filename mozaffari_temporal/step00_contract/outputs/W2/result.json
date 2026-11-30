@@ -1,0 +1,140 @@
+{
+ "label": "W2",
+ "query_path": "source/mzf_code/mapping-strategy/inputs/employee_inputs/operations_frequency_W2.json",
+ "query_file_sha256": "b1ad6cc4ce17a7fc1915de1c8b96c9c0e8ff50148bb86463b7b6642677700c49",
+ "status": "OK",
+ "error": null,
+ "sdg_edges": {
+  "Manages,Denorm_all": {
+   "src": "Departments",
+   "dest": "tmp_Departments_Manages_Employees"
+  },
+  "Manages,Denorm_key": {
+   "src": "Employees",
+   "dest": "tmp_Departments_Manages_Employees"
+  },
+  "Manages2,Denorm_all": {
+   "src": "Employees",
+   "dest": "tmp_Employees_Manages_Departments"
+  },
+  "Manages2,Denorm_key": {
+   "src": "Departments",
+   "dest": "tmp_Employees_Manages_Departments"
+  },
+  "Works,Ref": {
+   "src": "Departments",
+   "dest": "Employees"
+  },
+  "Works,Denorm_all": {
+   "src": "Employees",
+   "dest": "tmp_Employees_Works_Departments"
+  },
+  "Works,Denorm_key": {
+   "src": "Departments",
+   "dest": "tmp_Employees_Works_Departments"
+  }
+ },
+ "decisions": {
+  "Manages Departments->Departments_Manages_Employees": "Denorm_all",
+  "Manages2 Employees->Employees_Manages_Departments": "Denorm_all",
+  "Works Departments->Employees": "Ref",
+  "Works Employees->Employees_Works_Departments": "Denorm_all"
+ },
+ "tables": {
+  "Employees": {
+   "partKey": [
+    "emp_no: String"
+   ],
+   "CKey": [],
+   "NonKeyCols": [
+    "Employees_TimePoint:Date",
+    "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+    "birth_date: Date",
+    "first_name: String",
+    "gender: String",
+    "last_name: String",
+    "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+    "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+   ]
+  },
+  "Departments": {
+   "partKey": [
+    "dept_no: String"
+   ],
+   "CKey": [],
+   "NonKeyCols": [
+    "dept_name: String"
+   ]
+  },
+  "Departments_Manages_Employees": {
+   "partKey": [
+    "emp_no: String"
+   ],
+   "CKey": [
+    "dept_no: String"
+   ],
+   "NonKeyCols": [
+    "Manages_StartTime: Date",
+    "Manages_EndTime: Date",
+    "dept_name: String"
+   ]
+  },
+  "Employees_Manages_Departments": {
+   "partKey": [
+    "dept_no: String"
+   ],
+   "CKey": [
+    "emp_no: String"
+   ],
+   "NonKeyCols": [
+    "Manages_StartTime: Date",
+    "Manages_EndTime: Date",
+    "Employees_TimePoint:Date",
+    "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+    "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+    "first_name: String",
+    "last_name: String",
+    "birth_date: Date",
+    "gender: String"
+   ]
+  },
+  "Employees_Works_Departments": {
+   "partKey": [
+    "dept_no: String"
+   ],
+   "CKey": [
+    "emp_no: String"
+   ],
+   "NonKeyCols": [
+    "Works_StartTime: Date",
+    "Works_EndTime: Date",
+    "Employees_TimePoint:Date",
+    "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+    "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+    "first_name: String",
+    "last_name: String",
+    "birth_date: Date",
+    "gender: String"
+   ]
+  }
+ },
+ "cql_sha256": "1f1692fcbd181d5d661188cd33158c94c7faf2d9444fa48a4014b4237d4e819f",
+ "costs": {
+  "Manages Departments->Employees": {
+   "ref_cost": 0.22,
+   "den_cost": 0.2
+  },
+  "Manages Employees->Departments": {
+   "ref_cost": 0.54,
+   "den_cost": 0.3
+  },
+  "Works Departments->Employees": {
+   "ref_cost": 0.26,
+   "den_cost": 1842.3000000000002
+  },
+  "Works Employees->Departments": {
+   "ref_cost": 5158.3,
+   "den_cost": 0.3
+  }
+ }
+}

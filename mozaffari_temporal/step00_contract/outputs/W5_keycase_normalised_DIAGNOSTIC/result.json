@@ -1,0 +1,80 @@
+{
+ "label": "W5_keycase_normalised_DIAGNOSTIC",
+ "query_path": "step00_contract/extracted/operations_frequency_W5_KEYCASE_NORMALISED_DIAGNOSTIC.json",
+ "query_file_sha256": "11431d74385f28adc9a12f7a7f8eb3e5c7cd5f71e17f1d5ae59b740376199653",
+ "status": "OK",
+ "error": null,
+ "sdg_edges": {
+  "Manages,Ref": {
+   "src": "Departments",
+   "dest": "Employees"
+  },
+  "Manages2,Ref": {
+   "src": "Employees",
+   "dest": "Departments"
+  },
+  "Works,Ref": {
+   "src": "Departments",
+   "dest": "Employees"
+  },
+  "Works2,Ref": {
+   "src": "Employees",
+   "dest": "Departments"
+  }
+ },
+ "decisions": {
+  "Manages Departments->Employees": "Ref",
+  "Manages2 Employees->Departments": "Ref",
+  "Works Departments->Employees": "Ref",
+  "Works2 Employees->Departments": "Ref"
+ },
+ "tables": {
+  "Employees": {
+   "partKey": [
+    "emp_no: String"
+   ],
+   "CKey": [],
+   "NonKeyCols": [
+    "Employees_TimePoint:Date",
+    "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+    "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+    "birth_date: Date",
+    "first_name: String",
+    "gender: String",
+    "last_name: String",
+    "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+    "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+   ]
+  },
+  "Departments": {
+   "partKey": [
+    "dept_no: String"
+   ],
+   "CKey": [],
+   "NonKeyCols": [
+    "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+    "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+    "dept_name: String"
+   ]
+  }
+ },
+ "cql_sha256": "2554c691b4bc52e76bf510f2aef7fcb02a52da8417ab4aa7b0bf4309f83ed654",
+ "costs": {
+  "Manages Departments->Employees": {
+   "ref_cost": 0.0,
+   "den_cost": 0.8
+  },
+  "Manages Employees->Departments": {
+   "ref_cost": 0.0,
+   "den_cost": 1.6
+  },
+  "Works Departments->Employees": {
+   "ref_cost": 0.0,
+   "den_cost": 7369.200000000001
+  },
+  "Works Employees->Departments": {
+   "ref_cost": 0.0,
+   "den_cost": 1.6
+  }
+ }
+}
