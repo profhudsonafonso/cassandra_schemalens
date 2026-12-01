@@ -1,0 +1,259 @@
+{
+  "A0a49d0": {
+    "clustering": [],
+    "columns": [
+      "department_id",
+      "employee_id",
+      "from_date",
+      "to_date"
+    ],
+    "families": [
+      "C0-archive"
+    ],
+    "name": "works_archive",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "0a49d03d03f4",
+    "row_entity": "works"
+  },
+  "A1845ed": {
+    "clustering": [],
+    "columns": [
+      "department_id",
+      "employee_id",
+      "from_date",
+      "to_date"
+    ],
+    "families": [
+      "C0-archive"
+    ],
+    "name": "manages_archive",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "1845ed2718c6",
+    "row_entity": "manages"
+  },
+  "A728f59": {
+    "clustering": [],
+    "columns": [
+      "employee_id",
+      "from_date",
+      "title",
+      "to_date"
+    ],
+    "families": [
+      "C0-archive"
+    ],
+    "name": "titles_archive",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "728f5958aa55",
+    "row_entity": "titles"
+  },
+  "Ab34037": {
+    "clustering": [],
+    "columns": [
+      "birth_date",
+      "first_name",
+      "gender",
+      "hire_date",
+      "last_name"
+    ],
+    "families": [
+      "C0-archive"
+    ],
+    "name": "employees_archive",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "b34037891c5e",
+    "row_entity": "employees"
+  },
+  "C001": {
+    "clustering": [
+      [
+        "id",
+        "asc"
+      ]
+    ],
+    "columns": [
+      "employee.first_name",
+      "employee.last_name",
+      "from_date",
+      "to_date"
+    ],
+    "families": [
+      "C1"
+    ],
+    "name": "works_by_department_id_1d565f",
+    "partition": [
+      "department_id"
+    ],
+    "physical_id": "1d565f2740ac",
+    "row_entity": "works"
+  },
+  "C002": {
+    "clustering": [],
+    "columns": [
+      "first_name",
+      "last_name"
+    ],
+    "families": [
+      "C6"
+    ],
+    "name": "employees_first_name_last_name_ba0b",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "ba0b00e02575",
+    "row_entity": "employees"
+  },
+  "C003": {
+    "clustering": [
+      [
+        "id",
+        "asc"
+      ]
+    ],
+    "columns": [
+      "employee.first_name",
+      "employee.last_name",
+      "from_date",
+      "to_date"
+    ],
+    "families": [
+      "C1"
+    ],
+    "name": "manages_by_department_id_ecf9ce",
+    "partition": [
+      "department_id"
+    ],
+    "physical_id": "ecf9ce38c3cc",
+    "row_entity": "manages"
+  },
+  "C004": {
+    "clustering": [
+      [
+        "id",
+        "asc"
+      ]
+    ],
+    "columns": [
+      "department.dept_name",
+      "from_date",
+      "to_date"
+    ],
+    "families": [
+      "C1"
+    ],
+    "name": "manages_by_employee_id_db3688",
+    "partition": [
+      "employee_id"
+    ],
+    "physical_id": "db3688173b6b",
+    "row_entity": "manages"
+  },
+  "C005": {
+    "clustering": [],
+    "columns": [
+      "dept_name"
+    ],
+    "families": [
+      "C0",
+      "C6"
+    ],
+    "name": "departments_base",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "2c9528cff7a1",
+    "row_entity": "departments"
+  },
+  "C006": {
+    "clustering": [
+      [
+        "id",
+        "asc"
+      ]
+    ],
+    "columns": [
+      "department.dept_name",
+      "from_date",
+      "to_date"
+    ],
+    "families": [
+      "C1"
+    ],
+    "name": "works_by_employee_id_c0b663",
+    "partition": [
+      "employee_id"
+    ],
+    "physical_id": "c0b663d440a6",
+    "row_entity": "works"
+  },
+  "C007": {
+    "clustering": [],
+    "columns": [
+      "employee_id",
+      "from_date",
+      "salary",
+      "to_date"
+    ],
+    "families": [
+      "C0"
+    ],
+    "name": "salaries_base",
+    "partition": [
+      "id"
+    ],
+    "physical_id": "ebc60a8e4d53",
+    "row_entity": "salaries"
+  },
+  "R55e902": {
+    "clustering": [
+      [
+        "employee_id",
+        "asc"
+      ],
+      [
+        "id",
+        "asc"
+      ]
+    ],
+    "columns": [],
+    "families": [
+      "C6-R"
+    ],
+    "name": "manages_c6r_by_department_id_55e902",
+    "partition": [
+      "department_id"
+    ],
+    "physical_id": "55e90252b198",
+    "row_entity": "manages"
+  },
+  "Rc3d703": {
+    "clustering": [
+      [
+        "employee_id",
+        "asc"
+      ],
+      [
+        "id",
+        "asc"
+      ]
+    ],
+    "columns": [],
+    "families": [
+      "C6-R"
+    ],
+    "name": "works_c6r_by_department_id_c3d703",
+    "partition": [
+      "department_id"
+    ],
+    "physical_id": "c3d703d8dda7",
+    "row_entity": "works"
+  }
+}

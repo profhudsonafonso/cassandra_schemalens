@@ -126,3 +126,56 @@ nem nos artigos `methodology/artigos`. Não foi calculada; preciso da definiçã
     para as escritas ativas na mistura m.
   - **Variante secundária:** "principal ou lookup", relatada à parte.
   - **Espaço da mistura:** C_m e P_m vêm de uma geração restrita à mistura m (`WORKLOADS = (m,)`).
+
+---
+
+## GATE 04 — decisões do usuário, aplicadas em 2026-11-30 22:59:08 -0300
+
+**Fonte:** prompt autônomo dos Steps 05–08.
+
+### EMENDA-B (2026-11-30 22:59:08 -0300) — opção B aprovada
+
+**Motivo:** o cenário v1 incluía operações com f = 0, e as misturas sem escrita (W1) ou só com UPDATE (W5) ficavam sem fonte
+canônica.
+- **W1:** H vazio.
+- **W5:** U2 sem tabela onde gravar.
+
+**Regra adotada:**
+- só operações com f > 0 entram no cenário de cada mistura;
+- vale a regra da V9 "a entidade escrita precisa estar guardada" (`routes.evaluate`);
+- um **arquivo de retenção** com uma tabela base C0 por entidade do TUML é **obrigatório** em toda implantação SchemaLens e serve de
+  fonte canônica.
+
+**Precedentes:** `mandatory_tables` do RUBiS V3 e a retenção integral do TUML nos schemas de Mozaffari.
+
+**Efeito em D-MZF-006:** o arquivo deixa de ser só uma forma de relatar armazenamento e passa a ser tabela obrigatória.
+
+**Implementação:** `step04_prebenchmark_v3/adapter_mzf_v2.py` (opções A + B fixas), congelado como **v2** em `outputs_v2/`. A v1
+(`outputs/`) fica como `SUPERSEDED_BEFORE_MEASUREMENT`.
+
+### INCIDENTE (registrado em 2026-11-30 22:59:08 -0300)
+
+No diagnóstico do GATE 04, o `adapter_mzf.py` (entrada congelada da v1) foi editado por engano e depois **revertido exatamente**.
+O SHA-256 atual (`52e199cc344bfdf6812c860b63f7e904651fa5e7599646810e7fb15e8655f020`) confere com o `00_input_hashes.json` das 6 variantes v1, e o `verify` da v1 passou. As opções foram
+para `adapter_mzf_diag.py`.
+
+### Robustez (2026-11-30 22:59:08 -0300)
+
+- **Representante do SchemaLens:** SL-única.
+- **SL-mix:** roda só as razões leitura/update que suporta.
+- **SL-mix W1 sob updates:** relatado como `NOT_MAINTAINABLE`, nunca como medido.
+
+### Ablação C6-R (2026-11-30 22:59:08 -0300)
+
+As 3 implantações extras são medidas só no SF1, braço A, como braço de ablação. **Não entram no critério H1.**
+
+### |H| = 1 aceito (2026-11-30 22:59:08 -0300)
+
+Nenhuma regra muda. As métricas de preservação dentro de H são declaradas **triviais**. As análises principais são:
+- (a) `h1(Wi)` × `MZF(Wi)`, pelo critério H1;
+- (b) regret de `h1` e de `MZF(Wi)` dentro de `H ∪ Ω_MZF (16) ∪ C6-R`.
+
+### Pré-registro (2026-11-30 22:59:08 -0300)
+
+`PREREGISTRATION_MZF.json` final, em modo exclusivo, depois do Step 05 e antes de qualquer medição. Ele traz o conjunto medido
+concreto e a tabela de equivalência com hash.

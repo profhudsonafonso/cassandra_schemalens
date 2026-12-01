@@ -63,3 +63,13 @@ def test_t05_c6r_frozen_and_ablation_result():
 def test_t06_no_measurement_and_preregistration_pending():
     assert not (S4.parent / 'step06_measurement').exists()
     assert not (S4 / 'PREREGISTRATION_MZF.json').exists() and (S4 / 'PREREGISTRATION_MZF_DRAFT.json').exists()
+
+
+def test_t07_v2_frozen_verified_and_v1_superseded():
+    import run04_v2
+    for v in VAR:
+        assert run04_v2.verify(v)
+        fz = J(f'outputs_v2/{v}/prebenchmark/FROZEN.sha256')
+        assert fz['determinism_rerun_fresh_process'] == fz['stage7_8_outputs']
+        assert (S4 / f'outputs/{v}/SUPERSEDED_BEFORE_MEASUREMENT.txt').exists()
+        assert J(f'outputs_v2/{v}/prebenchmark/12_frozen_manifest.json')['hbench_ids'] == J(f'diagnostics/B/{v}/12_frozen_manifest.json')['hbench_ids']
