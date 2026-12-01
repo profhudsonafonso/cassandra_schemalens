@@ -60,9 +60,11 @@ def test_t05_c6r_frozen_and_ablation_result():
         assert (abl != base) == (v in ('SL_mix_W2', 'SL_mix_W3', 'SL_mix_W4', 'SL_unica'))
 
 
-def test_t06_no_measurement_and_preregistration_pending():
-    assert not (S4.parent / 'step06_measurement').exists()
-    assert not (S4 / 'PREREGISTRATION_MZF.json').exists() and (S4 / 'PREREGISTRATION_MZF_DRAFT.json').exists()
+def test_t06_preregistration_precedes_every_measurement():
+    pr = S4.parent / 'step05_mozaffari_space/PREREGISTRATION_MZF.json'
+    assert pr.exists() and (S4 / 'PREREGISTRATION_MZF_DRAFT.json').exists()
+    raw = [f.stat().st_mtime for f in (S4.parent / 'step06_measurement').rglob('*.jsonl.gz')] if (S4.parent / 'step06_measurement').exists() else []
+    assert not raw or pr.stat().st_mtime < min(raw)
 
 
 def test_t07_v2_frozen_verified_and_v1_superseded():
