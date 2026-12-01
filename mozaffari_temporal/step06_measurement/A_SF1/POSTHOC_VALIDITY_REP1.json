@@ -1,0 +1,12 @@
+{
+ "repetition": 1,
+ "window_utc": ["2026-12-01T04:04:00", "2026-12-01T04:58:40"],
+ "system_log_events_in_window": {
+  "GCInspector_pause_entries": 0, "node_DOWN": 0, "ERROR": 0,
+  "Compacted": {"n1": ["04:19:01 mzf_mz_aa.departments_works_employees", "04:27:51 mzf_mz.departments_works_employees", "04:47:52 mzf_mz.departments_works_employees"],
+                "n2": ["04:19:00 mzf_mz_aa.departments_works_employees", "04:26:46 mzf_mz.departments_works_employees", "04:42:18 mzf_mz.departments_works_employees"],
+                "n3": ["04:28:52 mzf_mz.departments_works_employees", "04:48:53 mzf_mz.departments_works_employees"]}},
+ "interpretation": "All in-window compactions are of departments_works_employees, the denormalized works copy that U2 rewrites (about 37k row updates per U2 in the 8 configurations with Q4 = Den, plus the untimed undo). The resulting memtable flushes trigger minor compactions; they are a consequence of the measured workload, not background interference. The startup compactions (04:02-04:03) precede the flush gate. Same events also happen in repetitions monitored by monitor06 (pending_compactions column) and are reported in Step 07 as a mechanism of denormalized U2, not as an invalidation.",
+ "oom_and_swap": "memory.events oom=0, oom_kill=0, swap.current=0 on all nodes during the repetition (checked at 01:5x local); memory = memory-swap = 6 GiB",
+ "verdict": "VALID_BY_POSTHOC_AUDIT (workload-induced compactions recorded)"
+}

@@ -331,8 +331,17 @@ def run_sl_block(block, arm, ids, smoke_est, scale='SF1'):
     out = HERE / block; (out / 'raw').mkdir(parents=True, exist_ok=True); cl = CLUSTER_OF[arm]
     ctx = Ctx(scale); c, s = session(arm); deps = build_deps(arm, s, ids)
     status = {'block': block, 'arm': arm, 'scale': scale, 'reps': {}, 'started_utc': now()}
+    if (out / 'STATUS_PROGRESS.json').exists():               # resume after a host interruption: keep finished repetitions
+        status = json.loads((out / 'STATUS_PROGRESS.json').read_text()); status.setdefault('resumes', []).append(now())
+        for p in sorted((out / 'raw').glob('rep*_attempt*.jsonl.gz')):
+            r = p.name.split('_')[0][3:]
+            if r not in status['reps'] or status['reps'][r]['raw'] != str(p.relative_to(HERE)):
+                q = p.with_name(p.name.replace('.jsonl.gz', '.INTERRUPTED_HOST.partial.gz')); p.rename(q)
+                status.setdefault('interrupted_raw', []).append(str(q.relative_to(HERE)))
     keyspaces = sorted(set(KS[arm].values()))
     for rep in range(REPS):
+        if str(rep) in status['reps'] and status['reps'][str(rep)].get('valid'):
+            continue
         for attempt in (1, 2):
             t0 = time.time(); restart_s = K.cold_restart(cl); gate_s = K.flush_gate(cl, keyspaces)
             c.shutdown(); c, s = session(arm); deps = build_deps(arm, s, ids)
@@ -379,8 +388,17 @@ def run_mzf_block(block, arm, plan, scale='SF1', first_page=None):
     status = {'block': block, 'arm': arm, 'scale': scale, 'runs': {}, 'started_utc': now()}
     keyspaces = sorted(set(KS[arm].values()))
     K.cold_restart(cl); K.flush_gate(cl, keyspaces); c.shutdown(); c, s = session(arm); deps = build_deps(arm, s, ids)
+    if (out / 'STATUS_PROGRESS.json').exists():               # resume: keep finished runs, preserve interrupted raw files
+        status = json.loads((out / 'STATUS_PROGRESS.json').read_text()); status.setdefault('resumes', []).append(now())
+        done = {v['raw'] for v in status['runs'].values()}
+        for p in sorted((out / 'raw').glob('*.jsonl.gz')):
+            if str(p.relative_to(HERE)) not in done:
+                q = p.with_name(p.name.replace('.jsonl.gz', '.INTERRUPTED_HOST.partial.gz')); p.rename(q)
+                status.setdefault('interrupted_raw', []).append(str(q.relative_to(HERE)))
     for label, ds, seqs in plan:
         for run, seq in enumerate(seqs):
+            if status['runs'].get(f'{label}/{run}', {}).get('valid'):
+                continue
             for attempt in (1, 2):
                 raw = out / 'raw' / f'{label}_run{run}_attempt{attempt}.jsonl.gz'; t0 = time.time()
                 with Monitor(cl, out / 'raw' / f'monitor_{label}_run{run}_attempt{attempt}.csv') as mon, gzip.open(raw, 'wt') as fh:
@@ -448,7 +466,7 @@ def run_mzf_block(block, arm, plan, scale='SF1', first_page=None):
 def finish_block(block, arm, scale, status, keyspaces, cl):
     out = HERE / block
     raws = sorted((out / 'raw').glob('*.jsonl.gz'))
-    jdump(out / 'RAW_SHA256.json', {str(p.relative_to(out)): sha(p) for p in raws})
+    jdump(out / 'RAW_SHA256.json', {str(p.relative_to(out)): sha(p) for p in raws + sorted((out / 'raw').glob('*.partial.gz'))})
     corr = defaultdict(lambda: {'reads': 0, 'ok': 0, 'bad': 0, 'errors': 0, 'censored': 0, 'first_page_reads_unchecked': 0})
     for p in raws:
         with gzip.open(p, 'rt') as f:

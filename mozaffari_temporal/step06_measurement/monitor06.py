@@ -60,7 +60,8 @@ def main(out_csv, flag):
             last = {n: cgread(paths[n]) for n in NODES}
             break
         except OSError:
-            time.sleep(2); acc = {n: {'pgmajfault': 0, 'oom': 0} for n in NODES}
+            time.sleep(2)
+    acc = {n: {'pgmajfault': 0, 'oom': 0} for n in NODES}
     base = {n: {'pgmajfault': 0, 'oom': 0} for n in NODES}
     st = os.statvfs('/'); total = st.f_blocks * st.f_frsize; reserve = max(20 * GiB, int(0.2 * total))
     slow, t_slow, w, reasons = {}, 0, None, []

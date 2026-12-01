@@ -1,0 +1,8 @@
+{
+ "repetition": 0,
+ "window_utc": ["2026-12-01T03:26:30", "2026-12-01T04:01:40"],
+ "system_log_events_in_window": {"GCInspector_pause_entries": 0, "Compacted": 0, "node_DOWN": 0, "ERROR": 0},
+ "note": "GCInspector logs every pause > 200 ms; none in the whole log since the containers started this campaign, so no pause > 5 s. Compactions and DOWN events appear only during the cold restarts (03:18-03:25, 04:01-04:03), outside the measurement window.",
+ "oom_and_swap": "cgroup counters reset at each restart; memory.events oom=0, oom_kill=0, swap.current=0 observed during rep 1; memory=memory-swap=6 GiB, so container swap is impossible by configuration",
+ "verdict": "VALID_BY_POSTHOC_AUDIT"
+}
