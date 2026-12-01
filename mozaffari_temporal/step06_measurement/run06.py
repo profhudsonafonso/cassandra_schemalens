@@ -405,8 +405,7 @@ def run_mzf_block(block, arm, plan, scale='SF1', first_page=None):
                     k = run % len(ds)
                     for d in (ds[k:] + ds[:k]):
                         dep = deps[d]
-                        if first_page:
-                            dep.first_page = d in first_page
+                        dep.first_page = bool(first_page) and label.endswith('_FIRSTPAGE') and d in first_page   # sensitivity runs only
                         names = dict(ctx.base_names); added = set(); undo = []
                         skip = [x['op'] for x in seq if x['op'] not in dep.ops]
                         if skip:

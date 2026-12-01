@@ -46,7 +46,7 @@ class Base:
     first_page = False
 
     def x(self, cql, args):
-        if self.first_page:                                   # AS_PUBLISHED_FIRST_PAGE sensitivity: simple statement, first page only
+        if self.first_page and cql.lstrip().upper().startswith('SELECT'):   # AS_PUBLISHED_FIRST_PAGE sensitivity: reads only (simple statement, first page)
             from cassandra.query import SimpleStatement
             rs = self.s.execute(SimpleStatement(cql.replace('{ks}', self.ks).replace('?', '%s'), fetch_size=5000), args)
             return list(rs.current_rows)
