@@ -99,3 +99,30 @@ C005 e C009 **não têm rota** e são **tabelas mortas** (`CONSOLIDATION.json`).
 
 A métrica **VSF**, citada no prompt para a consolidação, **não tem definição** no repositório: não aparece em código, relatórios
 nem nos artigos `methodology/artigos`. Não foi calculada; preciso da definição do artigo SchemaLens no GATE 03.
+
+---
+
+## GATE 03 — decisões do usuário (2026-11-30, antes de qualquer Stage 7)
+
+- **Aprovadas:** D-MZF-001, D-MZF-002, D-MZF-003 (raiz = `works`/`manages`; o exemplo do prompt estava errado), D-MZF-004 (mantida;
+  relatada como **viés de Q3**), D-MZF-006 e CATALOG_GAP-2.
+- **D-MZF-005 aprovada** após verificação no código de Mozaffari. Em todos os scripts, U1 é a adição de um elemento novo ao conjunto
+  `salaries`, ou seja, a inserção de uma nova instância (salário, início, fim):
+  `UPDATE {keyspace_name}.employees SET salaries = salaries + {'{"salaries":"<randint(1000,100000)>","salaries_StartTime":"6/1/1999","salaries_EndTime":"5/31/2000"}'} WHERE emp_no=…`.
+  - Linhas: `experiments/Employee/queries/W2_QueryPlans.py:79-82`, `W3_QueryPlans.py:102-105` (definição ativa; a de 85-88 é
+    sobrescrita), `W4_QueryPlans.py:91-94` e `W5_QueryPlans.py:50-52`.
+  - O apêndice do repositório (`appendix-query-scenarios.pdf` §A) diz o mesmo: "inserting a new temporal instance into the temporal
+    attribute Salaries".
+  - Nenhum script altera um salário existente.
+- **CATALOG_GAP-1:** o resultado principal fica **sem extensão**.
+  - A definição **C6-R** foi congelada agora em `C6R_DEFINITION.json`, **SHA-256
+    `172e4c2f67474b955335805f2ca5e78a235c6a76fadd3580cb9191ffa1644451`**, antes de qualquer Stage 7.
+  - Uso: só na ablação determinística do Stage 7/8 (com contra sem C6-R).
+  - Só haverá medição no Cassandra se o H_bench mudar.
+- **VSF (artigo SchemaLens, Eq. 23, Seção 4.9):** `VSF = Σ_{c∈C} |cover(c)| / |C|`, onde `cover(c)` é a cobertura **validada**
+  (não a origem). Calculada por mistura W1–W5 junto com o CCR (`VSF_CCR_BY_MIX.csv`).
+  - **Operacionalização declarada:** `cover_m(c)` = leituras q que têm uma rota válida (`routes.read_options`) com c como **tabela
+    principal**, exatamente como `phase2_stages.e13` define `cover` na V9. A rota só é válida se todas as suas tabelas forem mantíveis
+    para as escritas ativas na mistura m.
+  - **Variante secundária:** "principal ou lookup", relatada à parte.
+  - **Espaço da mistura:** C_m e P_m vêm de uma geração restrita à mistura m (`WORKLOADS = (m,)`).

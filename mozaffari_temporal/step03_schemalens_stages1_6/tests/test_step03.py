@@ -87,4 +87,8 @@ def test_t09_firewall_and_no_stage7():
         if 'tests' not in f.parts:
             t = f.read_text()
             assert 'source/reported' not in t and 'reported_results' not in t and 'raw_latencies' not in t and 'step06_measurement' not in t, f
-    assert not (S3.parent / 'step04_prebenchmark_v3').exists() or not any((S3.parent / 'step04_prebenchmark_v3').rglob('*_frozen_manifest.json'))
+    # decisions and the frozen C6-R definition predate every Stage 7/8 artefact (GATE 03 rule)
+    s7 = [p.stat().st_mtime for p in (S3.parent / 'step04_prebenchmark_v3').rglob('00_input_hashes.json')]
+    if s7:
+        assert (S3 / 'C6R_DEFINITION.json').stat().st_mtime < min(s7)
+        assert '172e4c2f67474b955335805f2ca5e78a235c6a76fadd3580cb9191ffa1644451' in (S3 / 'DECISION_LOG.md').read_text()
