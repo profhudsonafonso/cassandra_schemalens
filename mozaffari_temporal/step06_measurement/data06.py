@@ -212,11 +212,23 @@ def _worker_init(ips, ks):
 
 
 def _worker_load(args):
+    """Idempotent INSERTs: a chunk with failed rows is retried row by row (up to 5 times each); exceptions never cross the process
+    boundary (a WriteTimeout does not unpickle in the parent and would hang the pool - incident B_SF1 load, 2026-12-01)."""
+    import time as _t
     from cassandra.concurrent import execute_concurrent_with_args
     cql, rows = args
     p = _S['prep'].get(cql) or _S['prep'].setdefault(cql, _S['s'].prepare(cql))
-    res = execute_concurrent_with_args(_S['s'], p, rows, concurrency=48, raise_on_first_error=True)
-    return len(res)
+    res = execute_concurrent_with_args(_S['s'], p, rows, concurrency=16, raise_on_first_error=False)
+    failed = [r for r, (ok, _) in zip(rows, res) if not ok]
+    for r in failed:
+        for k in range(5):
+            try:
+                _S['s'].execute(p, r); break
+            except Exception as e:
+                if k == 4:
+                    return ('ERROR', f'{type(e).__name__}: {str(e)[:200]}')
+                _t.sleep(2 * (k + 1))
+    return len(rows)
 
 
 def load_table(ips, ks, table, cols, gen, chunk=2000):
@@ -232,6 +244,8 @@ def load_table(ips, ks, table, cols, gen, chunk=2000):
             yield (cql, buf)
     with mp.get_context('fork').Pool(4, initializer=_worker_init, initargs=(ips, ks)) as pool:
         for k in pool.imap_unordered(_worker_load, chunks()):
+            if isinstance(k, tuple):
+                raise RuntimeError(f'load {ks}.{table}: {k[1]}')
             n += k
     return n, h.hexdigest()
 

@@ -24,5 +24,44 @@
   "created_by": "this campaign (Step 06 harness validation, 2026-11-30)",
   "raw_latencies": "none belonging to the measured set (harness test only, not results)",
   "rule": "PROMPT \u00a70.2: only campaign-created resources may be removed; logged here"
+ },
+ {
+  "utc": "2026-12-02T01:35:50.216960+00:00",
+  "cluster": "RB (mzf_r_*, campaign-created)",
+  "removed": "keyspace mzf_sl",
+  "tables": [
+   "departments_base",
+   "employees_archive",
+   "manages_archive",
+   "manages_by_department_id_ecf9ce",
+   "manages_by_employee_id_8bffc7",
+   "manages_by_employee_id_db3688",
+   "salaries_base",
+   "titles_archive",
+   "works_archive",
+   "works_by_department_id_1d565f",
+   "works_by_employee_id_34efa6",
+   "works_by_employee_id_c0b663"
+  ],
+  "created_by": "this campaign (arm B load, 2026-12-01 22:30)",
+  "reason": "partial load interrupted by a loader defect (WriteTimeout at CL ALL hung the worker pool); reloaded from scratch",
+  "raw_latencies": "none (no measurement had started on these keyspaces)"
+ },
+ {
+  "utc": "2026-12-02T01:37:14.513520+00:00",
+  "cluster": "RB (mzf_r_*, campaign-created)",
+  "removed": "keyspace mzf_mz",
+  "tables": [
+   "departments_manages_employees",
+   "departments_works_employees",
+   "dept_w0m0",
+   "dept_w0m1",
+   "dept_w1m0",
+   "dept_w1m1",
+   "emp_w0m0"
+  ],
+  "created_by": "this campaign (arm B load, 2026-12-01 22:30)",
+  "reason": "partial load interrupted by a loader defect (WriteTimeout at CL ALL hung the worker pool); reloaded from scratch",
+  "raw_latencies": "none (no measurement had started on these keyspaces)"
  }
 ]
