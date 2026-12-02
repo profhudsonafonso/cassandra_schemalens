@@ -1,0 +1,66 @@
+{
+  "benchmark": "Employees (Mozaffari et al. 2026 TUML; SchemaLens V9 Stages 1-6)",
+  "c6r_ablation": false,
+  "decisions": "GATE00_DECISIONS.json; step03 DECISION_LOG.md (D-MZF-001..006, GATE 03)",
+  "design_space_tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006",
+    "C007",
+    "C008",
+    "C009",
+    "C010",
+    "C011"
+  ],
+  "diagnostic_options": {
+    "active_only": true,
+    "archive": true
+  },
+  "entity_counts": {
+    "departments": 9,
+    "employees": 300024,
+    "manages": 96,
+    "salaries": 11376188,
+    "titles": 1773232,
+    "works": 1326412
+  },
+  "frequencies": {
+    "Q1": 0.14,
+    "Q2": 0.18,
+    "Q3": 0.22,
+    "Q4": 0.26,
+    "U1": 0.15,
+    "U2": 0.05
+  },
+  "frequency_aggregation": "SINGLE_MIX_W2",
+  "frequency_source": "step02 MIXES.json f_m(W2)",
+  "mandatory_tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C003",
+    "C007",
+    "C011"
+  ],
+  "optional_tables": [
+    "C002",
+    "C004",
+    "C005",
+    "C006",
+    "C008",
+    "C009",
+    "C010"
+  ],
+  "search": "exhaustive 2^7 subsets",
+  "state": "SF1 (test_db 56a76a9, validated), materialised in memory",
+  "variant": "SL_mix_W2"
+}

@@ -1,0 +1,78 @@
+[
+ {
+  "uml_entity_type": "class",
+  "class_name": "Departments",
+  "pk": "dept_no",
+  "properties": {
+   "dept_no": {
+    "type": "String"
+   },
+   "dept_name": {
+    "type": "String"
+   }
+  }
+ },
+ {
+  "uml_entity_type": "class",
+  "class_name": "Employees",
+  "pk": "emp_no",
+  "temporal": "True",
+  "dur": "instantaneous",
+  "freq": "single",
+  "properties": {
+   "emp_no": {
+    "type": "String"
+   },
+   "first_name": {
+    "type": "String"
+   },
+   "last_name": {
+    "type": "String"
+   },
+   "birth_date": {
+    "type": "Date"
+   },
+   "gender": {
+    "type": "String"
+   },
+   "salaries": {
+    "type": "integer",
+    "temporal": "True",
+    "dur": "durable",
+    "freq": "intermittent"
+   },
+   "titles": {
+    "type": "String",
+    "temporal": "True",
+    "dur": "durable",
+    "freq": "intermittent"
+   }
+  }
+ },
+ {
+  "uml_entity_type": "relation",
+  "relation_name": "Manages",
+  "type_CR": "LifespanCR",
+  "lSide": "Departments",
+  "rSide": "Employees",
+  "lC": "*",
+  "rC": "*",
+  "temporal": {
+   "dur": "durable",
+   "freq": "intermittent"
+  }
+ },
+ {
+  "uml_entity_type": "relation",
+  "relation_name": "Works",
+  "type_CR": "LifespanCR",
+  "lSide": "Departments",
+  "rSide": "Employees",
+  "lC": "*",
+  "rC": "*",
+  "temporal": {
+   "dur": "durable",
+   "freq": "intermittent"
+  }
+ }
+]
