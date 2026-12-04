@@ -1,39 +1,39 @@
 \begin{table}[ht]\centering\scriptsize
 \caption{Critério H1 no braço B (Cassandra 4.1.1, RF3)}\label{tab:tab_h1_armB}
-\begin{tabular}{lllllllll}
+\begin{tabular}{lllllllllll}
 \toprule
-mix & SchemaLens & vs & razão M & IC bootstrap 95 \% & IC t (log, 5 rep.) & rep. favoráveis & piso A/A & veredito \\
+mix & SchemaLens & vs & razão M & IC bootstrap 95 \% & IC t (log, 5 rep.) & rep. favoráveis & piso A/A & H1 & A/B/E & nota \\
 \midrule
-W1 & h1(Wi) & MZF = DDDD & 0,455 & [0,441; 0,469] & [0,438; 0,483] & 5/5 & 8,6 \% & COMPETITIVE \\
-W1 & h1(Wi) & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & A\_FASTER \\
-W1 & h1(Wi) & DEN = DDDD & 0,455 & [0,441; 0,469] & [0,438; 0,483] & 5/5 & 8,6 \% & A\_FASTER \\
-W1 & SL-única & MZF = DDDD & 0,455 & [0,447; 0,464] & [0,429; 0,510] & 5/5 & 8,6 \% & COMPETITIVE \\
-W1 & SL-única & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & A\_FASTER \\
-W1 & SL-única & DEN = DDDD & 0,455 & [0,447; 0,464] & [0,429; 0,510] & 5/5 & 8,6 \% & A\_FASTER \\
-W2 & h1(Wi) & MZF = DDDR & 0,450 & [0,440; 0,461] & [0,423; 0,506] & 5/5 & 8,6 \% & COMPETITIVE \\
-W2 & h1(Wi) & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & A\_FASTER \\
-W2 & h1(Wi) & DEN = DDDD & 0,058 & [0,042; 0,079] & [0,056; 0,061] & 5/5 & 8,6 \% & A\_FASTER \\
-W2 & SL-única & MZF = DDDR & 0,450 & [0,440; 0,461] & [0,423; 0,506] & 5/5 & 8,6 \% & COMPETITIVE \\
-W2 & SL-única & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & A\_FASTER \\
-W2 & SL-única & DEN = DDDD & 0,058 & [0,042; 0,079] & [0,056; 0,061] & 5/5 & 8,6 \% & A\_FASTER \\
-W3 & h1(Wi) & MZF = DDRR & 0,452 & [0,442; 0,462] & [0,423; 0,498] & 5/5 & 8,6 \% & COMPETITIVE \\
-W3 & h1(Wi) & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & A\_FASTER \\
-W3 & h1(Wi) & DEN = DDDD & 0,008 & [0,006; 0,012] & [0,008; 0,009] & 5/5 & 8,6 \% & A\_FASTER \\
-W3 & SL-única & MZF = DDRR & 0,452 & [0,442; 0,462] & [0,423; 0,498] & 5/5 & 8,6 \% & COMPETITIVE \\
-W3 & SL-única & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & A\_FASTER \\
-W3 & SL-única & DEN = DDDD & 0,008 & [0,006; 0,012] & [0,008; 0,009] & 5/5 & 8,6 \% & A\_FASTER \\
-W4 & h1(Wi) & MZF = DRRR & 0,453 & [0,446; 0,460] & [0,440; 0,478] & 5/5 & 8,6 \% & COMPETITIVE \\
-W4 & h1(Wi) & REF = RRRR & 0,014 & [0,014; 0,014] & [0,013; 0,015] & 5/5 & 8,6 \% & A\_FASTER \\
-W4 & h1(Wi) & DEN = DDDD & 0,002 & [0,002; 0,003] & [0,002; 0,002] & 5/5 & 8,6 \% & A\_FASTER \\
-W4 & SL-única & MZF = DRRR & 0,453 & [0,446; 0,460] & [0,440; 0,478] & 5/5 & 8,6 \% & COMPETITIVE \\
-W4 & SL-única & REF = RRRR & 0,014 & [0,014; 0,014] & [0,013; 0,015] & 5/5 & 8,6 \% & A\_FASTER \\
-W4 & SL-única & DEN = DDDD & 0,002 & [0,002; 0,003] & [0,002; 0,002] & 5/5 & 8,6 \% & A\_FASTER \\
-W5 & h1(Wi) & MZF = RRRR & 1,281 & [1,046; 1,573] & [0,430; 3,162] & 3/5 & 102,2 \% & COMPETITIVE \\
-W5 & h1(Wi) & REF = RRRR & 1,281 & [1,046; 1,573] & [0,430; 3,162] & 3/5 & 102,2 \% & TIE \\
-W5 & h1(Wi) & DEN = DDDD & 0,000 & [0,000; 0,000] & [0,000; 0,000] & 5/5 & 102,2 \% & A\_FASTER \\
-W5 & SL-única & MZF = RRRR & 0,973 & [0,798; 1,194] & [0,443; 2,013] & 3/5 & 102,2 \% & COMPETITIVE \\
-W5 & SL-única & REF = RRRR & 0,973 & [0,798; 1,194] & [0,443; 2,013] & 3/5 & 102,2 \% & TIE \\
-W5 & SL-única & DEN = DDDD & 0,000 & [0,000; 0,000] & [0,000; 0,000] & 5/5 & 102,2 \% & A\_FASTER \\
+W1 & h1(Wi) & MZF = DDDD & 0,455 & [0,441; 0,469] & [0,438; 0,483] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W1 & h1(Wi) & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W1 & h1(Wi) & DEN = DDDD & 0,455 & [0,441; 0,469] & [0,438; 0,483] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W1 & SL-única & MZF = DDDD & 0,455 & [0,447; 0,464] & [0,429; 0,510] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W1 & SL-única & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W1 & SL-única & DEN = DDDD & 0,455 & [0,447; 0,464] & [0,429; 0,510] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W2 & h1(Wi) & MZF = DDDR & 0,450 & [0,440; 0,461] & [0,423; 0,506] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W2 & h1(Wi) & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W2 & h1(Wi) & DEN = DDDD & 0,058 & [0,042; 0,079] & [0,056; 0,061] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W2 & SL-única & MZF = DDDR & 0,450 & [0,440; 0,461] & [0,423; 0,506] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W2 & SL-única & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W2 & SL-única & DEN = DDDD & 0,058 & [0,042; 0,079] & [0,056; 0,061] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W3 & h1(Wi) & MZF = DDRR & 0,452 & [0,442; 0,462] & [0,423; 0,498] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W3 & h1(Wi) & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W3 & h1(Wi) & DEN = DDDD & 0,008 & [0,006; 0,012] & [0,008; 0,009] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W3 & SL-única & MZF = DDRR & 0,452 & [0,442; 0,462] & [0,423; 0,498] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W3 & SL-única & REF = RRRR & 0,013 & [0,013; 0,014] & [0,013; 0,014] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W3 & SL-única & DEN = DDDD & 0,008 & [0,006; 0,012] & [0,008; 0,009] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W4 & h1(Wi) & MZF = DRRR & 0,453 & [0,446; 0,460] & [0,440; 0,478] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W4 & h1(Wi) & REF = RRRR & 0,014 & [0,014; 0,014] & [0,013; 0,015] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W4 & h1(Wi) & DEN = DDDD & 0,002 & [0,002; 0,003] & [0,002; 0,002] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W4 & SL-única & MZF = DRRR & 0,453 & [0,446; 0,460] & [0,440; 0,478] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W4 & SL-única & REF = RRRR & 0,014 & [0,014; 0,014] & [0,013; 0,015] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W4 & SL-única & DEN = DDDD & 0,002 & [0,002; 0,003] & [0,002; 0,002] & 5/5 & 8,6 \% & COMPETITIVE & A\_FASTER &  \\
+W5 & h1(Wi) & MZF = RRRR & 1,281 & [1,046; 1,573] & [0,430; 3,162] & 3/5 & 102,2 \% & COMPETITIVE & TIE & indistinguível no nível de ruído (piso A/A 102 \%) \\
+W5 & h1(Wi) & REF = RRRR & 1,281 & [1,046; 1,573] & [0,430; 3,162] & 3/5 & 102,2 \% & COMPETITIVE & TIE & indistinguível no nível de ruído (piso A/A 102 \%) \\
+W5 & h1(Wi) & DEN = DDDD & 0,000 & [0,000; 0,000] & [0,000; 0,000] & 5/5 & 102,2 \% & COMPETITIVE & A\_FASTER &  \\
+W5 & SL-única & MZF = RRRR & 0,973 & [0,798; 1,194] & [0,443; 2,013] & 3/5 & 102,2 \% & COMPETITIVE & TIE & indistinguível no nível de ruído (piso A/A 102 \%) \\
+W5 & SL-única & REF = RRRR & 0,973 & [0,798; 1,194] & [0,443; 2,013] & 3/5 & 102,2 \% & COMPETITIVE & TIE & indistinguível no nível de ruído (piso A/A 102 \%) \\
+W5 & SL-única & DEN = DDDD & 0,000 & [0,000; 0,000] & [0,000; 0,000] & 5/5 & 102,2 \% & COMPETITIVE & A\_FASTER &  \\
 \bottomrule
 \end{tabular}
 \end{table}

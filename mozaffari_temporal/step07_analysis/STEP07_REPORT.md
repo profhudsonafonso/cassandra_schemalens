@@ -19,73 +19,73 @@ Análise retrospectiva. A seleção e o conjunto medido foram congelados antes d
 
 ## 1. Critério H1 — braço A (4.1.12, RF3)
 
-| mix | SchemaLens | vs | razão M | IC bootstrap 95 % | IC t (log, 5 rep.) | rep. favoráveis | piso A/A | veredito |
-|---|---|---|---|---|---|---|---|---|
-| W1 | h1(Wi) | MZF = DDDD | 0,468 | [0,433; 0,497] | [0,402; 0,514] | 5/5 | 18,8 % | COMPETITIVE |
-| W1 | h1(Wi) | REF = RRRR | 0,014 | [0,013; 0,015] | [0,013; 0,015] | 5/5 | 18,8 % | A_FASTER |
-| W1 | h1(Wi) | DEN = DDDD | 0,468 | [0,433; 0,497] | [0,402; 0,514] | 5/5 | 18,8 % | A_FASTER |
-| W1 | SL-única | MZF = DDDD | 0,456 | [0,438; 0,474] | [0,420; 0,486] | 5/5 | 18,8 % | COMPETITIVE |
-| W1 | SL-única | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | A_FASTER |
-| W1 | SL-única | DEN = DDDD | 0,456 | [0,438; 0,474] | [0,420; 0,486] | 5/5 | 18,8 % | A_FASTER |
-| W2 | h1(Wi) | MZF = DDDR | 0,468 | [0,454; 0,480] | [0,448; 0,491] | 5/5 | 18,8 % | COMPETITIVE |
-| W2 | h1(Wi) | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | A_FASTER |
-| W2 | h1(Wi) | DEN = DDDD | 0,054 | [0,038; 0,075] | [0,050; 0,058] | 5/5 | 18,8 % | A_FASTER |
-| W2 | SL-única | MZF = DDDR | 0,468 | [0,454; 0,480] | [0,448; 0,491] | 5/5 | 18,8 % | COMPETITIVE |
-| W2 | SL-única | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | A_FASTER |
-| W2 | SL-única | DEN = DDDD | 0,054 | [0,038; 0,075] | [0,050; 0,058] | 5/5 | 18,8 % | A_FASTER |
-| W3 | h1(Wi) | MZF = DDRR | 0,454 | [0,444; 0,465] | [0,446; 0,463] | 5/5 | 18,8 % | COMPETITIVE |
-| W3 | h1(Wi) | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | A_FASTER |
-| W3 | h1(Wi) | DEN = DDDD | 0,008 | [0,005; 0,011] | [0,007; 0,008] | 5/5 | 18,8 % | A_FASTER |
-| W3 | SL-única | MZF = DDRR | 0,454 | [0,444; 0,465] | [0,446; 0,463] | 5/5 | 18,8 % | COMPETITIVE |
-| W3 | SL-única | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | A_FASTER |
-| W3 | SL-única | DEN = DDDD | 0,008 | [0,005; 0,011] | [0,007; 0,008] | 5/5 | 18,8 % | A_FASTER |
-| W4 | h1(Wi) | MZF = DRRR | 0,457 | [0,444; 0,469] | [0,431; 0,487] | 5/5 | 18,7 % | COMPETITIVE |
-| W4 | h1(Wi) | REF = RRRR | 0,014 | [0,014; 0,015] | [0,013; 0,015] | 5/5 | 18,7 % | A_FASTER |
-| W4 | h1(Wi) | DEN = DDDD | 0,002 | [0,001; 0,003] | [0,002; 0,002] | 5/5 | 18,7 % | A_FASTER |
-| W4 | SL-única | MZF = DRRR | 0,457 | [0,444; 0,469] | [0,431; 0,487] | 5/5 | 18,7 % | COMPETITIVE |
-| W4 | SL-única | REF = RRRR | 0,014 | [0,014; 0,015] | [0,013; 0,015] | 5/5 | 18,7 % | A_FASTER |
-| W4 | SL-única | DEN = DDDD | 0,002 | [0,001; 0,003] | [0,002; 0,002] | 5/5 | 18,7 % | A_FASTER |
-| W5 | h1(Wi) | MZF = RRRR | 0,777 | [0,704; 0,857] | [0,362; 2,065] | 3/5 | 82,7 % | COMPETITIVE |
-| W5 | h1(Wi) | REF = RRRR | 0,777 | [0,704; 0,857] | [0,362; 2,065] | 3/5 | 82,7 % | TIE |
-| W5 | h1(Wi) | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 82,7 % | A_FASTER |
-| W5 | SL-única | MZF = RRRR | 0,670 | [0,614; 0,733] | [0,277; 1,937] | 3/5 | 82,7 % | COMPETITIVE |
-| W5 | SL-única | REF = RRRR | 0,670 | [0,614; 0,733] | [0,277; 1,937] | 3/5 | 82,7 % | TIE |
-| W5 | SL-única | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 82,7 % | A_FASTER |
+| mix | SchemaLens | vs | razão M | IC bootstrap 95 % | IC t (log, 5 rep.) | rep. favoráveis | piso A/A | H1 | A/B/E | nota |
+|---|---|---|---|---|---|---|---|---|---|---|
+| W1 | h1(Wi) | MZF = DDDD | 0,468 | [0,433; 0,497] | [0,402; 0,514] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W1 | h1(Wi) | REF = RRRR | 0,014 | [0,013; 0,015] | [0,013; 0,015] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W1 | h1(Wi) | DEN = DDDD | 0,468 | [0,433; 0,497] | [0,402; 0,514] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W1 | SL-única | MZF = DDDD | 0,456 | [0,438; 0,474] | [0,420; 0,486] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W1 | SL-única | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W1 | SL-única | DEN = DDDD | 0,456 | [0,438; 0,474] | [0,420; 0,486] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W2 | h1(Wi) | MZF = DDDR | 0,468 | [0,454; 0,480] | [0,448; 0,491] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W2 | h1(Wi) | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W2 | h1(Wi) | DEN = DDDD | 0,054 | [0,038; 0,075] | [0,050; 0,058] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W2 | SL-única | MZF = DDDR | 0,468 | [0,454; 0,480] | [0,448; 0,491] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W2 | SL-única | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W2 | SL-única | DEN = DDDD | 0,054 | [0,038; 0,075] | [0,050; 0,058] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W3 | h1(Wi) | MZF = DDRR | 0,454 | [0,444; 0,465] | [0,446; 0,463] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W3 | h1(Wi) | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W3 | h1(Wi) | DEN = DDDD | 0,008 | [0,005; 0,011] | [0,007; 0,008] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W3 | SL-única | MZF = DDRR | 0,454 | [0,444; 0,465] | [0,446; 0,463] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W3 | SL-única | REF = RRRR | 0,014 | [0,013; 0,014] | [0,013; 0,015] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W3 | SL-única | DEN = DDDD | 0,008 | [0,005; 0,011] | [0,007; 0,008] | 5/5 | 18,8 % | COMPETITIVE | A_FASTER |  |
+| W4 | h1(Wi) | MZF = DRRR | 0,457 | [0,444; 0,469] | [0,431; 0,487] | 5/5 | 18,7 % | COMPETITIVE | A_FASTER |  |
+| W4 | h1(Wi) | REF = RRRR | 0,014 | [0,014; 0,015] | [0,013; 0,015] | 5/5 | 18,7 % | COMPETITIVE | A_FASTER |  |
+| W4 | h1(Wi) | DEN = DDDD | 0,002 | [0,001; 0,003] | [0,002; 0,002] | 5/5 | 18,7 % | COMPETITIVE | A_FASTER |  |
+| W4 | SL-única | MZF = DRRR | 0,457 | [0,444; 0,469] | [0,431; 0,487] | 5/5 | 18,7 % | COMPETITIVE | A_FASTER |  |
+| W4 | SL-única | REF = RRRR | 0,014 | [0,014; 0,015] | [0,013; 0,015] | 5/5 | 18,7 % | COMPETITIVE | A_FASTER |  |
+| W4 | SL-única | DEN = DDDD | 0,002 | [0,001; 0,003] | [0,002; 0,002] | 5/5 | 18,7 % | COMPETITIVE | A_FASTER |  |
+| W5 | h1(Wi) | MZF = RRRR | 0,777 | [0,704; 0,857] | [0,362; 2,065] | 3/5 | 82,7 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 83 %) |
+| W5 | h1(Wi) | REF = RRRR | 0,777 | [0,704; 0,857] | [0,362; 2,065] | 3/5 | 82,7 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 83 %) |
+| W5 | h1(Wi) | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 82,7 % | COMPETITIVE | A_FASTER |  |
+| W5 | SL-única | MZF = RRRR | 0,670 | [0,614; 0,733] | [0,277; 1,937] | 3/5 | 82,7 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 83 %) |
+| W5 | SL-única | REF = RRRR | 0,670 | [0,614; 0,733] | [0,277; 1,937] | 3/5 | 82,7 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 83 %) |
+| W5 | SL-única | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 82,7 % | COMPETITIVE | A_FASTER |  |
 
 ## 2. Critério H1 — braço B (4.1.1, RF3)
 
-| mix | SchemaLens | vs | razão M | IC bootstrap 95 % | IC t (log, 5 rep.) | rep. favoráveis | piso A/A | veredito |
-|---|---|---|---|---|---|---|---|---|
-| W1 | h1(Wi) | MZF = DDDD | 0,455 | [0,441; 0,469] | [0,438; 0,483] | 5/5 | 8,6 % | COMPETITIVE |
-| W1 | h1(Wi) | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | A_FASTER |
-| W1 | h1(Wi) | DEN = DDDD | 0,455 | [0,441; 0,469] | [0,438; 0,483] | 5/5 | 8,6 % | A_FASTER |
-| W1 | SL-única | MZF = DDDD | 0,455 | [0,447; 0,464] | [0,429; 0,510] | 5/5 | 8,6 % | COMPETITIVE |
-| W1 | SL-única | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | A_FASTER |
-| W1 | SL-única | DEN = DDDD | 0,455 | [0,447; 0,464] | [0,429; 0,510] | 5/5 | 8,6 % | A_FASTER |
-| W2 | h1(Wi) | MZF = DDDR | 0,450 | [0,440; 0,461] | [0,423; 0,506] | 5/5 | 8,6 % | COMPETITIVE |
-| W2 | h1(Wi) | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | A_FASTER |
-| W2 | h1(Wi) | DEN = DDDD | 0,058 | [0,042; 0,079] | [0,056; 0,061] | 5/5 | 8,6 % | A_FASTER |
-| W2 | SL-única | MZF = DDDR | 0,450 | [0,440; 0,461] | [0,423; 0,506] | 5/5 | 8,6 % | COMPETITIVE |
-| W2 | SL-única | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | A_FASTER |
-| W2 | SL-única | DEN = DDDD | 0,058 | [0,042; 0,079] | [0,056; 0,061] | 5/5 | 8,6 % | A_FASTER |
-| W3 | h1(Wi) | MZF = DDRR | 0,452 | [0,442; 0,462] | [0,423; 0,498] | 5/5 | 8,6 % | COMPETITIVE |
-| W3 | h1(Wi) | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | A_FASTER |
-| W3 | h1(Wi) | DEN = DDDD | 0,008 | [0,006; 0,012] | [0,008; 0,009] | 5/5 | 8,6 % | A_FASTER |
-| W3 | SL-única | MZF = DDRR | 0,452 | [0,442; 0,462] | [0,423; 0,498] | 5/5 | 8,6 % | COMPETITIVE |
-| W3 | SL-única | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | A_FASTER |
-| W3 | SL-única | DEN = DDDD | 0,008 | [0,006; 0,012] | [0,008; 0,009] | 5/5 | 8,6 % | A_FASTER |
-| W4 | h1(Wi) | MZF = DRRR | 0,453 | [0,446; 0,460] | [0,440; 0,478] | 5/5 | 8,6 % | COMPETITIVE |
-| W4 | h1(Wi) | REF = RRRR | 0,014 | [0,014; 0,014] | [0,013; 0,015] | 5/5 | 8,6 % | A_FASTER |
-| W4 | h1(Wi) | DEN = DDDD | 0,002 | [0,002; 0,003] | [0,002; 0,002] | 5/5 | 8,6 % | A_FASTER |
-| W4 | SL-única | MZF = DRRR | 0,453 | [0,446; 0,460] | [0,440; 0,478] | 5/5 | 8,6 % | COMPETITIVE |
-| W4 | SL-única | REF = RRRR | 0,014 | [0,014; 0,014] | [0,013; 0,015] | 5/5 | 8,6 % | A_FASTER |
-| W4 | SL-única | DEN = DDDD | 0,002 | [0,002; 0,003] | [0,002; 0,002] | 5/5 | 8,6 % | A_FASTER |
-| W5 | h1(Wi) | MZF = RRRR | 1,281 | [1,046; 1,573] | [0,430; 3,162] | 3/5 | 102,2 % | COMPETITIVE |
-| W5 | h1(Wi) | REF = RRRR | 1,281 | [1,046; 1,573] | [0,430; 3,162] | 3/5 | 102,2 % | TIE |
-| W5 | h1(Wi) | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 102,2 % | A_FASTER |
-| W5 | SL-única | MZF = RRRR | 0,973 | [0,798; 1,194] | [0,443; 2,013] | 3/5 | 102,2 % | COMPETITIVE |
-| W5 | SL-única | REF = RRRR | 0,973 | [0,798; 1,194] | [0,443; 2,013] | 3/5 | 102,2 % | TIE |
-| W5 | SL-única | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 102,2 % | A_FASTER |
+| mix | SchemaLens | vs | razão M | IC bootstrap 95 % | IC t (log, 5 rep.) | rep. favoráveis | piso A/A | H1 | A/B/E | nota |
+|---|---|---|---|---|---|---|---|---|---|---|
+| W1 | h1(Wi) | MZF = DDDD | 0,455 | [0,441; 0,469] | [0,438; 0,483] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W1 | h1(Wi) | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W1 | h1(Wi) | DEN = DDDD | 0,455 | [0,441; 0,469] | [0,438; 0,483] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W1 | SL-única | MZF = DDDD | 0,455 | [0,447; 0,464] | [0,429; 0,510] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W1 | SL-única | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W1 | SL-única | DEN = DDDD | 0,455 | [0,447; 0,464] | [0,429; 0,510] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W2 | h1(Wi) | MZF = DDDR | 0,450 | [0,440; 0,461] | [0,423; 0,506] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W2 | h1(Wi) | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W2 | h1(Wi) | DEN = DDDD | 0,058 | [0,042; 0,079] | [0,056; 0,061] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W2 | SL-única | MZF = DDDR | 0,450 | [0,440; 0,461] | [0,423; 0,506] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W2 | SL-única | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W2 | SL-única | DEN = DDDD | 0,058 | [0,042; 0,079] | [0,056; 0,061] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W3 | h1(Wi) | MZF = DDRR | 0,452 | [0,442; 0,462] | [0,423; 0,498] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W3 | h1(Wi) | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W3 | h1(Wi) | DEN = DDDD | 0,008 | [0,006; 0,012] | [0,008; 0,009] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W3 | SL-única | MZF = DDRR | 0,452 | [0,442; 0,462] | [0,423; 0,498] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W3 | SL-única | REF = RRRR | 0,013 | [0,013; 0,014] | [0,013; 0,014] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W3 | SL-única | DEN = DDDD | 0,008 | [0,006; 0,012] | [0,008; 0,009] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W4 | h1(Wi) | MZF = DRRR | 0,453 | [0,446; 0,460] | [0,440; 0,478] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W4 | h1(Wi) | REF = RRRR | 0,014 | [0,014; 0,014] | [0,013; 0,015] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W4 | h1(Wi) | DEN = DDDD | 0,002 | [0,002; 0,003] | [0,002; 0,002] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W4 | SL-única | MZF = DRRR | 0,453 | [0,446; 0,460] | [0,440; 0,478] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W4 | SL-única | REF = RRRR | 0,014 | [0,014; 0,014] | [0,013; 0,015] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W4 | SL-única | DEN = DDDD | 0,002 | [0,002; 0,003] | [0,002; 0,002] | 5/5 | 8,6 % | COMPETITIVE | A_FASTER |  |
+| W5 | h1(Wi) | MZF = RRRR | 1,281 | [1,046; 1,573] | [0,430; 3,162] | 3/5 | 102,2 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 102 %) |
+| W5 | h1(Wi) | REF = RRRR | 1,281 | [1,046; 1,573] | [0,430; 3,162] | 3/5 | 102,2 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 102 %) |
+| W5 | h1(Wi) | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 102,2 % | COMPETITIVE | A_FASTER |  |
+| W5 | SL-única | MZF = RRRR | 0,973 | [0,798; 1,194] | [0,443; 2,013] | 3/5 | 102,2 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 102 %) |
+| W5 | SL-única | REF = RRRR | 0,973 | [0,798; 1,194] | [0,443; 2,013] | 3/5 | 102,2 % | COMPETITIVE | TIE | indistinguível no nível de ruído (piso A/A 102 %) |
+| W5 | SL-única | DEN = DDDD | 0,000 | [0,000; 0,000] | [0,000; 0,000] | 5/5 | 102,2 % | COMPETITIVE | A_FASTER |  |
 
 ## 3. Regret no espaço medido (H ∪ Ω_MZF(16) ∪ cópias), braço A
 

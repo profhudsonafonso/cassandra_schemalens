@@ -38,6 +38,9 @@ MIXES = {w: v['f_m_normalised'] for w, v in json.loads((MT / 'step02_workload_or
 MS = json.loads((MT / 'step05_mozaffari_space/MEASURED_SET.json').read_text())
 SP = json.loads((MT / 'step05_mozaffari_space/MZF_SPACE.json').read_text())
 H1 = {w: MS['h1'][f'SL_mix_{w}'] for w in MIXES}
+# weights: the preregistered metric M and the review sensitivity M without Q1 (same f_m, Q1 weight set to 0; ratios are scale-free)
+WEIGHTS = {**MIXES, **{f'{w}~semQ1': {op: (0.0 if op == 'Q1' else f) for op, f in MIXES[w].items()} for w in MIXES if MIXES[w]['Q1'] > 0}}
+ABE = {'A_MAIS_RAPIDO': 'A_FASTER', 'B_MAIS_RAPIDO': 'B_FASTER', 'EMPATE': 'TIE'}
 UNICA = MS['h1']['SL_unica']
 MZF = {w: f"MZF_{SP['MZF'][w]}" for w in MIXES}
 C6R = ['MZFSL_40c81f7198', 'MZFSL_0042ba907d', 'MZFSL_9da8d09b4b']
@@ -98,20 +101,20 @@ def load_sl(block):
 
 
 def supports(cube, d, w):
-    return all(op in cube[d] for op, f in MIXES[w].items() if f > 0)
+    return all(op in cube[d] for op, f in WEIGHTS[w].items() if f > 0)
 
 
 def M_point(cube, d, w):
-    return float(sum(f * np.concatenate([cube[d][op][r] for r in sorted(cube[d][op])]).mean() for op, f in MIXES[w].items() if f > 0))
+    return float(sum(f * np.concatenate([cube[d][op][r] for r in sorted(cube[d][op])]).mean() for op, f in WEIGHTS[w].items() if f > 0))
 
 
 def M_rep(cube, d, w, rep):
-    return float(sum(f * cube[d][op][rep].mean() for op, f in MIXES[w].items() if f > 0))
+    return float(sum(f * cube[d][op][rep].mean() for op, f in WEIGHTS[w].items() if f > 0))
 
 
 def boot_weighted(cube, deps, w, seed=SEED):
     """slstats.bootstrap_mix design with f_m weights: strata (op, rep), one shared index matrix per stratum (paired)."""
-    rng = np.random.default_rng(seed); ops = [op for op, f in MIXES[w].items() if f > 0]
+    rng = np.random.default_rng(seed); ops = [op for op, f in WEIGHTS[w].items() if f > 0]
     out = {d: np.zeros(B) for d in deps}
     for op in ops:
         reps = sorted(cube[deps[0]][op])
@@ -125,7 +128,7 @@ def boot_weighted(cube, deps, w, seed=SEED):
             for d in deps:
                 per[d].append(cube[d][op][rep][idx])
         for d in deps:
-            out[d] += MIXES[w][op] * np.concatenate(per[d], axis=1).mean(axis=1)
+            out[d] += WEIGHTS[w][op] * np.concatenate(per[d], axis=1).mean(axis=1)
     return {'point': {d: M_point(cube, d, w) for d in deps}, 'samples': out}
 
 
@@ -150,34 +153,40 @@ def analyse_sl(block, data):
     cube, reps = data['cube'], data['reps']
     deps = sorted(cube)
     rows_metric, rows_h1, rows_regret, rows_aa = [], [], [], []
-    for w in MIXES:
+    for w in WEIGHTS:
+        base = w.split('~')[0]; metric = 'M_sem_Q1' if '~' in w else 'M'
         sup = [d for d in deps if supports(cube, d, w)]
         fl, pairs = aa_floor(cube, w)
         floor_ln = fl['noise_floor_abs_ln'] if fl else 0.0
-        rows_aa.append({'block': block, 'mix': w, 'aa_pairs': ';'.join(f'{a}|{b}' for a, b in pairs), 'noise_floor_pct': fl['noise_floor_pct'] if fl else None})
+        rows_aa.append({'block': block, 'mix': base, 'metric': metric, 'aa_pairs': ';'.join(f'{a}|{b}' for a, b in pairs), 'noise_floor_pct': fl['noise_floor_pct'] if fl else None})
         bt = boot_weighted(cube, sup, w)
         for d in sup:
             lo, hi = S.ci(bt['samples'][d]); per = [M_rep(cube, d, w, r) for r in reps]
-            rows_metric.append({'block': block, 'mix': w, 'deployment': d, 'M_ms': bt['point'][d], 'boot_lo': lo, 'boot_hi': hi,
+            rows_metric.append({'block': block, 'mix': base, 'metric': metric, 'deployment': d, 'M_ms': bt['point'][d], 'boot_lo': lo, 'boot_hi': hi,
                                 'per_rep_ms': ';'.join(f'{x:.3f}' for x in per), 'cv_reps_pct': float(np.std(per, ddof=1) / np.mean(per) * 100)})
         for d in deps:
             if d not in sup:
-                rows_metric.append({'block': block, 'mix': w, 'deployment': d, 'M_ms': None,
+                rows_metric.append({'block': block, 'mix': base, 'metric': metric, 'deployment': d, 'M_ms': None,
                                     'status': 'NOT_MAINTAINABLE' if d == H1['W1'] else 'NOT_SUPPORTED (no read route / op not in deployment)'})
         # H1: h1(Wi) and SL-unica vs MZF(Wi), REF, DEN
-        for a_lab, a in (('h1', H1[w]), ('SL_unica', UNICA)):
-            for b_lab, b in (('MZF', MZF[w]), ('REF', 'MZF_RRRR'), ('DEN', 'MZF_DDDD')):
+        for a_lab, a in (('h1', H1[base]), ('SL_unica', UNICA)):
+            for b_lab, b in (('MZF', MZF[base]), ('REF', 'MZF_RRRR'), ('DEN', 'MZF_DDDD')):
                 if a not in sup or b not in sup:
-                    rows_h1.append({'block': block, 'mix': w, 'a_role': a_lab, 'a': a, 'b_role': b_lab, 'b': b, 'verdict_H1': 'NOT_EVALUABLE',
-                                    'reason': 'NOT_MAINTAINABLE' if a == H1['W1'] and w != 'W1' else 'deployment lacks an operation of the mix'})
+                    rows_h1.append({'block': block, 'mix': base, 'metric': metric, 'a_role': a_lab, 'a': a, 'b_role': b_lab, 'b': b, 'verdict_H1': 'NOT_EVALUABLE',
+                                    'reason': 'NOT_MAINTAINABLE' if a == H1['W1'] and base != 'W1' else 'deployment lacks an operation of the mix'})
                     continue
                 pr = S.paired_ratio(bt, a, b); t = t_logratio(cube, a, b, w, reps)
                 v = S.verdict(pr, floor_ln)
                 comp = 'COMPETITIVE' if (pr['ratio'] <= 1.05 or v == 'EMPATE') else 'NOT_COMPETITIVE'
-                rows_h1.append({'block': block, 'mix': w, 'a_role': a_lab, 'a': a, 'b_role': b_lab, 'b': b, 'ratio': pr['ratio'], 'boot_lo': pr['ci_lo'],
-                                'boot_hi': pr['ci_hi'], **t, 'aa_floor_pct': fl['noise_floor_pct'] if fl else None, 'verdict_ABE': v,
-                                'verdict_H1': comp if b_lab == 'MZF' else ('A_FASTER' if v == 'A_MAIS_RAPIDO' else 'B_FASTER' if v == 'B_MAIS_RAPIDO' else 'TIE')})
-        # regret within H u Omega_MZF(16) u C6-R (C6-R only where measured in the same block)
+                note = ''
+                if v == 'EMPATE' and fl and fl['noise_floor_pct'] >= 50:
+                    note = f"indistinguível no nível de ruído (piso A/A {fl['noise_floor_pct']:.0f} %)"
+                rows_h1.append({'block': block, 'mix': base, 'metric': metric, 'a_role': a_lab, 'a': a, 'b_role': b_lab, 'b': b, 'ratio': pr['ratio'],
+                                'boot_lo': pr['ci_lo'], 'boot_hi': pr['ci_hi'], **t, 'aa_floor_pct': fl['noise_floor_pct'] if fl else None,
+                                'verdict_ABE': ABE[v], 'verdict_H1': comp, 'note': note})
+        # regret within H u Omega_MZF(16) u C6-R (C6-R only where measured in the same block); preregistered metric only
+        if metric != 'M':
+            continue
         space = [d for d in sup if not d.endswith('_AA')]
         best = min(space, key=lambda d: bt['point'][d])
         for d in space:
@@ -185,7 +194,7 @@ def analyse_sl(block, data):
             rows_regret.append({'block': block, 'mix': w, 'deployment': d, 'M_ms': bt['point'][d], 'best': best, 'regret': pr['ratio'] - 1,
                                 'tied_with_best': d == best or S.verdict(pr, floor_ln) == 'EMPATE', 'near_5pct': pr['ratio'] <= 1.05,
                                 'rank': sorted(space, key=lambda x: bt['point'][x]).index(d) + 1, 'space_size': len(space),
-                                'role': ';'.join(r for r, x in (('h1', H1[w]), ('SL_unica', UNICA), ('MZF', MZF[w]), ('REF', 'MZF_RRRR'), ('DEN', 'MZF_DDDD')) if x == d)})
+                                'role': ';'.join(r for r, x in (('h1', H1[base]), ('SL_unica', UNICA), ('MZF', MZF[base]), ('REF', 'MZF_RRRR'), ('DEN', 'MZF_DDDD')) if x == d)})
     return rows_metric, rows_h1, rows_regret, rows_aa
 
 
@@ -289,8 +298,8 @@ def main():
     wcsv(OUT / 'PER_OPERATION.csv', allo); wcsv(OUT / 'STORAGE_FORM_B.csv', alls)
     # cross-arm (version) control A x B: ratio of M per deployment and mix
     ab = []
-    mA = {(r['mix'], r['deployment']): r['M_ms'] for r in allm if r['block'] == 'A_SF1' and r.get('M_ms')}
-    mB = {(r['mix'], r['deployment']): r['M_ms'] for r in allm if r['block'] == 'B_SF1' and r.get('M_ms')}
+    mA = {(r['mix'], r['deployment']): r['M_ms'] for r in allm if r['block'] == 'A_SF1' and r.get('M_ms') and r.get('metric') == 'M'}
+    mB = {(r['mix'], r['deployment']): r['M_ms'] for r in allm if r['block'] == 'B_SF1' and r.get('M_ms') and r.get('metric') == 'M'}
     for k in sorted(set(mA) & set(mB)):
         ab.append({'mix': k[0], 'deployment': k[1], 'M_A_4112_ms': mA[k], 'M_B_411_ms': mB[k], 'ratio_B_over_A': mB[k] / mA[k]})
     wcsv(OUT / 'VERSION_CONTROL_A_vs_B.csv', ab)
@@ -325,7 +334,7 @@ def main():
     jdump(OUT / 'ANALYSIS07.json', summary)
     for r in allh:
         if r['a_role'] == 'h1' and r['b_role'] == 'MZF':
-            print(r['block'], r['mix'], short(r['a']), 'vs', r['b'], r.get('ratio'), r['verdict_H1'])
+            print(r['block'], r['mix'], r.get('metric'), short(r['a']), 'vs', r['b'], r.get('ratio'), r['verdict_H1'])
 
 
 if __name__ == '__main__':

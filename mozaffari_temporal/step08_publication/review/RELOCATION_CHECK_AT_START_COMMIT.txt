@@ -1,0 +1,15 @@
+# ./reproduce.sh verify numa git worktree no commit de partida da campanha MOZAFFARI2026
+# commit: c6a2c32bd073ab9ac26dd772b4847a612975c8a1 (pai de 5993d28, o primeiro commit MOZAFFARI2026)
+# comando: git worktree add --detach <scratch>/wt_c6a2c32 c6a2c32 ; ln -s <repo>/.venv <wt>/.venv ; cd <wt> ; ./reproduce.sh verify
+# executado em 2026-12-02T19:14:14Z
+
+iot files True rerun True
+tpcx_iot files True rerun True
+tsbs files True rerun True
+rubis files True rerun True
+code identical to attested code: True
+RELOCATION CHECK FAILED
+diagnostic (worktree at c6a2c32):
+ ALL_CHECKS_PASSED now: True | in attestation: True
+ new_code_sha256 equal: True
+ attested_files equal: False | files changed vs frozen commit but not attested: 76 ['scales_benchmarks/tsdb/step01_audit/run_step01_audit.py', 'scales_benchmarks/tsdb/step01_audit/run_step01_audit.sh', 'scales_benchmarks/tsdb/step01_audit/tests/test_step01_audit.py', 'scales_benchmarks/tsdb/step02_contracts/iot_capture/capture.sh', 'scales_benchmarks/tsdb/step02_contracts/run_step02_contracts.py', 'scales_benchmarks/tsdb/step02_contracts/run_step02_contracts.sh'] | attested but absent: []

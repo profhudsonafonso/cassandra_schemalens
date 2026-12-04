@@ -45,14 +45,46 @@ def md(header, rows):
     return '\n'.join(out)
 
 
-def t_h1(block):
+def t_h1(block, metric='M'):
     rows = []
     for r in rd('H1_COMPARISONS.csv'):
-        if r['block'] == block and r.get('ratio'):
+        if r['block'] == block and r.get('ratio') and r.get('metric', 'M') == metric:
             rows.append([r['mix'], {'h1': 'h1(Wi)', 'SL_unica': 'SL-única'}[r['a_role']], f"{r['b_role']} = {name(r['b'])}", f(r['ratio'], 3),
                          f"[{f(r['boot_lo'], 3)}; {f(r['boot_hi'], 3)}]", f"[{f(r['t_lo'], 3)}; {f(r['t_hi'], 3)}]", f"{r['favourable_reps']}/{r['n_reps']}",
-                         f(r['aa_floor_pct'], 1) + ' %', r['verdict_H1']])
-    return md(['mix', 'SchemaLens', 'vs', 'razão M', 'IC bootstrap 95 %', 'IC t (log, 5 rep.)', 'rep. favoráveis', 'piso A/A', 'veredito'], rows)
+                         f(r['aa_floor_pct'], 1) + ' %', r['verdict_H1'], r['verdict_ABE'], r.get('note') or ''])
+    return md(['mix', 'SchemaLens', 'vs', 'razão M', 'IC bootstrap 95 %', 'IC t (log, 5 rep.)', 'rep. favoráveis', 'piso A/A', 'H1', 'A/B/E', 'nota'], rows)
+
+
+def t_per_op(block):
+    pm = {(r['deployment'], r['op']): float(r['mean_ms']) for r in rd('PER_OPERATION.csv') if r['block'] == block}
+    mix = {w: v['f_m_normalised'] for w, v in json.loads((MT / 'step02_workload_oracle/MIXES.json').read_text())['mixes'].items()}
+    rows = []
+    for w in MIXES:
+        for d, role in ((H1[w], 'h1(Wi)'), (MZF[w], 'MZF(Wi)'), ('MZF_RRRR', 'REF'), ('MZF_DDDD', 'DEN')):
+            if role in ('REF', 'DEN') and d == MZF[w]:
+                continue
+            rows.append([w, f'{role} = {name(d)}'] + [(f(pm[(d, op)], 2) if (d, op) in pm else 'n/m') + ('' if mix[w][op] > 0 else ' (f=0)') for op in ('Q1', 'Q2', 'Q3', 'Q4', 'U1', 'U2')])
+    return md(['mix', 'implantação', 'Q1', 'Q2', 'Q3', 'Q4', 'U1', 'U2'], rows)
+
+
+def t_firstpage():
+    rep = {(r['figure_or_table'], r['scenario'], r['approach']): r['reported'] for r in rd('reported_vs_reproduced.csv')}
+    tot = {(r['label'], r['deployment']): float(r['mean_total_s']) for r in rd('MZF_PROTOCOL_TOTALS.csv') if r['block'] == 'R_SF1'}
+    per = {}
+    for r in rd('MZF_PROTOCOL_PER_OP.csv'):
+        if r['block'] == 'R_SF1':
+            per.setdefault((r['label'], r['deployment'], r['op']), []).append(float(r['mean_ms']) / 1000)
+    rows = []
+    for w in ('W1', 'W2', 'W3', 'W4'):
+        for d, role in ((MZF[w], 'MZF(Wi)'), ('MZF_DDDD', 'DEN')):
+            if role == 'DEN' and d == MZF[w]:
+                continue
+            fp = tot.get((f'{w}_FIRSTPAGE', d)); full = tot.get((w, d))
+            q1f = per.get((f'{w}_FIRSTPAGE', d, 'Q1')); q1 = per.get((w, d, 'Q1'))
+            art = rep.get(('Fig. 7b', w, 'Our' if role == 'MZF(Wi)' else 'Den'))
+            rows.append([w, f'{role} = {name(d)}', f(art, 2), f(full, 2), f(fp, 2), f(rep.get(('Fig. 8b', f'Q1 on schema of {w}', 'Our')) if role == 'MZF(Wi)' else rep.get(('Fig. 8b', 'Q1', 'Den')), 2),
+                         f(sum(q1) / len(q1), 3) if q1 else '—', f(sum(q1f) / len(q1f), 3) if q1f else '—'])
+    return md(['mix', 'implantação', 'Fig. 7b (s/100 ops)', 'cliente completo (s)', '1ª página (s)', 'Fig. 8b Q1 (s)', 'Q1 completo (s)', 'Q1 1ª página (s)'], rows)
 
 
 def t_regret(block):
