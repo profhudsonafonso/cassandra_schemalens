@@ -1,0 +1,102 @@
+{
+ "label": "W4",
+ "query_path": "source/mzf_code/mapping-strategy/inputs/employee_inputs/operations_frequency_W4.json",
+ "query_file_sha256": "8f000d9600af6ff26e2660e9c06c873af637b47ac08f2ff2dfe418b0b64f64ee",
+ "status": "OK",
+ "error": null,
+ "sdg_edges": {
+  "Manages,Ref": {
+   "src": "Departments",
+   "dest": "Employees"
+  },
+  "Manages2,Ref": {
+   "src": "Employees",
+   "dest": "Departments"
+  },
+  "Works,Ref": {
+   "src": "Departments",
+   "dest": "Employees"
+  },
+  "Works,Denorm_all": {
+   "src": "Employees",
+   "dest": "tmp_Employees_Works_Departments"
+  },
+  "Works,Denorm_key": {
+   "src": "Departments",
+   "dest": "tmp_Employees_Works_Departments"
+  }
+ },
+ "decisions": {
+  "Manages Departments->Employees": "Ref",
+  "Manages2 Employees->Departments": "Ref",
+  "Works Departments->Employees": "Ref",
+  "Works Employees->Employees_Works_Departments": "Denorm_all"
+ },
+ "tables": {
+  "Employees": {
+   "partKey": [
+    "emp_no: String"
+   ],
+   "CKey": [],
+   "NonKeyCols": [
+    "Employees_TimePoint:Date",
+    "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+    "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+    "birth_date: Date",
+    "first_name: String",
+    "gender: String",
+    "last_name: String",
+    "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+    "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+   ]
+  },
+  "Departments": {
+   "partKey": [
+    "dept_no: String"
+   ],
+   "CKey": [],
+   "NonKeyCols": [
+    "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+    "dept_name: String"
+   ]
+  },
+  "Employees_Works_Departments": {
+   "partKey": [
+    "dept_no: String"
+   ],
+   "CKey": [
+    "emp_no: String"
+   ],
+   "NonKeyCols": [
+    "Works_StartTime: Date",
+    "Works_EndTime: Date",
+    "Employees_TimePoint:Date",
+    "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+    "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+    "first_name: String",
+    "last_name: String",
+    "birth_date: Date",
+    "gender: String"
+   ]
+  }
+ },
+ "cql_sha256": "862148bd467321618508a079db53caa9c07588c133cb11331126ed4a0039cc88",
+ "costs": {
+  "Manages Departments->Employees": {
+   "ref_cost": 0.04,
+   "den_cost": 1.32
+  },
+  "Manages Employees->Departments": {
+   "ref_cost": 0.18,
+   "den_cost": 0.94
+  },
+  "Works Departments->Employees": {
+   "ref_cost": 0.07,
+   "den_cost": 12159.18
+  },
+  "Works Employees->Departments": {
+   "ref_cost": 1105.35,
+   "den_cost": 0.94
+  }
+ }
+}

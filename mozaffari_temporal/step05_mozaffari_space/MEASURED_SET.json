@@ -1,0 +1,329 @@
+{
+ "DEN": "DDDD",
+ "MZF": {
+  "W1": "DDDD",
+  "W2": "DDDR",
+  "W3": "DDRR",
+  "W4": "DRRR",
+  "W5": "RRRR"
+ },
+ "REF": "RRRR",
+ "aa_copies": [
+  "MZFSL_35986e6040_AA",
+  "MZFSL_5deb421c87_AA",
+  "MZFSL_d0792827c3_AA",
+  "MZF_DDDD_AA",
+  "MZF_DDDR_AA",
+  "MZF_DDRR_AA",
+  "MZF_DRRR_AA",
+  "MZF_RRRR_AA"
+ ],
+ "access_pattern_equal_pairs": [
+  "MZFSL_35986e6040~DDDD",
+  "MZFSL_5deb421c87~DDRR",
+  "MZFSL_40c81f7198~DDDR",
+  "MZFSL_0042ba907d~DDRD",
+  "MZFSL_9da8d09b4b~DDDD"
+ ],
+ "access_pattern_rule": "per query: single-table read <-> Mozaffari denormalized; read + per-row point lookups <-> Mozaffari referencing",
+ "dedup_by_lambda": "no SchemaLens deployment has the lambda of a Mozaffari configuration (EQUIVALENCE.csv); nothing merged",
+ "h1": {
+  "SL_mix_W1": "MZFSL_35986e6040",
+  "SL_mix_W2": "MZFSL_5deb421c87",
+  "SL_mix_W3": "MZFSL_5deb421c87",
+  "SL_mix_W4": "MZFSL_5deb421c87",
+  "SL_mix_W5": "MZFSL_d0792827c3",
+  "SL_unica": "MZFSL_5deb421c87"
+ },
+ "identical_schema_mixes": [],
+ "mozaffari": {
+  "DDDD": {
+   "cql_sha256": "ae61691f42a426a25cd8cd5eee78f4aee4dfa081fe1446392b9e03483cef48db",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "roles": [
+    "MZF(W1)",
+    "DEN"
+   ]
+  },
+  "DDDR": {
+   "cql_sha256": "36150ee5d343979c75442151a147fb209b9461cf67980cb0c29c226cd6c000c7",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "roles": [
+    "MZF(W2)"
+   ]
+  },
+  "DDRD": {
+   "cql_sha256": "6770f04e66b66a0d160ad22a735d05e793152c4cb3eb12d9e3d900af3dc0f5fd",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "DDRR": {
+   "cql_sha256": "dee1770e61ad54ef8f20eea2bf8ee6a6ea7c88e959909b4e5778731dc4591888",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "roles": [
+    "MZF(W3)"
+   ]
+  },
+  "DRDD": {
+   "cql_sha256": "4d37a23feea13fe4a82596045e4f32fb14ccc1c0c18675b46b953ee50ffc0d3c",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "DRDR": {
+   "cql_sha256": "491f2b0909fc6dd37d72c7fd934f9de310ae7e48b556e5cc4d499915ebd38054",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "roles": []
+  },
+  "DRRD": {
+   "cql_sha256": "50bcc4362f62b627f62ca97391af84c325fd44540dcf8c90f09f1e2885d02ad4",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "DRRR": {
+   "cql_sha256": "bbefa82d0f02246cc1fa36d30525d895f221e20b86e8b4931a0fca400fde158a",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "roles": [
+    "MZF(W4)"
+   ]
+  },
+  "RDDD": {
+   "cql_sha256": "34687221ab0d2e29c73534c7f964dbf7fd81441572f1fe4a14162999d3b0bf12",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "RDDR": {
+   "cql_sha256": "952f612c195e362967983d60b55254030a608d911b8f8f9a1f8c8e4165788db9",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "roles": []
+  },
+  "RDRD": {
+   "cql_sha256": "39d796725e29acdca3752cf7238e560c02efe149b3e638d251cafceca99ea272",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "RDRR": {
+   "cql_sha256": "08d13beda27f39195eeed6ff242e558765d55d0770781ace81d5a69afdd88c10",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "roles": []
+  },
+  "RRDD": {
+   "cql_sha256": "4ae9ae6982e0130f5b103a05550841f3369bcc549ce460befedeaae12637bf12",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "RRDR": {
+   "cql_sha256": "6d98e49defa8e7f87f839cdffbcba34526f0e342f5a7ddd3a85cc4377ab39a50",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "roles": []
+  },
+  "RRRD": {
+   "cql_sha256": "96e5e8ac3723a75024f9e9210bda6e60e3b2a3108fb34bd66445acd496a15095",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "roles": []
+  },
+  "RRRR": {
+   "cql_sha256": "62456daa8555485be2992f3701a3efd6943864f21dcd02194505d2e10e9e429b",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "roles": [
+    "MZF(W5)",
+    "REF"
+   ]
+  }
+ },
+ "schemalens": {
+  "MZFSL_0042ba907d": {
+   "roles": [
+    "C6R_rank3(SL_mix_W2)",
+    "C6R_rank3(SL_unica)"
+   ],
+   "scales": "SF1 only (C6-R ablation, arm A)",
+   "tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C003",
+    "C006",
+    "C007",
+    "C008",
+    "C011",
+    "Rc3d703"
+   ]
+  },
+  "MZFSL_35986e6040": {
+   "roles": [
+    "h1(SL_mix_W1)"
+   ],
+   "scales": "all measured scales",
+   "tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C003",
+    "C004",
+    "C005",
+    "C006",
+    "C007"
+   ]
+  },
+  "MZFSL_40c81f7198": {
+   "roles": [
+    "C6R_rank2(SL_mix_W2)",
+    "C6R_rank2(SL_unica)"
+   ],
+   "scales": "SF1 only (C6-R ablation, arm A)",
+   "tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C003",
+    "C004",
+    "C007",
+    "C010",
+    "C011",
+    "R55e902"
+   ]
+  },
+  "MZFSL_5deb421c87": {
+   "roles": [
+    "h1(SL_mix_W2)",
+    "h1(SL_mix_W3)",
+    "h1(SL_mix_W4)",
+    "h1(SL_unica)"
+   ],
+   "scales": "all measured scales",
+   "tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C003",
+    "C006",
+    "C007",
+    "C010",
+    "C011"
+   ]
+  },
+  "MZFSL_9da8d09b4b": {
+   "roles": [
+    "C6R_rank4(SL_mix_W2)",
+    "C6R_rank4(SL_unica)"
+   ],
+   "scales": "SF1 only (C6-R ablation, arm A)",
+   "tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C001",
+    "C003",
+    "C004",
+    "C007",
+    "C008",
+    "C011",
+    "R55e902",
+    "Rc3d703"
+   ]
+  },
+  "MZFSL_d0792827c3": {
+   "roles": [
+    "h1(SL_mix_W5)"
+   ],
+   "scales": "all measured scales",
+   "tables": [
+    "A0a49d0",
+    "A1845ed",
+    "A728f59",
+    "Ab34037",
+    "C006",
+    "C011"
+   ]
+  }
+ }
+}

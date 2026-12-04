@@ -1,0 +1,276 @@
+{
+ "entities": {
+  "departments": {
+   "attributes": [
+    {
+     "distinct_count_optimizer": null,
+     "name": "id",
+     "size": null,
+     "type": "ID"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "dept_name",
+     "size": 11,
+     "type": "String"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "source_columns": {
+    "dept_name": "dept_name",
+    "id": "dept_no"
+   },
+   "source_table": "test_db.departments"
+  },
+  "employees": {
+   "attributes": [
+    {
+     "distinct_count_optimizer": null,
+     "name": "id",
+     "size": null,
+     "type": "ID"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "first_name",
+     "size": 6,
+     "type": "String"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "last_name",
+     "size": 7,
+     "type": "String"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "birth_date",
+     "size": null,
+     "type": "Date"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "gender",
+     "size": 1,
+     "type": "String"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "hire_date",
+     "size": null,
+     "type": "Date"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "source_columns": {
+    "birth_date": "birth_date",
+    "first_name": "first_name",
+    "gender": "gender",
+    "hire_date": "hire_date",
+    "id": "emp_no",
+    "last_name": "last_name"
+   },
+   "source_table": "test_db.employees"
+  },
+  "manages": {
+   "attributes": [
+    {
+     "distinct_count_optimizer": null,
+     "name": "id",
+     "size": null,
+     "type": "ID"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "from_date",
+     "size": null,
+     "type": "Date"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "to_date",
+     "size": null,
+     "type": "Date"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "source_columns": {
+    "department_id": "dept_no",
+    "employee_id": "emp_no",
+    "from_date": "from_date",
+    "id": "row_number",
+    "to_date": "to_date"
+   },
+   "source_table": "test_db.dept_manager"
+  },
+  "salaries": {
+   "attributes": [
+    {
+     "distinct_count_optimizer": null,
+     "name": "id",
+     "size": null,
+     "type": "ID"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "salary",
+     "size": null,
+     "type": "Integer"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "from_date",
+     "size": null,
+     "type": "Date"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "to_date",
+     "size": null,
+     "type": "Date"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "source_columns": {
+    "employee_id": "emp_no",
+    "from_date": "from_date",
+    "id": "row_number",
+    "salary": "salary",
+    "to_date": "to_date"
+   },
+   "source_table": "test_db.salaries"
+  },
+  "titles": {
+   "attributes": [
+    {
+     "distinct_count_optimizer": null,
+     "name": "id",
+     "size": null,
+     "type": "ID"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "title",
+     "size": 10,
+     "type": "String"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "from_date",
+     "size": null,
+     "type": "Date"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "to_date",
+     "size": null,
+     "type": "Date"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "source_columns": {
+    "employee_id": "emp_no",
+    "from_date": "from_date",
+    "id": "row_number",
+    "title": "title",
+    "to_date": "to_date"
+   },
+   "source_table": "test_db.titles"
+  },
+  "works": {
+   "attributes": [
+    {
+     "distinct_count_optimizer": null,
+     "name": "id",
+     "size": null,
+     "type": "ID"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "from_date",
+     "size": null,
+     "type": "Date"
+    },
+    {
+     "distinct_count_optimizer": null,
+     "name": "to_date",
+     "size": null,
+     "type": "Date"
+    }
+   ],
+   "key": [
+    "id"
+   ],
+   "source_columns": {
+    "department_id": "dept_no",
+    "employee_id": "emp_no",
+    "from_date": "from_date",
+    "id": "row_number",
+    "to_date": "to_date"
+   },
+   "source_table": "test_db.dept_emp"
+  }
+ },
+ "note": "temporal attributes/relationships of the TUML as NoSE entities with [from_date, to_date); ids of the temporal entities are row numbers; dept_no is encoded as an integer surrogate on the SchemaLens side (dXXX -> XXX, vertical dXXX_vC -> C*1000+XXX; DECISION_LOG D-MZF-002)",
+ "relationships": [
+  {
+   "cardinality": "N:1",
+   "fk_attribute": "employee_id",
+   "from": "salaries",
+   "inverse": "salaries",
+   "name": "employee",
+   "to": "employees"
+  },
+  {
+   "cardinality": "N:1",
+   "fk_attribute": "employee_id",
+   "from": "titles",
+   "inverse": "titles",
+   "name": "employee",
+   "to": "employees"
+  },
+  {
+   "cardinality": "N:1",
+   "fk_attribute": "employee_id",
+   "from": "works",
+   "inverse": "works",
+   "name": "employee",
+   "to": "employees"
+  },
+  {
+   "cardinality": "N:1",
+   "fk_attribute": "department_id",
+   "from": "works",
+   "inverse": "works",
+   "name": "department",
+   "to": "departments"
+  },
+  {
+   "cardinality": "N:1",
+   "fk_attribute": "employee_id",
+   "from": "manages",
+   "inverse": "manages",
+   "name": "employee",
+   "to": "employees"
+  },
+  {
+   "cardinality": "N:1",
+   "fk_attribute": "department_id",
+   "from": "manages",
+   "inverse": "manages",
+   "name": "department",
+   "to": "departments"
+  }
+ ],
+ "source_model": "step02_workload_oracle/nose/employees_model.rb"
+}

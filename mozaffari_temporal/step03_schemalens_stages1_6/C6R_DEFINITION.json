@@ -1,0 +1,26 @@
+{
+ "id": "C6-R",
+ "name": "lookup reverso de manutenção",
+ "status": "FROZEN_FOR_ABLATION_ONLY (not part of the primary method)",
+ "frozen_utc": "2026-11-30T23:22:20.857740+00:00",
+ "approved_by": "user, GATE 03 (2026-11-30)",
+ "definition_text": "lookup reverso de manutenção particionado pelo id da entidade atualizada, com a chave completa das linhas copiadas",
+ "activation": "for every UPDATE write w on entity E and every canonical table t that holds, by navigation through a single FK hop rel (t.row_entity.rel -> E), a copy of an attribute that w changes (the case routes.write_needs marks 'cópia navegada ... sem índice reverso')",
+ "spec": {
+  "row_entity": "t.row_entity",
+  "partition": [
+   "FK attribute of t.row_entity for rel (e.g. department_id)"
+  ],
+  "clustering": "t.partition + [c for c,_ in t.clustering] (full key of the copied rows, in t's order, ascending)",
+  "columns": [],
+  "family": "C6-R",
+  "dedup": "one spec per (row_entity, partition, clustering); identical physical ids fuse as in E12"
+ },
+ "maintenance_effect": {
+  "t_becomes_maintainable_for_w": true,
+  "w_on_t": "support: 1 read of the C6-R partition of the updated instance (rows = copies per updated instance); writes: one UPDATE per copied row",
+  "C6R_itself": "maintained by INSERT/DELETE of t.row_entity (no such write in the Employees workload); UPDATE w does not change its key"
+ },
+ "expected_counts_source": "phase2._expected_rows on the FK (E4 fan-out), the same statistics as every other plan",
+ "evaluation": "deterministic Stage 7/8 ablation only: H_bench with vs without C6-R; Cassandra measurement only if H_bench changes (user, GATE 03)"
+}

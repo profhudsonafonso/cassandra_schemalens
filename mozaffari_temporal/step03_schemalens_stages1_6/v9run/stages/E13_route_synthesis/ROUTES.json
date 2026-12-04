@@ -1,0 +1,290 @@
+{
+ "read_options": {
+  "Q1": [
+   {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C001",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 36844.7778,
+    "rows_lookup_each": 36844.7778,
+    "rows_main": 36844.7778,
+    "statement": 1,
+    "writes": 0
+   }
+  ],
+  "Q2": [
+   {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C003",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 2.6667,
+    "rows_lookup_each": 2.6667,
+    "rows_main": 2.6667,
+    "statement": 2,
+    "writes": 0
+   }
+  ],
+  "Q3": [
+   {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C004",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 0.0001,
+    "rows_lookup_each": 0.0001,
+    "rows_main": 0.0001,
+    "statement": 3,
+    "writes": 0
+   },
+   {
+    "limit_pushdown": false,
+    "lookups": [
+     [
+      "departments",
+      "department",
+      [
+       "dept_name"
+      ],
+      "C007"
+     ]
+    ],
+    "main": "C006",
+    "range_pushdown": false,
+    "reads": 1.0001,
+    "relaxed_drop": [],
+    "rows": 0.0002,
+    "rows_lookup_each": 0.0001,
+    "rows_main": 0.0001,
+    "statement": 3,
+    "writes": 0
+   }
+  ],
+  "Q4": [
+   {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C008",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 1.1053,
+    "rows_lookup_each": 1.1053,
+    "rows_main": 1.1053,
+    "statement": 4,
+    "writes": 0
+   },
+   {
+    "limit_pushdown": false,
+    "lookups": [
+     [
+      "departments",
+      "department",
+      [
+       "dept_name"
+      ],
+      "C007"
+     ]
+    ],
+    "main": "C010",
+    "range_pushdown": false,
+    "reads": 2.1053,
+    "relaxed_drop": [],
+    "rows": 2.2105,
+    "rows_lookup_each": 1.1053,
+    "rows_main": 1.1053,
+    "statement": 4,
+    "writes": 0
+   }
+  ]
+ },
+ "universal_evaluation": {
+  "invalid": [
+   "escrita 6: tabela C004 n\u00e3o mant\u00edvel (c\u00f3pia navegada de departments.dept_name sem \u00edndice reverso)",
+   "escrita 6: tabela C008 n\u00e3o mant\u00edvel (c\u00f3pia navegada de departments.dept_name sem \u00edndice reverso)"
+  ],
+  "plans": {
+   "1": {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C001",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 36844.7778,
+    "rows_lookup_each": 36844.7778,
+    "rows_main": 36844.7778,
+    "statement": 1,
+    "writes": 0
+   },
+   "2": {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C003",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 2.6667,
+    "rows_lookup_each": 2.6667,
+    "rows_main": 2.6667,
+    "statement": 2,
+    "writes": 0
+   },
+   "3": {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C004",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 0.0001,
+    "rows_lookup_each": 0.0001,
+    "rows_main": 0.0001,
+    "statement": 3,
+    "writes": 0
+   },
+   "4": {
+    "limit_pushdown": false,
+    "lookups": [],
+    "main": "C008",
+    "range_pushdown": false,
+    "reads": 1.0,
+    "relaxed_drop": [],
+    "rows": 1.1053,
+    "rows_lookup_each": 1.1053,
+    "rows_main": 1.1053,
+    "statement": 4,
+    "writes": 0
+   },
+   "5": {
+    "reads": 0,
+    "rows": 0,
+    "statement": 5,
+    "support": [],
+    "tables": [
+     {
+      "table": "C011",
+      "writes": 1
+     }
+    ],
+    "writes": 1
+   },
+   "6": {
+    "reads": 0,
+    "rows": 0,
+    "statement": 6,
+    "support": [],
+    "tables": [
+     {
+      "table": "C007",
+      "writes": 1
+     }
+    ],
+    "writes": 1
+   }
+  },
+  "tables": [
+   "C001",
+   "C002",
+   "C003",
+   "C004",
+   "C005",
+   "C006",
+   "C007",
+   "C008",
+   "C009",
+   "C010",
+   "C011"
+  ],
+  "valid": false
+ },
+ "write_needs": {
+  "U1": {
+   "C001": {
+    "affected": false
+   },
+   "C002": {
+    "affected": false
+   },
+   "C003": {
+    "affected": false
+   },
+   "C004": {
+    "affected": false
+   },
+   "C005": {
+    "affected": false
+   },
+   "C006": {
+    "affected": false
+   },
+   "C007": {
+    "affected": false
+   },
+   "C008": {
+    "affected": false
+   },
+   "C009": {
+    "affected": false
+   },
+   "C010": {
+    "affected": false
+   },
+   "C011": {
+    "affected": true,
+    "maintainable": true,
+    "support": {},
+    "writes": 1
+   }
+  },
+  "U2": {
+   "C001": {
+    "affected": false
+   },
+   "C002": {
+    "affected": false
+   },
+   "C003": {
+    "affected": false
+   },
+   "C004": {
+    "affected": true,
+    "maintainable": false,
+    "reason": "c\u00f3pia navegada de departments.dept_name sem \u00edndice reverso"
+   },
+   "C005": {
+    "affected": false
+   },
+   "C006": {
+    "affected": false
+   },
+   "C007": {
+    "affected": true,
+    "maintainable": true,
+    "support": {},
+    "writes": 1
+   },
+   "C008": {
+    "affected": true,
+    "maintainable": false,
+    "reason": "c\u00f3pia navegada de departments.dept_name sem \u00edndice reverso"
+   },
+   "C009": {
+    "affected": false
+   },
+   "C010": {
+    "affected": false
+   },
+   "C011": {
+    "affected": false
+   }
+  }
+ }
+}

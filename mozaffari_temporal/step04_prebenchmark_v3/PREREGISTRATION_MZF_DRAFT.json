@@ -1,0 +1,18 @@
+{
+ "status": "DRAFT_PENDING_GATE04 (the final PREREGISTRATION_MZF.json is written once, in exclusive mode, after the GATE 04 decision and the v2 freeze)",
+ "created_utc": "2026-12-01T01:35:40.022643+00:00",
+ "variants": {
+  "primary": "SL-mix (one selection per mix W1-W5, frequencies of that mix)",
+  "secondary": "SL-unica (mean of W1-W5 frequencies)"
+ },
+ "H_Hbench_h1": "filled from the frozen v2 manifests (09_hbench_v3.json): h1 = rank 1",
+ "measured_set_rule": "defined in Step 05: union, deduplicated by canonical layout, of the 16 Mozaffari configurations, H (all, if |H| <= 30; else H_bench + a declared stratified random sample) and A/A copies of h1(Wi) and MZF(Wi); appended as an addendum with a hash chain",
+ "decision_metric": "per-operation mean within the mix: sum over operations of f_m(op) x mean latency of op; tails p50/p95/p99 reported",
+ "H1_criterion": "ratio of means h1(Wi)/MZF(Wi) <= 1.05, or tie by the A/A floor phi; evaluated for h1 (free of winner selection) and for best(H_bench)",
+ "statistics": "paired bootstrap B=2000 stratified by operation x repetition; t interval on log rho over 5 repetitions (t_0.975;4 = 2.776); favourable repetitions; A/A floor; hierarchical sensitivity",
+ "invalidation": "Step 7 (stepwise) rules: flush gate (SSTable >= 1, empty memtable), isolation guard (0 compactions), swap 0, no OOM, JVM pause <= 5 s, all nodes UN; any oracle mismatch rejects the execution",
+ "timeouts": "900 s per operation; a timeout is a censored observation (>= limit), never a measured value",
+ "reduced_rounds": "a variant whose single execution exceeds 10 s in the smoke run uses the declared reduced plan (5 repetitions x 3 executions) and is labelled REDUCED_ROUNDS",
+ "state_reset": "every run of a sequence starts from the same loaded state (G8)",
+ "seed": 20261130
+}

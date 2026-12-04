@@ -1,0 +1,208 @@
+{
+ "1": {
+  "anchors": [
+   "departments"
+  ],
+  "centrality": {
+   "departments": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "employees": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "works": {
+    "avg_distance": 1.0,
+    "direct_links": 2,
+    "max_distance": 1
+   }
+  },
+  "edges": [
+   "works.department->departments",
+   "works.employee->employees"
+  ],
+  "fragment": [
+   "departments",
+   "employees",
+   "works"
+  ],
+  "kind": "read",
+  "most_central": "works",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "works",
+  "root_equals_most_central": true,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 1
+ },
+ "2": {
+  "anchors": [
+   "departments"
+  ],
+  "centrality": {
+   "departments": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "employees": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "manages": {
+    "avg_distance": 1.0,
+    "direct_links": 2,
+    "max_distance": 1
+   }
+  },
+  "edges": [
+   "manages.department->departments",
+   "manages.employee->employees"
+  ],
+  "fragment": [
+   "departments",
+   "employees",
+   "manages"
+  ],
+  "kind": "read",
+  "most_central": "manages",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "manages",
+  "root_equals_most_central": true,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 2
+ },
+ "3": {
+  "anchors": [
+   "employees"
+  ],
+  "centrality": {
+   "departments": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "employees": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "manages": {
+    "avg_distance": 1.0,
+    "direct_links": 2,
+    "max_distance": 1
+   }
+  },
+  "edges": [
+   "manages.department->departments",
+   "manages.employee->employees"
+  ],
+  "fragment": [
+   "departments",
+   "employees",
+   "manages"
+  ],
+  "kind": "read",
+  "most_central": "manages",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "manages",
+  "root_equals_most_central": true,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 3
+ },
+ "4": {
+  "anchors": [
+   "employees"
+  ],
+  "centrality": {
+   "departments": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "employees": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "works": {
+    "avg_distance": 1.0,
+    "direct_links": 2,
+    "max_distance": 1
+   }
+  },
+  "edges": [
+   "works.department->departments",
+   "works.employee->employees"
+  ],
+  "fragment": [
+   "departments",
+   "employees",
+   "works"
+  ],
+  "kind": "read",
+  "most_central": "works",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "works",
+  "root_equals_most_central": true,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 4
+ },
+ "5": {
+  "anchors": [
+   "salaries"
+  ],
+  "centrality": {
+   "employees": {
+    "avg_distance": 1.0,
+    "direct_links": 1,
+    "max_distance": 1
+   },
+   "salaries": {
+    "avg_distance": 1.0,
+    "direct_links": 1,
+    "max_distance": 1
+   }
+  },
+  "edges": [
+   "salaries.employee->employees"
+  ],
+  "fragment": [
+   "employees",
+   "salaries"
+  ],
+  "kind": "write",
+  "most_central": "employees",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "salaries",
+  "root_equals_most_central": false,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 5
+ },
+ "6": {
+  "anchors": [
+   "departments"
+  ],
+  "centrality": {
+   "departments": {
+    "avg_distance": 0.0,
+    "direct_links": 0,
+    "max_distance": 0
+   }
+  },
+  "edges": [],
+  "fragment": [
+   "departments"
+  ],
+  "kind": "write",
+  "most_central": "departments",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "departments",
+  "root_equals_most_central": true,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 6
+ }
+}

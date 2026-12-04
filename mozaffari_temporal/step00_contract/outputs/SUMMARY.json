@@ -1,0 +1,57 @@
+{
+ "W1": {
+  "status": "OK",
+  "error": null,
+  "decisions": {
+   "Manages Departments->Departments_Manages_Employees": "Denorm_all",
+   "Manages2 Employees->Employees_Manages_Departments": "Denorm_all",
+   "Works Departments->Departments_Works_Employees": "Denorm_all",
+   "Works2 Employees->Employees_Works_Departments": "Denorm_all"
+  }
+ },
+ "W2": {
+  "status": "OK",
+  "error": null,
+  "decisions": {
+   "Manages Departments->Departments_Manages_Employees": "Denorm_all",
+   "Manages2 Employees->Employees_Manages_Departments": "Denorm_all",
+   "Works Departments->Employees": "Ref",
+   "Works Employees->Employees_Works_Departments": "Denorm_all"
+  }
+ },
+ "W3": {
+  "status": "OK",
+  "error": null,
+  "decisions": {
+   "Manages Departments->Employees": "Ref",
+   "Manages Employees->Employees_Manages_Departments": "Denorm_all",
+   "Works Departments->Employees": "Ref",
+   "Works Employees->Employees_Works_Departments": "Denorm_all"
+  }
+ },
+ "W4": {
+  "status": "OK",
+  "error": null,
+  "decisions": {
+   "Manages Departments->Employees": "Ref",
+   "Manages2 Employees->Departments": "Ref",
+   "Works Departments->Employees": "Ref",
+   "Works Employees->Employees_Works_Departments": "Denorm_all"
+  }
+ },
+ "W5": {
+  "status": "ERROR",
+  "error": "KeyError: 'q_Manages_Employees'",
+  "decisions": null
+ },
+ "W5_keycase_normalised_DIAGNOSTIC": {
+  "status": "OK",
+  "error": null,
+  "decisions": {
+   "Manages Departments->Employees": "Ref",
+   "Manages2 Employees->Departments": "Ref",
+   "Works Departments->Employees": "Ref",
+   "Works2 Employees->Departments": "Ref"
+  }
+ }
+}

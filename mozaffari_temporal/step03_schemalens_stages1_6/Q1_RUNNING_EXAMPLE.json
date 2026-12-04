@@ -1,0 +1,811 @@
+{
+ "consolidated_tables": [
+  {
+   "canonical_id": "C001",
+   "clustering": [
+    [
+     "id",
+     "asc"
+    ]
+   ],
+   "columns": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "ddl": "CREATE TABLE works_by_department_id_1d565f (department_id int, id int, employee__first_name text, employee__last_name text, from_date timestamp, to_date timestamp, PRIMARY KEY ((department_id), id)) WITH CLUSTERING ORDER BY (id ASC)",
+   "families": [
+    "C1"
+   ],
+   "family": "C1",
+   "lookups": [],
+   "members": [
+    "P001"
+   ],
+   "name": "works_by_department_id_1d565f",
+   "origin": {
+    "evidence": {
+     "W1": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W2": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W3": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W4": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W5": {
+      "eq_on_key": false,
+      "kind": "read"
+     }
+    },
+    "family": "C1",
+    "mixes": [
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5"
+    ],
+    "statement": 1
+   },
+   "origin_all": [
+    {
+     "evidence": {
+      "W1": {
+       "eq_on_key": false,
+       "kind": "read"
+      },
+      "W2": {
+       "eq_on_key": false,
+       "kind": "read"
+      },
+      "W3": {
+       "eq_on_key": false,
+       "kind": "read"
+      },
+      "W4": {
+       "eq_on_key": false,
+       "kind": "read"
+      },
+      "W5": {
+       "eq_on_key": false,
+       "kind": "read"
+      }
+     },
+     "family": "C1",
+     "mixes": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5"
+     ],
+     "statement": 1
+    }
+   ],
+   "partition": [
+    "department_id"
+   ],
+   "physical_id": "1d565f2740ac",
+   "row_entity": "works",
+   "spec_id": "P001",
+   "supersedes": []
+  },
+  {
+   "canonical_id": "C002",
+   "clustering": [],
+   "columns": [
+    "first_name",
+    "last_name"
+   ],
+   "ddl": "CREATE TABLE employees_first_name_last_name_ba0b (id int, first_name text, last_name text, PRIMARY KEY ((id)))",
+   "families": [
+    "C6"
+   ],
+   "family": "C6",
+   "lookups": [],
+   "members": [
+    "P002",
+    "P004"
+   ],
+   "name": "employees_first_name_last_name_ba0b",
+   "origin": {
+    "evidence": {
+     "W1": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W2": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W3": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W4": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W5": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     }
+    },
+    "family": "C6",
+    "mixes": [
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5"
+    ],
+    "statement": 1
+   },
+   "origin_all": [
+    {
+     "evidence": {
+      "W1": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W2": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W3": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W4": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W5": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      }
+     },
+     "family": "C6",
+     "mixes": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5"
+     ],
+     "statement": 1
+    },
+    {
+     "evidence": {
+      "W1": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W2": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W3": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W4": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      },
+      "W5": {
+       "kind": "read",
+       "support_attrs": [
+        "employee.first_name",
+        "employee.last_name"
+       ]
+      }
+     },
+     "family": "C6",
+     "mixes": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5"
+     ],
+     "statement": 2
+    }
+   ],
+   "partition": [
+    "id"
+   ],
+   "physical_id": "ba0b00e02575",
+   "row_entity": "employees",
+   "spec_id": "P002",
+   "supersedes": []
+  }
+ ],
+ "partition_guard": [
+  {
+   "max_partition_MB_SF1": 3.171159,
+   "max_partition_MB_SF10_H": 31.71159,
+   "max_partition_rows_SF1": 85707,
+   "max_partition_rows_SF10_H": 857070,
+   "name": "works_by_department_id_1d565f",
+   "note": "Eq. 18 style estimate: max rows per partition (from the data) x LBP-1 row width; reported, not a dominance axis (V3 policy)",
+   "partition": "department_id",
+   "risk_SF10_H": "OK",
+   "row_logical_bytes_LBP1": 37,
+   "table": "C001"
+  }
+ ],
+ "stage1_fragment_root": {
+  "anchors": [
+   "departments"
+  ],
+  "centrality": {
+   "departments": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "employees": {
+    "avg_distance": 1.5,
+    "direct_links": 1,
+    "max_distance": 2
+   },
+   "works": {
+    "avg_distance": 1.0,
+    "direct_links": 2,
+    "max_distance": 1
+   }
+  },
+  "edges": [
+   "works.department->departments",
+   "works.employee->employees"
+  ],
+  "fragment": [
+   "departments",
+   "employees",
+   "works"
+  ],
+  "kind": "read",
+  "most_central": "works",
+  "partition_orientation": "chave de parti\u00e7\u00e3o = atributos de igualdade (\u00e2ncora); dire\u00e7\u00e3o de acesso \u00e2ncora \u2192 raiz",
+  "root": "works",
+  "root_equals_most_central": true,
+  "root_rule": "papel sem\u00e2ntico: entidade cujas inst\u00e2ncias formam as linhas do resultado (ou a entidade escrita)",
+  "statement": 1
+ },
+ "stage2_evidence": {
+  "W1": {
+   "eq_attrs": [
+    "department_id"
+   ],
+   "eq_on_key": false,
+   "expected_rows": 36844.7778,
+   "kind": "read",
+   "limit": null,
+   "missing_maintenance_keys": [],
+   "mix_write_weight": 0,
+   "nonroot_proj_bytes": 13,
+   "nonroot_proj_volatile": [],
+   "order_attrs": [],
+   "path_len": 1,
+   "proj_attrs": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "proj_bytes": 29,
+   "proj_entities": 2,
+   "range_attrs": [],
+   "relaxed_ratio": Infinity,
+   "residual": {
+    "client_distinct": false,
+    "client_filter": false,
+    "client_join": true,
+    "client_limit": false,
+    "client_order": false
+   },
+   "reverse_hops": 0,
+   "root": "works",
+   "rows_read_bound": 36844.7778,
+   "sharedness": 1,
+   "signature": [
+    "works",
+    "('works.department_id',)",
+    "()"
+   ],
+   "support_attrs": [
+    "employee.first_name",
+    "employee.last_name"
+   ],
+   "volatile_copies": 0,
+   "volatile_proj": [],
+   "volatile_update_ratio": 0.0
+  },
+  "W2": {
+   "eq_attrs": [
+    "department_id"
+   ],
+   "eq_on_key": false,
+   "expected_rows": 36844.7778,
+   "kind": "read",
+   "limit": null,
+   "missing_maintenance_keys": [],
+   "mix_write_weight": 0.2,
+   "nonroot_proj_bytes": 13,
+   "nonroot_proj_volatile": [],
+   "order_attrs": [],
+   "path_len": 1,
+   "proj_attrs": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "proj_bytes": 29,
+   "proj_entities": 2,
+   "range_attrs": [],
+   "relaxed_ratio": Infinity,
+   "residual": {
+    "client_distinct": false,
+    "client_filter": false,
+    "client_join": true,
+    "client_limit": false,
+    "client_order": false
+   },
+   "reverse_hops": 0,
+   "root": "works",
+   "rows_read_bound": 36844.7778,
+   "sharedness": 1,
+   "signature": [
+    "works",
+    "('works.department_id',)",
+    "()"
+   ],
+   "support_attrs": [
+    "employee.first_name",
+    "employee.last_name"
+   ],
+   "volatile_copies": 0,
+   "volatile_proj": [],
+   "volatile_update_ratio": 0.0
+  },
+  "W3": {
+   "eq_attrs": [
+    "department_id"
+   ],
+   "eq_on_key": false,
+   "expected_rows": 36844.7778,
+   "kind": "read",
+   "limit": null,
+   "missing_maintenance_keys": [],
+   "mix_write_weight": 0.5,
+   "nonroot_proj_bytes": 13,
+   "nonroot_proj_volatile": [],
+   "order_attrs": [],
+   "path_len": 1,
+   "proj_attrs": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "proj_bytes": 29,
+   "proj_entities": 2,
+   "range_attrs": [],
+   "relaxed_ratio": Infinity,
+   "residual": {
+    "client_distinct": false,
+    "client_filter": false,
+    "client_join": true,
+    "client_limit": false,
+    "client_order": false
+   },
+   "reverse_hops": 0,
+   "root": "works",
+   "rows_read_bound": 36844.7778,
+   "sharedness": 1,
+   "signature": [
+    "works",
+    "('works.department_id',)",
+    "()"
+   ],
+   "support_attrs": [
+    "employee.first_name",
+    "employee.last_name"
+   ],
+   "volatile_copies": 0,
+   "volatile_proj": [],
+   "volatile_update_ratio": 0.0
+  },
+  "W4": {
+   "eq_attrs": [
+    "department_id"
+   ],
+   "eq_on_key": false,
+   "expected_rows": 36844.7778,
+   "kind": "read",
+   "limit": null,
+   "missing_maintenance_keys": [],
+   "mix_write_weight": 0.8,
+   "nonroot_proj_bytes": 13,
+   "nonroot_proj_volatile": [],
+   "order_attrs": [],
+   "path_len": 1,
+   "proj_attrs": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "proj_bytes": 29,
+   "proj_entities": 2,
+   "range_attrs": [],
+   "relaxed_ratio": Infinity,
+   "residual": {
+    "client_distinct": false,
+    "client_filter": false,
+    "client_join": true,
+    "client_limit": false,
+    "client_order": false
+   },
+   "reverse_hops": 0,
+   "root": "works",
+   "rows_read_bound": 36844.7778,
+   "sharedness": 1,
+   "signature": [
+    "works",
+    "('works.department_id',)",
+    "()"
+   ],
+   "support_attrs": [
+    "employee.first_name",
+    "employee.last_name"
+   ],
+   "volatile_copies": 0,
+   "volatile_proj": [],
+   "volatile_update_ratio": 0.0
+  },
+  "W5": {
+   "eq_attrs": [
+    "department_id"
+   ],
+   "eq_on_key": false,
+   "expected_rows": 36844.7778,
+   "kind": "read",
+   "limit": null,
+   "missing_maintenance_keys": [],
+   "mix_write_weight": 1.0,
+   "nonroot_proj_bytes": 13,
+   "nonroot_proj_volatile": [],
+   "order_attrs": [],
+   "path_len": 1,
+   "proj_attrs": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "proj_bytes": 29,
+   "proj_entities": 2,
+   "range_attrs": [],
+   "relaxed_ratio": Infinity,
+   "residual": {
+    "client_distinct": false,
+    "client_filter": false,
+    "client_join": true,
+    "client_limit": false,
+    "client_order": false
+   },
+   "reverse_hops": 0,
+   "root": "works",
+   "rows_read_bound": 36844.7778,
+   "sharedness": 1,
+   "signature": [
+    "works",
+    "('works.department_id',)",
+    "()"
+   ],
+   "support_attrs": [
+    "employee.first_name",
+    "employee.last_name"
+   ],
+   "volatile_copies": 0,
+   "volatile_proj": [],
+   "volatile_update_ratio": 0.0
+  }
+ },
+ "stage3_activation": {
+  "W1": {
+   "DSR": 0.7778,
+   "active": [
+    "C1",
+    "C6"
+   ],
+   "decisive_terms": {
+    "C1": {
+     "eq_on_key": false,
+     "kind": "read"
+    },
+    "C6": {
+     "kind": "read",
+     "support_attrs": [
+      "employee.first_name",
+      "employee.last_name"
+     ]
+    }
+   }
+  },
+  "W2": {
+   "DSR": 0.7778,
+   "active": [
+    "C1",
+    "C6"
+   ],
+   "decisive_terms": {
+    "C1": {
+     "eq_on_key": false,
+     "kind": "read"
+    },
+    "C6": {
+     "kind": "read",
+     "support_attrs": [
+      "employee.first_name",
+      "employee.last_name"
+     ]
+    }
+   }
+  },
+  "W3": {
+   "DSR": 0.7778,
+   "active": [
+    "C1",
+    "C6"
+   ],
+   "decisive_terms": {
+    "C1": {
+     "eq_on_key": false,
+     "kind": "read"
+    },
+    "C6": {
+     "kind": "read",
+     "support_attrs": [
+      "employee.first_name",
+      "employee.last_name"
+     ]
+    }
+   }
+  },
+  "W4": {
+   "DSR": 0.7778,
+   "active": [
+    "C1",
+    "C6"
+   ],
+   "decisive_terms": {
+    "C1": {
+     "eq_on_key": false,
+     "kind": "read"
+    },
+    "C6": {
+     "kind": "read",
+     "support_attrs": [
+      "employee.first_name",
+      "employee.last_name"
+     ]
+    }
+   }
+  },
+  "W5": {
+   "DSR": 0.7778,
+   "active": [
+    "C1",
+    "C6"
+   ],
+   "decisive_terms": {
+    "C1": {
+     "eq_on_key": false,
+     "kind": "read"
+    },
+    "C6": {
+     "kind": "read",
+     "support_attrs": [
+      "employee.first_name",
+      "employee.last_name"
+     ]
+    }
+   }
+  }
+ },
+ "stage4_specs": [
+  {
+   "clustering": [
+    [
+     "id",
+     "asc"
+    ]
+   ],
+   "columns": [
+    "employee.first_name",
+    "employee.last_name",
+    "from_date",
+    "to_date"
+   ],
+   "ddl": "CREATE TABLE t_p001 (department_id int, id int, employee__first_name text, employee__last_name text, from_date timestamp, to_date timestamp, PRIMARY KEY ((department_id), id)) WITH CLUSTERING ORDER BY (id ASC)",
+   "family": "C1",
+   "lookups": [],
+   "origin": {
+    "evidence": {
+     "W1": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W2": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W3": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W4": {
+      "eq_on_key": false,
+      "kind": "read"
+     },
+     "W5": {
+      "eq_on_key": false,
+      "kind": "read"
+     }
+    },
+    "family": "C1",
+    "mixes": [
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5"
+    ],
+    "statement": 1
+   },
+   "partition": [
+    "department_id"
+   ],
+   "physical_id": "1d565f2740ac",
+   "row_entity": "works",
+   "spec_id": "P001",
+   "supersedes": []
+  },
+  {
+   "clustering": [],
+   "columns": [
+    "first_name",
+    "last_name"
+   ],
+   "ddl": "CREATE TABLE t_p002 (id int, first_name text, last_name text, PRIMARY KEY ((id)))",
+   "family": "C6",
+   "lookups": [],
+   "origin": {
+    "evidence": {
+     "W1": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W2": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W3": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W4": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     },
+     "W5": {
+      "kind": "read",
+      "support_attrs": [
+       "employee.first_name",
+       "employee.last_name"
+      ]
+     }
+    },
+    "family": "C6",
+    "mixes": [
+     "W1",
+     "W2",
+     "W3",
+     "W4",
+     "W5"
+    ],
+    "statement": 1
+   },
+   "partition": [
+    "id"
+   ],
+   "physical_id": "ba0b00e02575",
+   "row_entity": "employees",
+   "spec_id": "P002",
+   "supersedes": []
+  }
+ ],
+ "stage5_routes": [
+  {
+   "limit_pushdown": false,
+   "lookups": [],
+   "main": "C001",
+   "range_pushdown": false,
+   "reads": 1.0,
+   "relaxed_drop": [],
+   "rows": 36844.7778,
+   "rows_lookup_each": 36844.7778,
+   "rows_main": 36844.7778,
+   "statement": 1,
+   "writes": 0
+  }
+ ]
+}

@@ -1,0 +1,1171 @@
+{
+ "DEN": "DDDD",
+ "MZF": {
+  "W1": "DDDD",
+  "W2": "DDDR",
+  "W3": "DDRR",
+  "W4": "DRRR",
+  "W5": "RRRR"
+ },
+ "MZF_DDL_identical_to_step00_cost_runs": {
+  "W1": {
+   "byte_identical": false,
+   "note": "byte differences come only from column order (set iteration in their generator)",
+   "structurally_identical": true
+  },
+  "W2": {
+   "byte_identical": false,
+   "note": "byte differences come only from column order (set iteration in their generator)",
+   "structurally_identical": true
+  },
+  "W3": {
+   "byte_identical": false,
+   "note": "byte differences come only from column order (set iteration in their generator)",
+   "structurally_identical": true
+  },
+  "W4": {
+   "byte_identical": false,
+   "note": "byte differences come only from column order (set iteration in their generator)",
+   "structurally_identical": true
+  },
+  "W5": {
+   "byte_identical": false,
+   "note": "byte differences come only from column order (set iteration in their generator)",
+   "structurally_identical": true
+  }
+ },
+ "REF": "RRRR",
+ "configurations": {
+  "DDDD": {
+   "cql_sha256": "ae61691f42a426a25cd8cd5eee78f4aee4dfa081fe1446392b9e03483cef48db",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 4,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DDDR": {
+   "cql_sha256": "36150ee5d343979c75442151a147fb209b9461cf67980cb0c29c226cd6c000c7",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 3,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DDRD": {
+   "cql_sha256": "6770f04e66b66a0d160ad22a735d05e793152c4cb3eb12d9e3d900af3dc0f5fd",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 3,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DDRR": {
+   "cql_sha256": "dee1770e61ad54ef8f20eea2bf8ee6a6ea7c88e959909b4e5778731dc4591888",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 2,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DRDD": {
+   "cql_sha256": "4d37a23feea13fe4a82596045e4f32fb14ccc1c0c18675b46b953ee50ffc0d3c",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 3,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DRDR": {
+   "cql_sha256": "491f2b0909fc6dd37d72c7fd934f9de310ae7e48b556e5cc4d499915ebd38054",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 2,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DRRD": {
+   "cql_sha256": "50bcc4362f62b627f62ca97391af84c325fd44540dcf8c90f09f1e2885d02ad4",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 2,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "DRRR": {
+   "cql_sha256": "bbefa82d0f02246cc1fa36d30525d895f221e20b86e8b4931a0fca400fde158a",
+   "decisions": {
+    "Q1": "Den",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 1,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Works_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "RDDD": {
+   "cql_sha256": "34687221ab0d2e29c73534c7f964dbf7fd81441572f1fe4a14162999d3b0bf12",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 3,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "RDDR": {
+   "cql_sha256": "952f612c195e362967983d60b55254030a608d911b8f8f9a1f8c8e4165788db9",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 2,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "RDRD": {
+   "cql_sha256": "39d796725e29acdca3752cf7238e560c02efe149b3e638d251cafceca99ea272",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 2,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "RDRR": {
+   "cql_sha256": "08d13beda27f39195eeed6ff242e558765d55d0770781ace81d5a69afdd88c10",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Den",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 1,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees_Manages_Departments": {
+     "CKey": [
+      "emp_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "gender: String",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>",
+      "last_name: String",
+      "first_name: String",
+      "birth_date: Date",
+      "Employees_TimePoint:Date"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    }
+   }
+  },
+  "RRDD": {
+   "cql_sha256": "4ae9ae6982e0130f5b103a05550841f3369bcc549ce460befedeaae12637bf12",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 2,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    }
+   }
+  },
+  "RRDR": {
+   "cql_sha256": "6d98e49defa8e7f87f839cdffbcba34526f0e342f5a7ddd3a85cc4377ab39a50",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Den",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 1,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Manages_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Manages_StartTime: Date",
+      "Manages_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    }
+   }
+  },
+  "RRRD": {
+   "cql_sha256": "96e5e8ac3723a75024f9e9210bda6e60e3b2a3108fb34bd66445acd496a15095",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Den"
+   },
+   "denormalized_directions": 1,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Departments_Works_Employees": {
+     "CKey": [
+      "dept_no: String"
+     ],
+     "NonKeyCols": [
+      "Works_StartTime: Date",
+      "Works_EndTime: Date",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    }
+   }
+  },
+  "RRRR": {
+   "cql_sha256": "62456daa8555485be2992f3701a3efd6943864f21dcd02194505d2e10e9e429b",
+   "decisions": {
+    "Q1": "Ref",
+    "Q2": "Ref",
+    "Q3": "Ref",
+    "Q4": "Ref"
+   },
+   "denormalized_directions": 0,
+   "tables": {
+    "Departments": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "Works_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>",
+      "dept_name: String"
+     ],
+     "partKey": [
+      "dept_no: String"
+     ]
+    },
+    "Employees": {
+     "CKey": [],
+     "NonKeyCols": [
+      "Employees_TimePoint:Date",
+      "Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>",
+      "birth_date: Date",
+      "first_name: String",
+      "gender: String",
+      "last_name: String",
+      "salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>",
+      "titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>"
+     ],
+     "partKey": [
+      "emp_no: String"
+     ]
+    }
+   }
+  }
+ },
+ "label_meaning": "D = denormalized, R = referencing, per direction Q1 Q2 Q3 Q4",
+ "label_order": [
+  "Q1",
+  "Q2",
+  "Q3",
+  "Q4"
+ ],
+ "paper_check": {
+  "W2_three_of_four_denormalized": true,
+  "W4_one_of_four_denormalized": true
+ }
+}

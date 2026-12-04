@@ -1,0 +1,24 @@
+CREATE TABLE IF NOT EXISTS Departments (dept_no TEXT, dept_name TEXT, PRIMARY KEY (dept_no));
+CREATE TYPE IF NOT EXISTS salaries (
+  salaries INT,
+  salaries_StartTime DATE,
+  salaries_EndTime DATE
+);
+CREATE TYPE IF NOT EXISTS titles (
+  titles TEXT,
+  titles_StartTime DATE,
+  titles_EndTime DATE
+);
+CREATE TYPE IF NOT EXISTS Manages_dept_no (
+  dept_no TEXT,
+  Departments_StartTime DATE,
+  Departments_EndTime DATE
+);
+CREATE TYPE IF NOT EXISTS Works_dept_no (
+  dept_no TEXT,
+  Departments_StartTime DATE,
+  Departments_EndTime DATE
+);
+CREATE TABLE IF NOT EXISTS Employees (emp_no TEXT, salaries set<frozen<salaries>>, gender TEXT, titles set<frozen<titles>>, first_name TEXT, last_name TEXT, Manages_dept_no set<frozen<Manages_dept_no>>, birth_date DATE, Employees_TimePoint DATE, Works_dept_no set<frozen<Works_dept_no>>, PRIMARY KEY (emp_no));
+CREATE TABLE IF NOT EXISTS Employees_Manages_Departments (dept_no TEXT, emp_no TEXT, Manages_StartTime DATE, Manages_EndTime DATE, salaries set<frozen<salaries>>, gender TEXT, titles set<frozen<titles>>, last_name TEXT, first_name TEXT, birth_date DATE, Employees_TimePoint DATE, PRIMARY KEY (dept_no, emp_no));
+CREATE TABLE IF NOT EXISTS Employees_Works_Departments (dept_no TEXT, emp_no TEXT, Works_StartTime DATE, Works_EndTime DATE, salaries set<frozen<salaries>>, gender TEXT, titles set<frozen<titles>>, last_name TEXT, first_name TEXT, birth_date DATE, Employees_TimePoint DATE, PRIMARY KEY (dept_no, emp_no));

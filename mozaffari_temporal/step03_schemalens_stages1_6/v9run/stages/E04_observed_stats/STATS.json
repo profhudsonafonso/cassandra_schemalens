@@ -1,0 +1,59 @@
+{
+ "composite_partitions": {},
+ "entity_counts": {
+  "departments": 9,
+  "employees": 300024,
+  "manages": 24,
+  "salaries": 2844047,
+  "titles": 443308,
+  "works": 331603
+ },
+ "note": "fan-out means over ALL target instances (V9 E4 convention); the range-selectivity key is the literal key the V9 code looks up; Employees has no range predicate, so its value 1.0 is never used (DECLARED)",
+ "range_selectivity": {
+  "items.end_date >= 2010-01-01 (since fixo da carga)": 1.0
+ },
+ "relationships": {
+  "manages.department -> departments (inverso: departments.manages)": {
+   "fanout_per_target": {
+    "mean": 2.6666666666666665,
+    "parents": 9
+   },
+   "fk": "manages.department_id"
+  },
+  "manages.employee -> employees (inverso: employees.manages)": {
+   "fanout_per_target": {
+    "mean": 7.999360051195904e-05,
+    "parents": 300024
+   },
+   "fk": "manages.employee_id"
+  },
+  "salaries.employee -> employees (inverso: employees.salaries)": {
+   "fanout_per_target": {
+    "mean": 9.479398314801482,
+    "parents": 300024
+   },
+   "fk": "salaries.employee_id"
+  },
+  "titles.employee -> employees (inverso: employees.titles)": {
+   "fanout_per_target": {
+    "mean": 1.4775751273231474,
+    "parents": 300024
+   },
+   "fk": "titles.employee_id"
+  },
+  "works.department -> departments (inverso: departments.works)": {
+   "fanout_per_target": {
+    "mean": 36844.77777777778,
+    "parents": 9
+   },
+   "fk": "works.department_id"
+  },
+  "works.employee -> employees (inverso: employees.works)": {
+   "fanout_per_target": {
+    "mean": 1.1052549129402982,
+    "parents": 300024
+   },
+   "fk": "works.employee_id"
+  }
+ }
+}

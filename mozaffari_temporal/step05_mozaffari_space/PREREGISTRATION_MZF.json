@@ -1,0 +1,477 @@
+{
+ "H1_criterion": "ratio of means h1(Wi)/MZF(Wi) <= 1.05, or tie by the A/A floor phi; evaluated for h1 (free of winner selection) and for best(H_bench)",
+ "H_Hbench_h1": {
+  "SL_mix_W1": {
+   "H": [
+    "MZFSL_35986e6040"
+   ],
+   "H_bench": [
+    "MZFSL_35986e6040"
+   ],
+   "h1": "MZFSL_35986e6040"
+  },
+  "SL_mix_W2": {
+   "H": [
+    "MZFSL_5deb421c87"
+   ],
+   "H_bench": [
+    "MZFSL_5deb421c87"
+   ],
+   "h1": "MZFSL_5deb421c87"
+  },
+  "SL_mix_W3": {
+   "H": [
+    "MZFSL_5deb421c87"
+   ],
+   "H_bench": [
+    "MZFSL_5deb421c87"
+   ],
+   "h1": "MZFSL_5deb421c87"
+  },
+  "SL_mix_W4": {
+   "H": [
+    "MZFSL_5deb421c87"
+   ],
+   "H_bench": [
+    "MZFSL_5deb421c87"
+   ],
+   "h1": "MZFSL_5deb421c87"
+  },
+  "SL_mix_W5": {
+   "H": [
+    "MZFSL_d0792827c3"
+   ],
+   "H_bench": [
+    "MZFSL_d0792827c3"
+   ],
+   "h1": "MZFSL_d0792827c3"
+  },
+  "SL_unica": {
+   "H": [
+    "MZFSL_5deb421c87"
+   ],
+   "H_bench": [
+    "MZFSL_5deb421c87"
+   ],
+   "h1": "MZFSL_5deb421c87"
+  }
+ },
+ "analyses": {
+  "c6r": "ablation arm only (SF1, arm A), not in H1",
+  "preservation_within_H": "TRIVIAL (|H| = 1 in every variant; GATE 04)",
+  "primary": "(a) h1(Wi) vs MZF(Wi) by the H1 criterion; (b) regret of h1 and MZF(Wi) within H u Omega_MZF(16) u C6-R",
+  "robustness_representative": "SL-unica",
+  "sl_mix_W1_under_updates": "NOT_MAINTAINABLE (never reported as measured)"
+ },
+ "arms": {
+  "A": "sl_scales_tsdb_rf3 cluster (3 nodes, 4.1.12 digest 25f6a4d5..., RF3 NetworkTopologyStrategy dc1:3, LOCAL_QUORUM, swap off)",
+  "B": "same 4.1.1 cluster as R with the arm A configuration (RF3 dc1:3, LOCAL_QUORUM), SF1 only",
+  "R": "new 3-node cluster, Cassandra 4.1.1 (digest recorded at pull), RF1 SimpleStrategy, LOCAL_ONE (their code, G6)"
+ },
+ "budget": {
+  "BUDGET_HOURS": 48,
+  "block_priority": [
+   "A_SF1",
+   "R_SF1",
+   "C6R_SF1",
+   "B_SF1",
+   "ROBUSTNESS_SF1",
+   "A_SF4_H",
+   "A_SF10_H",
+   "A_SF10_V",
+   "A_SF2_H_SF6_H_SF8_H"
+  ],
+  "skip_rule": "SKIPPED_BUDGET / SKIPPED_DISK (85%) by projection from the smoke and finished blocks"
+ },
+ "client": "one Python client for all deployments: cassandra-driver 3.30.1, prepared statements, fetch_size 5000, every page iterated, stateful oracle on every timed answer; referencing joins serial, as in their code; arm R sensitivity AS_PUBLISHED_FIRST_PAGE (simple statements, first page only); their original scripts are not runnable against the generated DDL (keyspace placeholder, hand-edited table names, JSON-text sets) - documented, not executed",
+ "created_utc": "2026-12-01T02:09:19.700680+00:00",
+ "decision_metric": "per-operation mean within the mix: sum over operations of f_m(op) x mean latency of op; tails p50/p95/p99 reported",
+ "design_freeze": "step04 outputs_v2 (EMENDA-B)",
+ "equivalence_sha256": "fd1fe6f8644da8d4e17c467ea9846d828eb9ae27cb8ecf69b502ba7f013ab796",
+ "frozen_v2": {
+  "SL_mix_W1": {
+   "FROZEN.sha256": "bed4f0305aedbd3b1d099456134119271dce70f58546e56f7111ff672a574479",
+   "hbench": [
+    "MZFSL_35986e6040"
+   ]
+  },
+  "SL_mix_W2": {
+   "FROZEN.sha256": "526060718a94188f893f90fdabfaac42c28b8c53ddd3f5f1d57038adaba7d600",
+   "hbench": [
+    "MZFSL_5deb421c87"
+   ]
+  },
+  "SL_mix_W3": {
+   "FROZEN.sha256": "8f86c4f8c8498578d047ec0bd08fdefb25135ad8358e0ed4e21aa900c33905fd",
+   "hbench": [
+    "MZFSL_5deb421c87"
+   ]
+  },
+  "SL_mix_W4": {
+   "FROZEN.sha256": "ac032336040d68c61f230bc50a036db76c032d5bd685c4bc26a6311877c453ce",
+   "hbench": [
+    "MZFSL_5deb421c87"
+   ]
+  },
+  "SL_mix_W5": {
+   "FROZEN.sha256": "d036bc24999d3f4262ffa9cddf55efd65bad9b4dfa17be1799104f0ccf8873bf",
+   "hbench": [
+    "MZFSL_d0792827c3"
+   ]
+  },
+  "SL_unica": {
+   "FROZEN.sha256": "e90f150370752634b2e6502d0546967d8e4065625ac0b016b2d41e424352256f",
+   "hbench": [
+    "MZFSL_5deb421c87"
+   ]
+  }
+ },
+ "invalidation": "Step 7 (stepwise) rules: flush gate (SSTable >= 1, empty memtable), isolation guard (0 compactions), swap 0, no OOM, JVM pause <= 5 s, all nodes UN; any oracle mismatch rejects the execution",
+ "lambda_sha256": "849c47c70f2559acaf12735c6eda34ab93b83542194eb52be5a4f639bcb0dfd2",
+ "measured_set": {
+  "DEN": "DDDD",
+  "MZF": {
+   "W1": "DDDD",
+   "W2": "DDDR",
+   "W3": "DDRR",
+   "W4": "DRRR",
+   "W5": "RRRR"
+  },
+  "REF": "RRRR",
+  "aa_copies": [
+   "MZFSL_35986e6040_AA",
+   "MZFSL_5deb421c87_AA",
+   "MZFSL_d0792827c3_AA",
+   "MZF_DDDD_AA",
+   "MZF_DDDR_AA",
+   "MZF_DDRR_AA",
+   "MZF_DRRR_AA",
+   "MZF_RRRR_AA"
+  ],
+  "access_pattern_equal_pairs": [
+   "MZFSL_35986e6040~DDDD",
+   "MZFSL_5deb421c87~DDRR",
+   "MZFSL_40c81f7198~DDDR",
+   "MZFSL_0042ba907d~DDRD",
+   "MZFSL_9da8d09b4b~DDDD"
+  ],
+  "access_pattern_rule": "per query: single-table read <-> Mozaffari denormalized; read + per-row point lookups <-> Mozaffari referencing",
+  "dedup_by_lambda": "no SchemaLens deployment has the lambda of a Mozaffari configuration (EQUIVALENCE.csv); nothing merged",
+  "h1": {
+   "SL_mix_W1": "MZFSL_35986e6040",
+   "SL_mix_W2": "MZFSL_5deb421c87",
+   "SL_mix_W3": "MZFSL_5deb421c87",
+   "SL_mix_W4": "MZFSL_5deb421c87",
+   "SL_mix_W5": "MZFSL_d0792827c3",
+   "SL_unica": "MZFSL_5deb421c87"
+  },
+  "identical_schema_mixes": [],
+  "mozaffari": {
+   "DDDD": {
+    "cql_sha256": "ae61691f42a426a25cd8cd5eee78f4aee4dfa081fe1446392b9e03483cef48db",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Den",
+     "Q3": "Den",
+     "Q4": "Den"
+    },
+    "roles": [
+     "MZF(W1)",
+     "DEN"
+    ]
+   },
+   "DDDR": {
+    "cql_sha256": "36150ee5d343979c75442151a147fb209b9461cf67980cb0c29c226cd6c000c7",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Den",
+     "Q3": "Den",
+     "Q4": "Ref"
+    },
+    "roles": [
+     "MZF(W2)"
+    ]
+   },
+   "DDRD": {
+    "cql_sha256": "6770f04e66b66a0d160ad22a735d05e793152c4cb3eb12d9e3d900af3dc0f5fd",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Den",
+     "Q3": "Ref",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "DDRR": {
+    "cql_sha256": "dee1770e61ad54ef8f20eea2bf8ee6a6ea7c88e959909b4e5778731dc4591888",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Den",
+     "Q3": "Ref",
+     "Q4": "Ref"
+    },
+    "roles": [
+     "MZF(W3)"
+    ]
+   },
+   "DRDD": {
+    "cql_sha256": "4d37a23feea13fe4a82596045e4f32fb14ccc1c0c18675b46b953ee50ffc0d3c",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Ref",
+     "Q3": "Den",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "DRDR": {
+    "cql_sha256": "491f2b0909fc6dd37d72c7fd934f9de310ae7e48b556e5cc4d499915ebd38054",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Ref",
+     "Q3": "Den",
+     "Q4": "Ref"
+    },
+    "roles": []
+   },
+   "DRRD": {
+    "cql_sha256": "50bcc4362f62b627f62ca97391af84c325fd44540dcf8c90f09f1e2885d02ad4",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Ref",
+     "Q3": "Ref",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "DRRR": {
+    "cql_sha256": "bbefa82d0f02246cc1fa36d30525d895f221e20b86e8b4931a0fca400fde158a",
+    "decisions": {
+     "Q1": "Den",
+     "Q2": "Ref",
+     "Q3": "Ref",
+     "Q4": "Ref"
+    },
+    "roles": [
+     "MZF(W4)"
+    ]
+   },
+   "RDDD": {
+    "cql_sha256": "34687221ab0d2e29c73534c7f964dbf7fd81441572f1fe4a14162999d3b0bf12",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Den",
+     "Q3": "Den",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "RDDR": {
+    "cql_sha256": "952f612c195e362967983d60b55254030a608d911b8f8f9a1f8c8e4165788db9",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Den",
+     "Q3": "Den",
+     "Q4": "Ref"
+    },
+    "roles": []
+   },
+   "RDRD": {
+    "cql_sha256": "39d796725e29acdca3752cf7238e560c02efe149b3e638d251cafceca99ea272",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Den",
+     "Q3": "Ref",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "RDRR": {
+    "cql_sha256": "08d13beda27f39195eeed6ff242e558765d55d0770781ace81d5a69afdd88c10",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Den",
+     "Q3": "Ref",
+     "Q4": "Ref"
+    },
+    "roles": []
+   },
+   "RRDD": {
+    "cql_sha256": "4ae9ae6982e0130f5b103a05550841f3369bcc549ce460befedeaae12637bf12",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Ref",
+     "Q3": "Den",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "RRDR": {
+    "cql_sha256": "6d98e49defa8e7f87f839cdffbcba34526f0e342f5a7ddd3a85cc4377ab39a50",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Ref",
+     "Q3": "Den",
+     "Q4": "Ref"
+    },
+    "roles": []
+   },
+   "RRRD": {
+    "cql_sha256": "96e5e8ac3723a75024f9e9210bda6e60e3b2a3108fb34bd66445acd496a15095",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Ref",
+     "Q3": "Ref",
+     "Q4": "Den"
+    },
+    "roles": []
+   },
+   "RRRR": {
+    "cql_sha256": "62456daa8555485be2992f3701a3efd6943864f21dcd02194505d2e10e9e429b",
+    "decisions": {
+     "Q1": "Ref",
+     "Q2": "Ref",
+     "Q3": "Ref",
+     "Q4": "Ref"
+    },
+    "roles": [
+     "MZF(W5)",
+     "REF"
+    ]
+   }
+  },
+  "schemalens": {
+   "MZFSL_0042ba907d": {
+    "roles": [
+     "C6R_rank3(SL_mix_W2)",
+     "C6R_rank3(SL_unica)"
+    ],
+    "scales": "SF1 only (C6-R ablation, arm A)",
+    "tables": [
+     "A0a49d0",
+     "A1845ed",
+     "A728f59",
+     "Ab34037",
+     "C001",
+     "C003",
+     "C006",
+     "C007",
+     "C008",
+     "C011",
+     "Rc3d703"
+    ]
+   },
+   "MZFSL_35986e6040": {
+    "roles": [
+     "h1(SL_mix_W1)"
+    ],
+    "scales": "all measured scales",
+    "tables": [
+     "A0a49d0",
+     "A1845ed",
+     "A728f59",
+     "Ab34037",
+     "C001",
+     "C003",
+     "C004",
+     "C005",
+     "C006",
+     "C007"
+    ]
+   },
+   "MZFSL_40c81f7198": {
+    "roles": [
+     "C6R_rank2(SL_mix_W2)",
+     "C6R_rank2(SL_unica)"
+    ],
+    "scales": "SF1 only (C6-R ablation, arm A)",
+    "tables": [
+     "A0a49d0",
+     "A1845ed",
+     "A728f59",
+     "Ab34037",
+     "C001",
+     "C003",
+     "C004",
+     "C007",
+     "C010",
+     "C011",
+     "R55e902"
+    ]
+   },
+   "MZFSL_5deb421c87": {
+    "roles": [
+     "h1(SL_mix_W2)",
+     "h1(SL_mix_W3)",
+     "h1(SL_mix_W4)",
+     "h1(SL_unica)"
+    ],
+    "scales": "all measured scales",
+    "tables": [
+     "A0a49d0",
+     "A1845ed",
+     "A728f59",
+     "Ab34037",
+     "C001",
+     "C003",
+     "C006",
+     "C007",
+     "C010",
+     "C011"
+    ]
+   },
+   "MZFSL_9da8d09b4b": {
+    "roles": [
+     "C6R_rank4(SL_mix_W2)",
+     "C6R_rank4(SL_unica)"
+    ],
+    "scales": "SF1 only (C6-R ablation, arm A)",
+    "tables": [
+     "A0a49d0",
+     "A1845ed",
+     "A728f59",
+     "Ab34037",
+     "C001",
+     "C003",
+     "C004",
+     "C007",
+     "C008",
+     "C011",
+     "R55e902",
+     "Rc3d703"
+    ]
+   },
+   "MZFSL_d0792827c3": {
+    "roles": [
+     "h1(SL_mix_W5)"
+    ],
+    "scales": "all measured scales",
+    "tables": [
+     "A0a49d0",
+     "A1845ed",
+     "A728f59",
+     "Ab34037",
+     "C006",
+     "C011"
+    ]
+   }
+  }
+ },
+ "measured_set_rule": "defined in Step 05: union, deduplicated by canonical layout, of the 16 Mozaffari configurations, H (all, if |H| <= 30; else H_bench + a declared stratified random sample) and A/A copies of h1(Wi) and MZF(Wi); appended as an addendum with a hash chain",
+ "measured_set_sha256": "7ec49b94d0862c566222ae96c245dacb0e80dd3fc97e62a12c28ddbdb2f4f752",
+ "mozaffari_space_sha256": "756440e4b0a64643bd398fcc5b360ccf33e0101cee04fd1275f70d4f6160c0cc",
+ "protocols": {
+  "mozaffari": "100-operation sequences of W1-W5 (Step 02, seed 20261130), 10 runs, total seconds including client time, per-operation times, serial throughput",
+  "schemalens_arm_A": "5 repetitions, cold restart before each, counterbalanced and interleaved deployment order, flush gate, isolation guard, per repetition: 1 warm-up round, then 3 measured rounds over the fixed instance pools (Step 02) - Q1/Q2/U2 all departments, Q3/Q4/U1 30 instances; REDUCED_ROUNDS: 5 repetitions x 3 executions per operation if a smoke execution exceeds 10 s"
+ },
+ "reduced_rounds": "a variant whose single execution exceeds 10 s in the smoke run uses the declared reduced plan (5 repetitions x 3 executions) and is labelled REDUCED_ROUNDS",
+ "seed": 20261130,
+ "state_reset": "U1/U2 effects are undone after each run by their exact inverse (set removal / previous dept_name in every copy), outside the timer; the stateful oracle verifies the restored state",
+ "statistics": "paired bootstrap B=2000 stratified by operation x repetition; t interval on log rho over 5 repetitions (t_0.975;4 = 2.776); favourable repetitions; A/A floor; hierarchical sensitivity",
+ "status": "PREREGISTERED_BEFORE_ANY_MEASUREMENT",
+ "timeouts": "900 s per operation; a timeout is a censored observation (>= limit), never a measured value",
+ "variants": {
+  "primary": "SL-mix (one selection per mix W1-W5, frequencies of that mix)",
+  "secondary": "SL-unica (mean of W1-W5 frequencies)"
+ }
+}

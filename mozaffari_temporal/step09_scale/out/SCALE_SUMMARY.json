@@ -1,0 +1,600 @@
+{
+ "blocks": [
+  "A_SF2_H",
+  "A_SF4_H"
+ ],
+ "invalidated_attempts": [
+  {
+   "abort_reasons": [
+    "sl_scales_tsdb_rf3_n1 view: not all nodes UN",
+    "sl_scales_tsdb_rf3_n2 view: not all nodes UN",
+    "sl_scales_tsdb_rf3_n3 GC max pause 53776 ms > 5000 ms"
+   ],
+   "attempt": "rep1_attempt1",
+   "block": "A_SF4_H",
+   "gc_node": "sl_scales_tsdb_rf3_n3",
+   "gc_pause_ms": 53776.0,
+   "heap_used_mb": 1250.81,
+   "same_op_in_valid_attempts": {
+    "max_s": 3.02,
+    "n": 600
+   },
+   "stalled_op": {
+    "deployment": "MZF_RRDR",
+    "ok": true,
+    "op": "Q4",
+    "params": {
+     "emp_no": 37992
+    },
+    "phase": "warmup",
+    "rows": 4,
+    "s": 56.1
+   }
+  },
+  {
+   "abort_reasons": [
+    "sl_scales_tsdb_rf3_n1 view: not all nodes UN",
+    "sl_scales_tsdb_rf3_n2 view: not all nodes UN",
+    "sl_scales_tsdb_rf3_n3 GC max pause 52939 ms > 5000 ms"
+   ],
+   "attempt": "rep2_attempt1",
+   "block": "A_SF4_H",
+   "gc_node": "sl_scales_tsdb_rf3_n3",
+   "gc_pause_ms": 52939.0,
+   "heap_used_mb": 1231.13,
+   "same_op_in_valid_attempts": {
+    "max_s": 3.02,
+    "n": 600
+   },
+   "stalled_op": {
+    "deployment": "MZF_RRDR",
+    "ok": true,
+    "op": "Q4",
+    "params": {
+     "emp_no": 40308
+    },
+    "phase": "warmup",
+    "rows": 4,
+    "s": 55.41
+   }
+  }
+ ],
+ "mozaffari_choices": [
+  {
+   "MZF_config": "DDDD",
+   "TI_Works": "1",
+   "denormalized_directions": "4",
+   "mix": "W1",
+   "scale": "SF1",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDDD",
+   "TI_Works": "1",
+   "denormalized_directions": "4",
+   "mix": "W1",
+   "scale": "SF1",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDDR",
+   "TI_Works": "1",
+   "denormalized_directions": "3",
+   "mix": "W2",
+   "scale": "SF1",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDDR",
+   "TI_Works": "1",
+   "denormalized_directions": "3",
+   "mix": "W2",
+   "scale": "SF1",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDRR",
+   "TI_Works": "1",
+   "denormalized_directions": "2",
+   "mix": "W3",
+   "scale": "SF1",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDRR",
+   "TI_Works": "1",
+   "denormalized_directions": "2",
+   "mix": "W3",
+   "scale": "SF1",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DRRR",
+   "TI_Works": "1",
+   "denormalized_directions": "1",
+   "mix": "W4",
+   "scale": "SF1",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DRRR",
+   "TI_Works": "1",
+   "denormalized_directions": "1",
+   "mix": "W4",
+   "scale": "SF1",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "RRRR",
+   "TI_Works": "1",
+   "denormalized_directions": "0",
+   "mix": "W5",
+   "scale": "SF1",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "RRRR",
+   "TI_Works": "1",
+   "denormalized_directions": "0",
+   "mix": "W5",
+   "scale": "SF1",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDDD",
+   "TI_Works": "2",
+   "denormalized_directions": "4",
+   "mix": "W1",
+   "scale": "SF2_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDDD",
+   "TI_Works": "2",
+   "denormalized_directions": "4",
+   "mix": "W1",
+   "scale": "SF2_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDDR",
+   "TI_Works": "2",
+   "denormalized_directions": "3",
+   "mix": "W2",
+   "scale": "SF2_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDDR",
+   "TI_Works": "2",
+   "denormalized_directions": "3",
+   "mix": "W2",
+   "scale": "SF2_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDRR",
+   "TI_Works": "2",
+   "denormalized_directions": "2",
+   "mix": "W3",
+   "scale": "SF2_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDRR",
+   "TI_Works": "2",
+   "denormalized_directions": "2",
+   "mix": "W3",
+   "scale": "SF2_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DRRR",
+   "TI_Works": "2",
+   "denormalized_directions": "1",
+   "mix": "W4",
+   "scale": "SF2_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DRRR",
+   "TI_Works": "2",
+   "denormalized_directions": "1",
+   "mix": "W4",
+   "scale": "SF2_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "RRRR",
+   "TI_Works": "2",
+   "denormalized_directions": "0",
+   "mix": "W5",
+   "scale": "SF2_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "RRRR",
+   "TI_Works": "2",
+   "denormalized_directions": "0",
+   "mix": "W5",
+   "scale": "SF2_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDDD",
+   "TI_Works": "4",
+   "denormalized_directions": "4",
+   "mix": "W1",
+   "scale": "SF4_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDDD",
+   "TI_Works": "4",
+   "denormalized_directions": "4",
+   "mix": "W1",
+   "scale": "SF4_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDDR",
+   "TI_Works": "4",
+   "denormalized_directions": "3",
+   "mix": "W2",
+   "scale": "SF4_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDDR",
+   "TI_Works": "4",
+   "denormalized_directions": "3",
+   "mix": "W2",
+   "scale": "SF4_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DDRR",
+   "TI_Works": "4",
+   "denormalized_directions": "2",
+   "mix": "W3",
+   "scale": "SF4_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DDRR",
+   "TI_Works": "4",
+   "denormalized_directions": "2",
+   "mix": "W3",
+   "scale": "SF4_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "DRRR",
+   "TI_Works": "4",
+   "denormalized_directions": "1",
+   "mix": "W4",
+   "scale": "SF4_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "DRRR",
+   "TI_Works": "4",
+   "denormalized_directions": "1",
+   "mix": "W4",
+   "scale": "SF4_H",
+   "tuml": "intermittent"
+  },
+  {
+   "MZF_config": "RRRR",
+   "TI_Works": "4",
+   "denormalized_directions": "0",
+   "mix": "W5",
+   "scale": "SF4_H",
+   "tuml": "published (durable/single)"
+  },
+  {
+   "MZF_config": "RRRR",
+   "TI_Works": "4",
+   "denormalized_directions": "0",
+   "mix": "W5",
+   "scale": "SF4_H",
+   "tuml": "intermittent"
+  }
+ ],
+ "schemalens_choices": {
+  "SF1": {
+   "SL_mix_W1": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 24,
+     "salaries": 2844047,
+     "titles": 443308,
+     "works": 331603
+    },
+    "frozen_sf1_h1": "MZFSL_35986e6040",
+    "h1": "MZFSL_35986e6040",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_35986e6040"
+    ]
+   },
+   "SL_mix_W2": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 24,
+     "salaries": 2844047,
+     "titles": 443308,
+     "works": 331603
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W3": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 24,
+     "salaries": 2844047,
+     "titles": 443308,
+     "works": 331603
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W4": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 24,
+     "salaries": 2844047,
+     "titles": 443308,
+     "works": 331603
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W5": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 24,
+     "salaries": 2844047,
+     "titles": 443308,
+     "works": 331603
+    },
+    "frozen_sf1_h1": "MZFSL_d0792827c3",
+    "h1": "MZFSL_d0792827c3",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_d0792827c3"
+    ]
+   },
+   "SL_unica": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 24,
+     "salaries": 2844047,
+     "titles": 443308,
+     "works": 331603
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   }
+  },
+  "SF2_H": {
+   "SL_mix_W1": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 48,
+     "salaries": 5688094,
+     "titles": 886616,
+     "works": 663206
+    },
+    "frozen_sf1_h1": "MZFSL_35986e6040",
+    "h1": "MZFSL_35986e6040",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_35986e6040"
+    ]
+   },
+   "SL_mix_W2": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 48,
+     "salaries": 5688094,
+     "titles": 886616,
+     "works": 663206
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W3": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 48,
+     "salaries": 5688094,
+     "titles": 886616,
+     "works": 663206
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W4": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 48,
+     "salaries": 5688094,
+     "titles": 886616,
+     "works": 663206
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W5": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 48,
+     "salaries": 5688094,
+     "titles": 886616,
+     "works": 663206
+    },
+    "frozen_sf1_h1": "MZFSL_d0792827c3",
+    "h1": "MZFSL_d0792827c3",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_d0792827c3"
+    ]
+   },
+   "SL_unica": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 48,
+     "salaries": 5688094,
+     "titles": 886616,
+     "works": 663206
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   }
+  },
+  "SF4_H": {
+   "SL_mix_W1": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 96,
+     "salaries": 11376188,
+     "titles": 1773232,
+     "works": 1326412
+    },
+    "frozen_sf1_h1": "MZFSL_35986e6040",
+    "h1": "MZFSL_35986e6040",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_35986e6040"
+    ]
+   },
+   "SL_mix_W2": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 96,
+     "salaries": 11376188,
+     "titles": 1773232,
+     "works": 1326412
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W3": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 96,
+     "salaries": 11376188,
+     "titles": 1773232,
+     "works": 1326412
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W4": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 96,
+     "salaries": 11376188,
+     "titles": 1773232,
+     "works": 1326412
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   },
+   "SL_mix_W5": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 96,
+     "salaries": 11376188,
+     "titles": 1773232,
+     "works": 1326412
+    },
+    "frozen_sf1_h1": "MZFSL_d0792827c3",
+    "h1": "MZFSL_d0792827c3",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_d0792827c3"
+    ]
+   },
+   "SL_unica": {
+    "entity_counts": {
+     "departments": 9,
+     "employees": 300024,
+     "manages": 96,
+     "salaries": 11376188,
+     "titles": 1773232,
+     "works": 1326412
+    },
+    "frozen_sf1_h1": "MZFSL_5deb421c87",
+    "h1": "MZFSL_5deb421c87",
+    "h1_changes_vs_frozen": false,
+    "hbench": [
+     "MZFSL_5deb421c87"
+    ]
+   }
+  }
+ }
+}

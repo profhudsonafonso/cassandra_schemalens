@@ -1,0 +1,70 @@
+{
+ "operations": {
+  "Q1": {
+   "kind": "read",
+   "path": "employees.works.department",
+   "anchor": "department.dept_no",
+   "returns": [
+    "employees.first_name",
+    "employees.last_name",
+    "works.from_date",
+    "works.to_date"
+   ],
+   "answer": "multiset"
+  },
+  "Q2": {
+   "kind": "read",
+   "path": "employees.manages.department",
+   "anchor": "department.dept_no",
+   "returns": [
+    "employees.first_name",
+    "employees.last_name",
+    "manages.from_date",
+    "manages.to_date"
+   ],
+   "answer": "multiset"
+  },
+  "Q3": {
+   "kind": "read",
+   "path": "departments.manages.employee",
+   "anchor": "employee.emp_no",
+   "returns": [
+    "departments.dept_name",
+    "manages.from_date",
+    "manages.to_date"
+   ],
+   "answer": "multiset"
+  },
+  "Q4": {
+   "kind": "read",
+   "path": "departments.works.employee",
+   "anchor": "employee.emp_no",
+   "returns": [
+    "departments.dept_name",
+    "works.from_date",
+    "works.to_date"
+   ],
+   "answer": "multiset"
+  },
+  "U1": {
+   "kind": "update",
+   "class": "Employees",
+   "path": "salaries.employee",
+   "effect": "add (salary, from_date, to_date) to Employees.salaries (set semantics)",
+   "propagation": "every stored copy of the employee payload must receive the new instance"
+  },
+  "U2": {
+   "kind": "update",
+   "class": "Departments",
+   "path": "departments",
+   "effect": "set dept_name",
+   "propagation": "every stored copy of dept_name"
+  }
+ },
+ "nose_files": [
+  "nose/employees_model.rb",
+  "nose/employees_workload.rb"
+ ],
+ "interval_convention": "half-open [from_date, to_date); sentinel 9999-01-01 = current",
+ "evidence": "step00_contract/MZF_CONTRACT.json operations.*; appendix-query-scenarios.pdf \u00a7A"
+}

@@ -1,0 +1,40 @@
+--------------------------------------------------
+Cassnadra Tables: 
+--------------------------------------------------
+Employees : {'partKey': ['emp_no: String'], 'CKey': [], 'NonKeyCols': {'gender: String', 'titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>', 'salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>', 'Works_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>', 'first_name: String', 'last_name: String', 'Manages_dept_no: set<frozen <{dept_no:  String, Departments_StartTime: Date, Departments_EndTime: Date}>>', 'birth_date: Date', 'Employees_TimePoint:Date'}}
+
+Departments : {'partKey': ['dept_no: String'], 'CKey': [], 'NonKeyCols': {'dept_name: String', 'Manages_emp_no: set<frozen <{emp_no:  String, Employees_StartTime: Date, Employees_EndTime: Date}>>'}}
+
+Employees_Works_Departments : {'partKey': ['dept_no: String'], 'CKey': ['emp_no: String'], 'NonKeyCols': ['Works_StartTime: Date', 'Works_EndTime: Date', 'Employees_TimePoint:Date', 'titles: set<frozen <{titles: String, titles_StartTime: Date, titles_EndTime: Date}>>', 'salaries: set<frozen <{salaries: integer, salaries_StartTime: Date, salaries_EndTime: Date}>>', 'first_name: String', 'last_name: String', 'birth_date: Date', 'gender: String']}
+
+--------------------------------------------------
+CQL code for generating tables:
+--------------------------------------------------
+CREATE TYPE IF NOT EXISTS titles (
+  titles TEXT,
+  titles_StartTime DATE,
+  titles_EndTime DATE
+);
+CREATE TYPE IF NOT EXISTS salaries (
+  salaries INT,
+  salaries_StartTime DATE,
+  salaries_EndTime DATE
+);
+CREATE TYPE IF NOT EXISTS Works_dept_no (
+  dept_no TEXT,
+  Departments_StartTime DATE,
+  Departments_EndTime DATE
+);
+CREATE TYPE IF NOT EXISTS Manages_dept_no (
+  dept_no TEXT,
+  Departments_StartTime DATE,
+  Departments_EndTime DATE
+);
+CREATE TABLE IF NOT EXISTS Employees (emp_no TEXT, gender TEXT, titles set<frozen<titles>>, salaries set<frozen<salaries>>, Works_dept_no set<frozen<Works_dept_no>>, first_name TEXT, last_name TEXT, Manages_dept_no set<frozen<Manages_dept_no>>, birth_date DATE, Employees_TimePoint DATE, PRIMARY KEY (emp_no));
+CREATE TYPE IF NOT EXISTS Manages_emp_no (
+  emp_no TEXT,
+  Employees_StartTime DATE,
+  Employees_EndTime DATE
+);
+CREATE TABLE IF NOT EXISTS Departments (dept_no TEXT, dept_name TEXT, Manages_emp_no set<frozen<Manages_emp_no>>, PRIMARY KEY (dept_no));
+CREATE TABLE IF NOT EXISTS Employees_Works_Departments (dept_no TEXT, emp_no TEXT, Works_StartTime DATE, Works_EndTime DATE, Employees_TimePoint DATE, titles set<frozen<titles>>, salaries set<frozen<salaries>>, first_name TEXT, last_name TEXT, birth_date DATE, gender TEXT, PRIMARY KEY (dept_no, emp_no));
