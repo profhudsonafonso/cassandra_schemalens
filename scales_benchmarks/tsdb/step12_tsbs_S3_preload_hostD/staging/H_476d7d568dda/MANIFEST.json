@@ -1,0 +1,108 @@
+{
+ "cohort_scope": "natural+aligned",
+ "created_utc": "2026-12-06T15:16:47+00:00",
+ "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D15;D16;D17",
+ "import_hint": "per node i: extract node_i tar to a dir visible in container i, create the identical schema (bundle ddl/<label>.cql), then `nodetool import <ks> <table> <dir>/<table_dir>` for each table; validate with preload12.py validate --machine C <label>",
+ "keyspace": "v1tsbs_e12b3a_h_476d7d568dda",
+ "label": "H_476d7d568dda",
+ "load_validation": {
+  "digest_per_table": {
+   "ts0_cpu_metric_raw": "b69297d5acf0a089bcf027cdec47c1f8d49afbfc872f958fd9f89c7b70ead413",
+   "ts2_cpu_wide_1d": "db702a7429857502b7eefc4baf5691679184a244215ac766ad12f4e4faf22ee0",
+   "ts5_cpu_global_max_minute": "c044904dcef3025cd0f7bc704e89208f68b9707f4e65b80070256094f2bf8b4f",
+   "ts5_cpu_max_by_host_hour": "87f60353dd234d5a16eaad3f2665fd2184126a4f9626028c3a57b2e30485995"
+  },
+  "load_seconds": 1841.32,
+  "loader_digest_equals_step6": "PASS",
+  "status": "LOADED_VALIDATED",
+  "validation_step6_reference": "PASS",
+  "writes": 109440216,
+  "writes_per_table": {
+   "ts0_cpu_metric_raw": 86400000,
+   "ts2_cpu_wide_1d": 8640000,
+   "ts5_cpu_global_max_minute": 216,
+   "ts5_cpu_max_by_host_hour": 14400000
+  }
+ },
+ "loader_machine": "D",
+ "machine_id": "D",
+ "nodes": {
+  "node1": {
+   "container": "sl_scales_tsdb_rf3_n1",
+   "tables": {
+    "ts0_cpu_metric_raw-72eb9e90f18311f196e6f194acba40ed": {
+     "files": 42,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts2_cpu_wide_1d-73780010f18311f1909099c9ea0e4989": {
+     "files": 42,
+     "table": "ts2_cpu_wide_1d"
+    },
+    "ts5_cpu_global_max_minute-7497ef00f18311f1b914094c2664fa45": {
+     "files": 10,
+     "table": "ts5_cpu_global_max_minute"
+    },
+    "ts5_cpu_max_by_host_hour-753c1e40f18311f196e6f194acba40ed": {
+     "files": 50,
+     "table": "ts5_cpu_max_by_host_hour"
+    }
+   },
+   "tar": "H_476d7d568dda_node1.tar",
+   "tar_bytes": 1541765120,
+   "tar_sha256": "25785a13f44c55adebce9731bbe9b6a72b8185f8d19e879d8ba20d024130bd39"
+  },
+  "node2": {
+   "container": "sl_scales_tsdb_rf3_n2",
+   "tables": {
+    "ts0_cpu_metric_raw-72eb9e90f18311f196e6f194acba40ed": {
+     "files": 34,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts2_cpu_wide_1d-73780010f18311f1909099c9ea0e4989": {
+     "files": 34,
+     "table": "ts2_cpu_wide_1d"
+    },
+    "ts5_cpu_global_max_minute-7497ef00f18311f1b914094c2664fa45": {
+     "files": 10,
+     "table": "ts5_cpu_global_max_minute"
+    },
+    "ts5_cpu_max_by_host_hour-753c1e40f18311f196e6f194acba40ed": {
+     "files": 50,
+     "table": "ts5_cpu_max_by_host_hour"
+    }
+   },
+   "tar": "H_476d7d568dda_node2.tar",
+   "tar_bytes": 1541959680,
+   "tar_sha256": "d67bd8c06b1f48f9f177b49ebad961d4d645e7e4ce973fb8a1cf0b4c37333e11"
+  },
+  "node3": {
+   "container": "sl_scales_tsdb_rf3_n3",
+   "tables": {
+    "ts0_cpu_metric_raw-72eb9e90f18311f196e6f194acba40ed": {
+     "files": 18,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts2_cpu_wide_1d-73780010f18311f1909099c9ea0e4989": {
+     "files": 34,
+     "table": "ts2_cpu_wide_1d"
+    },
+    "ts5_cpu_global_max_minute-7497ef00f18311f1b914094c2664fa45": {
+     "files": 10,
+     "table": "ts5_cpu_global_max_minute"
+    },
+    "ts5_cpu_max_by_host_hour-753c1e40f18311f196e6f194acba40ed": {
+     "files": 34,
+     "table": "ts5_cpu_max_by_host_hour"
+    }
+   },
+   "tar": "H_476d7d568dda_node3.tar",
+   "tar_bytes": 1542502400,
+   "tar_sha256": "d470cd0b81c1647c1a917a11c6a71e9ce54dbbb2df6474bea798dc9e96a42fa7"
+  }
+ },
+ "protocol_version": "TSBS-DL-1.1",
+ "snapshot_tag": "step12_preload_H_476d7d568dda",
+ "source_campaign": "step12",
+ "tar_layout": "<table_dir>/<sstable files> (contents of <ks>/<table_dir>/snapshots/<tag>/)",
+ "variant": "H_476d7d568dda"
+}

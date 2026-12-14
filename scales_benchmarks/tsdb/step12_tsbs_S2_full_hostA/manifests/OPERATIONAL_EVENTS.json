@@ -1,0 +1,22 @@
+[
+ {
+  "utc": "2026-12-06T09:44:24-0300",
+  "event": "STALE_ABORT_FLAG_FROM_SMOKE",
+  "detail": "manifests/ABORT.flag written 09:39:32 by the monitor during the SMOKE run (residual container swap 1.0-1.3 GB left by the 18-variant load phase, seen before the smoke cold restart; swap.current = 0 on all nodes from 09:39:51 after restart). First S2_full launch (~09:43) aborted at start on this stale flag, before any window or timed query. Flag archived as smoke/ABORT.flag.from_smoke_0939; aborted run dir archived as runs_aborted/S2_full_attempt0_stale_flag; swap.max=0 and swap.current=0 verified on n1-n3; preflight PASSED 09:42. Every repetition starts with a cold restart (frozen run10). No measurement affected."
+ },
+ {
+  "utc": "2026-12-07T12:16:36-0300",
+  "event": "POWER_OUTAGE_HOST_A",
+  "detail": "Machine A lost power at 2026-12-06 23:25:25 -03 (journalctl boot -1 end; last spill write 23:25:08) and came back at 2026-12-07 11:05:16 -03. S2_full rep 1 attempt 1 was inside its window after timed round 9 of 12 was recorded (RUN.json progress round 9; ~1.37 h per round, as projected); no raw rows of that window had been written (raw rows are appended only after the post-window check). Cassandra n1-n3 exited 255 (unclean). Recovery: docker start n1-n3, 3 nodes UN, preflight PASSED again (manifests/PREFLIGHT_S2.json; earlier one kept as PREFLIGHT_S2_20261206.json), swap.max=0/swap.current=0. Campaign resumed with the frozen run10 resume path: attempt 1 marked INTERRUPTED in RUN.json/INTERRUPTIONS.json and discarded; rep 1 repeated as attempt 2 from a cold restart. Keyspaces not re-scanned: data are read-only since load and flushed (flush gate each window), and D8 checks every response against the oracle, so any data damage would surface as incorrect responses (P2)."
+ },
+ {
+  "utc": "2026-12-09T09:46:29-0300",
+  "event": "D18_DECLARED",
+  "detail": "rep 1 attempts 2 and 3 discarded by the frozen compaction guard (infrastructure passed, 7680/7680 correct, 0 measured-keyspace compaction rows). User chose D18 on 2026-12-09. Freeze PROTOCOL_TSBS_DL_1_1a_FREEZE.json (sha 293d2c9d...fa63); code guard12.py, run12a.py, freeze12a.py. Attempt 4 (frozen guard) left to finish; switch_d18.sh relaunches the campaign under 1.1a as soon as attempt 4 leaves RUNNING (if it is VALID, the window that has just started is interrupted with SIGINT and repeated). panel12.py process pattern widened to run12a?.py."
+ },
+ {
+  "utc": "2026-12-09T15:06:27-0300",
+  "event": "POWER_OUTAGE_HOST_A_2",
+  "detail": "Machine A lost power at 2026-12-09 13:40:40 -03 (journalctl boot -1 end; last spill write 13:40:36) and came back at 14:02:20. Rep 1 attempt 4 (frozen guard) was in timed round 10 (progress round 9) and never finished; switch_d18.sh died with the machine. Recovery: docker start n1-n3 (3 UN), preflight PASSED (earlier one kept as PREFLIGHT_S2_20261207.json), swap 0. Campaign relaunched directly under PROTOCOL_TSBS_DL_1_1a_FREEZE.json (D18, decided by the user before this window): attempt 4 marked INTERRUPTED by the frozen resume path; rep 1 continues as attempt 5 under D18."
+ }
+]

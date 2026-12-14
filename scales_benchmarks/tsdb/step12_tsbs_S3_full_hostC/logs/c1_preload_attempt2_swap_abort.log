@@ -1,0 +1,22 @@
+2026-12-06T12:56:55+00:00 drop partial keyspace before reload (own Step 12 keyspace, D7) v1tsbs_e12b3a_h_0a0a84ccc292
+Traceback (most recent call last):
+  File "/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/c1_preload_C.py", line 409, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/c1_preload_C.py", line 383, in main
+    do_load(l, times, why='resume own claim'); did = True; break
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/c1_preload_C.py", line 286, in do_load
+    ld = LD.load_deployment('tsbs', byl[label], 'S3', ks, K.LOGS, flag=str(ABORT))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py", line 400, in load_deployment
+    raise RuntimeError('worker failed: ' + bad[0]['error'] + '\n' + bad[0].get('traceback', '')[-2000:])
+RuntimeError: worker failed: SafetyAbort('monitor abort: {"utc": 1796562253.8508947, "reasons": ["sl_scales_tsdb_rf3_n1 swap.current 2834432 > 0 (BLOCKED_SWAP_REMEDIATION)"]}')
+Traceback (most recent call last):
+  File "/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/loader6.py", line 336, in worker
+    C.check_abort_flag(flag)                      # monitor abort: stop between units
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step06_storage_calibration/common6.py", line 99, in check_abort_flag
+    raise SafetyAbort('monitor abort: ' + Path(flag).read_text())
+common6.SafetyAbort: monitor abort: {"utc": 1796562253.8508947, "reasons": ["sl_scales_tsdb_rf3_n1 swap.current 2834432 > 0 (BLOCKED_SWAP_REMEDIATION)"]}
+

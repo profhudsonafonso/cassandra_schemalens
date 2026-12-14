@@ -1,0 +1,198 @@
+{
+ "cohorts": [
+  "natural",
+  "aligned"
+ ],
+ "created_utc": "2026-12-06T12:44:24+00:00",
+ "deadline_s": 60.0,
+ "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D14",
+ "machine_id": "A",
+ "protocol_freeze": {
+  "path": "scales_benchmarks/tsdb/step12_tsbs_S2_full_hostA/PROTOCOL_TSBS_DL_1_1a_FREEZE.json",
+  "sha256": "293d2c9dfa1d332ff6f8ac578f3b72f16ab3b6b71420381a6ab0b61a93c0fa63"
+ },
+ "protocol_freeze_history": [
+  {
+   "freeze": {
+    "path": "scales_benchmarks/tsdb/step12_tsbs_S2_full_hostA/PROTOCOL_TSBS_DL_1_1_FREEZE.json",
+    "sha256": "303541327f97bf4eba9cbcda3f1cca30c15b22d2dd0c05a1f8336a00ebe80575"
+   },
+   "guard": "frozen Step 7 guard",
+   "until_utc": "2026-12-09T18:06:27+00:00"
+  },
+  {
+   "freeze": {
+    "path": "scales_benchmarks/tsdb/step12_tsbs_S2_full_hostA/PROTOCOL_TSBS_DL_1_1a_FREEZE.json",
+    "sha256": "293d2c9dfa1d332ff6f8ac578f3b72f16ab3b6b71420381a6ab0b61a93c0fa63"
+   },
+   "from_utc": "2026-12-09T18:06:27+00:00",
+   "guard": "D18 (guard12.py)"
+  }
+ ],
+ "protocol_version": "TSBS-DL-1.1",
+ "repetitions": {
+  "1": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "progress": {
+      "of": 12,
+      "round": 9,
+      "rows": 6400
+     },
+     "started_utc": "2026-12-06T12:44:26+00:00",
+     "status": "INTERRUPTED",
+     "timers_s": {
+      "cold_restart": 108.6,
+      "flush_gate": 4.1,
+      "prepare": 19.8,
+      "warmup": 4761.2
+     }
+    },
+    {
+     "attempt": 2,
+     "finished_utc": "2026-12-08T08:55:43+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": false,
+      "samples": 12603,
+      "window_seconds": 63022.9
+     },
+     "progress": {
+      "of": 12,
+      "round": 12,
+      "rows": 8320
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S2_full_hostA/runs/S2_full/responses/rep1_attempt2.pkl.gz",
+      "sha256": "152dd5a3f346b0ba0698d435f88a2f2730734192fe363c0942903a8f00ebfb52"
+     },
+     "started_utc": "2026-12-07T15:16:38+00:00",
+     "status": "DISCARDED_GUARD",
+     "status_counts": {
+      "completed_correct": 7680,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 0
+     },
+     "timers_s": {
+      "cold_restart": 110.3,
+      "drain_total": 0.0,
+      "flush_gate": 4.0,
+      "oracle_check": 385.4,
+      "prepare": 19.4,
+      "timed_rounds": 58192.8,
+      "warmup": 4829.6,
+      "window": 63023.0
+     }
+    },
+    {
+     "attempt": 3,
+     "finished_utc": "2026-12-09T02:31:06+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": false,
+      "samples": 12561,
+      "window_seconds": 62804.4
+     },
+     "progress": {
+      "of": 12,
+      "round": 12,
+      "rows": 8320
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S2_full_hostA/runs/S2_full/responses/rep1_attempt3.pkl.gz",
+      "sha256": "fc9ff6ab1c66b0c72f7a3c5936cc739d77d9c7e3e319cffe1efd56aeffa4bfd9"
+     },
+     "started_utc": "2026-12-08T08:55:44+00:00",
+     "status": "DISCARDED_GUARD",
+     "status_counts": {
+      "completed_correct": 7680,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 0
+     },
+     "timers_s": {
+      "cold_restart": 106.5,
+      "drain_total": 0.0,
+      "flush_gate": 4.2,
+      "oracle_check": 383.6,
+      "prepare": 19.8,
+      "timed_rounds": 58149.0,
+      "warmup": 4655.1,
+      "window": 62804.6
+     }
+    },
+    {
+     "attempt": 4,
+     "progress": {
+      "of": 12,
+      "round": 9,
+      "rows": 6400
+     },
+     "started_utc": "2026-12-09T02:31:06+00:00",
+     "status": "INTERRUPTED",
+     "timers_s": {
+      "cold_restart": 107.7,
+      "flush_gate": 4.1,
+      "prepare": 18.0,
+      "warmup": 4838.9
+     }
+    },
+    {
+     "attempt": 5,
+     "progress": {
+      "of": 12,
+      "round": 2,
+      "rows": 1920
+     },
+     "started_utc": "2026-12-09T18:06:29+00:00",
+     "status": "RUNNING",
+     "timers_s": {
+      "cold_restart": 107.0,
+      "flush_gate": 4.2,
+      "prepare": 19.5,
+      "warmup": 4780.9
+     }
+    }
+   ],
+   "status": "RUNNING"
+  }
+ },
+ "reps": 5,
+ "rounds": 12,
+ "run": "S2_full",
+ "scale": "S2",
+ "seed_base": 20261212,
+ "status": "RUNNING",
+ "tag": "e12a02",
+ "warmup_rounds": 1
+}

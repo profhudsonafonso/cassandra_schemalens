@@ -1,0 +1,78 @@
+{
+  "dropped_after": true,
+  "ok": true,
+  "record": {
+    "alias": "Raw",
+    "attempts": [
+      {
+        "finished_utc": "2026-12-06T12:54:32+00:00",
+        "import_seconds": 12.2,
+        "loader_machine": "B|D",
+        "nodes": {
+          "sl_scales_tsdb_rf3_n1": {
+            "tables": {
+              "ts0_cpu_metric_raw": {
+                "dirs": 1,
+                "seconds": 1.0,
+                "sstables": 9
+              }
+            },
+            "tar": "H_4c07db3d50ba_hostC_n1.tar"
+          },
+          "sl_scales_tsdb_rf3_n2": {
+            "tables": {
+              "ts0_cpu_metric_raw": {
+                "dirs": 1,
+                "seconds": 0.9,
+                "sstables": 9
+              }
+            },
+            "tar": "H_4c07db3d50ba_hostC_n2.tar"
+          },
+          "sl_scales_tsdb_rf3_n3": {
+            "tables": {
+              "ts0_cpu_metric_raw": {
+                "dirs": 1,
+                "seconds": 2.1,
+                "sstables": 9
+              }
+            },
+            "tar": "H_4c07db3d50ba_hostC_n3.tar"
+          }
+        },
+        "sha256_verified": {
+          "H_4c07db3d50ba_hostC_n1.tar": "a3638cc9393c633e64d6eb8128555d85fde92902855c8873a45832fe529cbb1c",
+          "H_4c07db3d50ba_hostC_n2.tar": "a9754b6949d41995b832f842695b8961108de898089f78bb3d5835ecc0f1ba60",
+          "H_4c07db3d50ba_hostC_n3.tar": "a7a0fcc77155f53e600b7f5f86b6497d5a51782fc9fa3762dffcf1096720a78b"
+        },
+        "started_utc": "2026-12-06T12:53:01+00:00",
+        "status": "IMPORTED_VALIDATED",
+        "tables": [
+          "ts0_cpu_metric_raw"
+        ],
+        "validation": {
+          "keyspace": "v1tsbs_e12b3a_h_4c07db3d50ba",
+          "per_table": {
+            "ts0_cpu_metric_raw": {
+              "count_equal": true,
+              "digest_equal": true,
+              "rows_read": 86400000,
+              "rows_written": 86400000
+            }
+          },
+          "reference": "step06 calibration/tsbs/S3/H_4c07db3d50ba/RESULT.json",
+          "seconds": 78.1,
+          "status": "PASS",
+          "utc": "2026-12-06T12:54:32+00:00"
+        }
+      }
+    ],
+    "keyspace": "v1tsbs_e12b3a_h_4c07db3d50ba",
+    "label": "H_4c07db3d50ba",
+    "source": "imported_B|D",
+    "status": "IMPORTED_VALIDATED"
+  },
+  "source": "v1tsbs_c10b3a_h_4c07db3d50ba",
+  "target": "v1tsbs_e12b3a_h_4c07db3d50ba",
+  "utc": "2026-12-06T12:54:38+00:00"
+}

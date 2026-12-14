@@ -1,0 +1,626 @@
+{
+ "analysis_code": "written after this freeze; implements the rules above verbatim; its hash is recorded in the analysis manifest; no rule is changed after results",
+ "base_protocol": {
+  "inherited_unchanged": [
+   "deadline semantics (D1, whole QueryPlan, censoring, drain off the clock)",
+   "metrics (QCR, TR, ER, IR, CML, capped quantiles)",
+   "statuses",
+   "D8 batch oracle + post-window check of every completed answer",
+   "D9 one warm-up round under the deadline",
+   "cold restart per repetition, flush gate, Step 7 guards (isolation, swap, OOM, JVM pause > 5 s, 3 nodes UN)",
+   "invalid window discarded and repeated (max 3 attempts), resume per repetition, INTERRUPTIONS.json",
+   "frozen schedule algorithm (seeded class order; seeded variant order reversed on even rounds)",
+   "R4 order (QCR uniform 0.1 pp desc, then CML asc)",
+   "R6 (never impute; never change the deadline after results)",
+   "topology, image digest, driver settings, Step 6 loader + exhaustive validation"
+  ],
+  "path": "scales_benchmarks/tsdb/step10_tsbs_deadline/PROTOCOL_TSBS_DL_FREEZE.json",
+  "sha256": "5c144032308210444c7e21bf00de123b06a32392b869f47ed714293a4eb8a93b",
+  "version": "TSBS-DL-1.0"
+ },
+ "code_sha256": {
+  "bundle_src/code/preload12.py": "206e0357c835ac8aad80315ccfc0186e6ce881e8ad26704e853d8153b7e8c007",
+  "code/freeze12.py": "2ea9ddb5781c413f178762ef43fe0c7fcfd27d17423d138873eb3036fea50e07",
+  "code/integrity12.py": "f96d7cd0c0fe568c6d70287a8d839eff6549de46bdb154d46dfc49b43ed57a1f",
+  "code/run12.py": "8ee0b7250091b55c1c2599915eed3abe9f9edd4fc46aee3193e43e8b3f72d946"
+ },
+ "created_utc": "2026-12-06T12:41:31+00:00",
+ "deadline_note": "same as Step 10 (rule R1 met at S3 and applied to S2 and S3); not changed",
+ "deadline_s": 60.0,
+ "deviation_ids": {
+  "S2_A": "D1;D2*;D3;D8;D9;D11;D12;D13;D14",
+  "S3_C": "D1;D2*;D3;D8;D9;D11;D12;D13;D15;D16;D17"
+ },
+ "deviations_continuing": [
+  "D1",
+  "D3 (S3: 3 rounds; S2 replaced by D14)",
+  "D8",
+  "D9",
+  "D11",
+  "D12",
+  "D4-D7 (TPCx only)"
+ ],
+ "deviations_new": {
+  "D13": "Reuso das variantes j\u00e1 medidas no Step 10 (mesma m\u00e1quina, escala e protocolo), com 2 \u00e2ncoras medidas de novo (regra R7)",
+  "D14": "TSBS S2 com 12 rodadas nas variantes novas: an\u00e1lise principal nas rodadas 1\u20136 de todas as 26 variantes; rodadas 7\u201312 validam o n\u00famero de rodadas (R8). TSBS S3 mant\u00e9m 3 rodadas",
+  "D15": "TSBS S3: variantes carregadas em B, C ou D e transferidas para C como snapshots por n\u00f3, conferidas por SHA-256, importadas com nodetool import e validadas pelo conte\u00fado (contagem + digest do Step 6); keyspaces do Step 10 presentes e v\u00e1lidas reaproveitadas; carga fora do cron\u00f4metro",
+  "D16": "TSBS S3 nas duas coortes (D10 deixa de valer); coorte natural medida de novo para as 8 variantes do Step 10 e comparada",
+  "D17": "Tempo de carga do TSBS S3 (objetivo de escrita no Pareto) calibrado por m\u00e1quina carregadora pela variante comum Raw carregada em B, C e D (R10)",
+  "D2*": "Universo completo em vez do subconjunto: D2 deixa de valer nesta campanha (agora h\u00e1 m\u00e9tricas globais)"
+ },
+ "deviations_revoked": {
+  "D10": "replaced by D16",
+  "D2": "replaced by D2*"
+ },
+ "frozen_step10_code_sha256": {
+  "code/analyze10.py": "45d88ee03a35f7ce2a43e39201b144e98a22d13571952a43f2dfdbd832c6ea32",
+  "code/bundle10.py": "1de08c54cc3004cad00817eba0a41ff01fe77a2bfc92dc3a880e1a8397258706",
+  "code/capsule_a0.py": "0f9fdc518facf8ddf29022c821119e2419341b0b1b25a332f4c8119a29fa7b1d",
+  "code/deadline10.py": "050d521cff7b943ed8a0393d059219d7db1b4fde82e76e044573dcd9f05b8236",
+  "code/decide_a2.py": "742c938d0d13ec77201b9ba8dc4c25f4e94764c9b550ba66814312712cc75196",
+  "code/freeze10.py": "235b26d986254cfe9183ae41e687ff14a032b1aab6d7533246a7f403d998c39c",
+  "code/lib10.py": "3780dd538c4f8c89d58b196ab0fd4d30300e806edc5a84af53a2922ce911ea46",
+  "code/live_check10.py": "cfa16bc449e31e6435a60cf8b64101677e0b0844db96975893e5ab8d39e198ee",
+  "code/metrics10.py": "d365e6087dd56b9ad0eb773fd2721d99cf814e4d2462c985124390aac727ecc7",
+  "code/monitor10.py": "6c4511b1bad71ab8a3080ef598a624d70a043d1cec85a130fd7629f834f3e386",
+  "code/oracle10.py": "120ed60358c02777c8ed1652ce69248d7d5bf63d20a6d367ca8a9b981a8af561",
+  "code/preflight10.py": "f1e08a1eafb46d7d75f6166496f15ea70b03470662748a6d6295d305061de035",
+  "code/run10.py": "c80273c1d7eb29b54cacc9c0a42a94cc9feda5d92e1de95c1f8ca0f60fd77638",
+  "code/validate_oracle10.py": "a9c73d7aa58318e91cb4b2107cc095069f591d187ab70688e67f47d13cde07d2"
+ },
+ "machine_of_freeze": "A",
+ "protocol_version": "TSBS-DL-1.1",
+ "record_columns": [
+  "protocol_version",
+  "machine_id",
+  "cohort_scope",
+  "deviation_ids",
+  "source_campaign (step10 | step12)"
+ ],
+ "rules": {
+  "R10": {
+   "objectives": {
+    "S2": [
+     "CML per cohort (rounds 1-6)",
+     "live storage bytes (sum over nodes)",
+     "load seconds at A (Step 6 loader)"
+    ],
+    "S3": [
+     "CML per cohort",
+     "live storage bytes",
+     "calibrated load time = load seconds / Raw load seconds on the same loading machine"
+    ],
+    "S3_sensitivity": [
+     "CML per cohort",
+     "live storage bytes"
+    ]
+   },
+   "strict_and_tolerance": "strict front (method_eval.measured_pareto semantics) and epsilon-dominance front (Step 8 rule), both reported",
+   "tolerances": {
+    "latency": "A/A floor of the cell",
+    "storage": 0.02,
+    "write": "Step 8 TSBS S1 value 0.0496 (p95 of |ln(t1/t2)| over 26 paired independent loads, same machine and loader), carried over; S2 sensitivity: pairs (Step 6 S2 calibration load, Step 10/12 S2 load) when available"
+   },
+   "viable_space": "24 feasible covers (B and H1-AA excluded, as Step 8)"
+  },
+  "R6": "never impute latency; never change the deadline after seeing results",
+  "R7": {
+   "anchors": {
+    "TSBS_S2": [
+     "H1",
+     "Raw"
+    ]
+   },
+   "if_any_fails": "re-measure automatically all reused variants of the scale (no stop), record it",
+   "if_both_pass": "Step 10 values of the reused variants (H2, H3, H4, H5, B, H1-AA) enter the universe",
+   "pass_if": "|ratio - 1| <= max(Step 10 A/A floor of the cell, 3 %) in each cohort",
+   "statistic": "CML ratio (anchor in Step 12 / same anchor in Step 10), rounds 1-6, per cohort",
+   "thresholds_pct": {
+    "aligned": 3.5563126163194347,
+    "natural": 3.0
+   }
+  },
+  "R8": {
+   "compare": "rounds 1-3 and rounds 1-6 vs rounds 1-12",
+   "effect": "label only: validated | declared limitation; does not change C (3 rounds)",
+   "pass_if": "Kendall tau-b >= 0.8 AND identical tie set with the best (R4) AND |CML_k / CML_12 - 1| < A/A floor (Step 10, cohort) for every variant",
+   "scope": "the 20 variants of the Step 12 S2 campaign, per cohort"
+  },
+  "R9": {
+   "Ibest": "measured best (point estimate) is an HBench member",
+   "Ibest_AA": "some HBench member is in the tie set of the best",
+   "Inear": "some HBench member within 5 % of the best CML (same QCR)",
+   "aa_floor_S2": "Step 10 S2 floor of the cohort (no A/A replica in the Step 12 S2 campaign)",
+   "aa_floor_S3": "H1 vs H1-AA in the C campaign (frozen analyzer)",
+   "best": "R4 order over the 24-variant viable space (QCR desc at 0.1 pp, then CML asc)",
+   "rank1_tied": "HBench selector rank 1 is in the tie set of the best",
+   "regret": "CML(best HBench member by R4) / CML(best of universe) - 1; QCR difference reported with it when the two QCRs differ",
+   "secondary_S3": "regret restricted to the query classes with no censoring in any variant",
+   "tie_TSBS": "frozen analyzer verdict (metrics10.verdict): TIE iff the 95 % paired-bootstrap CI (B = 2000, over the 5 repetitions) of the CML ratio contains 1 OR |ln ratio| < A/A floor; same-campaign pairs only",
+   "tie_cross_campaign_S2": "pairs with one Step 10 reused variant and one Step 12 variant: unpaired bootstrap over repetitions (independent resampling of the 5 repetition means of each side, B = 2000, seed 20261212), same verdict rule",
+   "top3": "best in HBench[:3] or HBench[:3] intersects the tie set (Step 4/7/8 definition)",
+   "values_S2": "new variants and anchors from the Step 12 campaign (rounds 1-6); reused variants from Step 10 (6 rounds); sensitivity: anchors from Step 10"
+  }
+ },
+ "s2": {
+  "aa_control_in_campaign": "none (20 variants as specified by v7); A/A floor = Step 10 S2 floor of the cohort (H1 vs H1-AA, same machine/protocol)",
+  "anchors": {
+   "H1": "H_b232019d3428",
+   "Raw": "H_4c07db3d50ba"
+  },
+  "cohorts": [
+   "natural",
+   "aligned"
+  ],
+  "keyspaces": {
+   "anchor_tag_step10": "d10a02",
+   "new_tag": "e12a02",
+   "reused_tag_step10": "d10a02"
+  },
+  "machine": "A",
+  "measured_variants": {
+   "H1": "H_b232019d3428",
+   "N01": "H_0a0a84ccc292",
+   "N02": "H_0c3c75e05741",
+   "N03": "H_16b788b7a733",
+   "N04": "H_182ac0f128a8",
+   "N05": "H_1920a5c1aa7a",
+   "N06": "H_36e89f0d48f7",
+   "N07": "H_475bc6375f77",
+   "N08": "H_476d7d568dda",
+   "N09": "H_4853a3699d99",
+   "N10": "H_4bca45239282",
+   "N11": "H_4fcba41a497a",
+   "N12": "H_640a8a048068",
+   "N13": "H_670b292f8a09",
+   "N14": "H_9adc206d7a27",
+   "N15": "H_a0e61f42ad5b",
+   "N16": "H_c323ce593137",
+   "N17": "H_d0b3e35f8e02",
+   "N18": "H_d87bf4b15cf9",
+   "Raw": "H_4c07db3d50ba"
+  },
+  "measured_variants_alias_order": [
+   "H1",
+   "Raw",
+   "N01",
+   "N02",
+   "N03",
+   "N04",
+   "N05",
+   "N06",
+   "N07",
+   "N08",
+   "N09",
+   "N10",
+   "N11",
+   "N12",
+   "N13",
+   "N14",
+   "N15",
+   "N16",
+   "N17",
+   "N18"
+  ],
+  "oracle": "Step 10 oracle_S2 reused with hash check (depends only on data and bound instances)",
+  "p3_ceiling_h": 120,
+  "repetitions": 5,
+  "reused_from_step10": {
+   "B": "B_tsbs_series_bigint",
+   "H1-AA": "H_b232019d3428_aa",
+   "H2": "H_a3de37f3ff0e",
+   "H3": "H_86ec1f5bf644",
+   "H4": "H_b9a08f03123b",
+   "H5": "H_4829284e27af"
+  },
+  "rounds_measured": 12,
+  "rounds_primary_analysis": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "rounds_validation": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "run": "S2_full",
+  "scale": "S2",
+  "schedule": "per round: class order shuffled; per class: variant order shuffled, reversed on even rounds (frozen Step 4/5/7 schedule); instance (round-1) mod 3; warm-up: classes in sorted order, instance 0, variants in alias order",
+  "seed_base": 20261212,
+  "step10_aa_floor_pct": {
+   "aligned": 3.5563126163194347,
+   "natural": 1.9762112642581542
+  },
+  "warmup_rounds": 1
+ },
+ "s3": {
+  "cohorts": [
+   "natural",
+   "aligned"
+  ],
+  "dataset": {
+   "manifest": "scales_benchmarks/tsdb/step03_datasets/07_tsbs_generation_manifest.json; Step 6 shard manifest TSBS_SHARDS.json",
+   "path": "scales_benchmarks_data/tsbs/S3/dataset/tsbs_cpu_only_cassandra_double.txt.gz",
+   "sha256": "244959072b9f6e7b99cb6a583abd450bb12acd98086a80131e7dbddec6587085"
+  },
+  "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D15;D16;D17",
+  "keyspace_tag": "e12b3a",
+  "load_time_calibration": "first variant loaded by B and D is Raw (H_4c07db3d50ba), for timing only (not sent); C loads its own Raw",
+  "machine": "C",
+  "oracle_aligned": "C precomputes the aligned-cohort S3 oracle (oracle10, bounded memory); natural from Step 10 with hash check",
+  "p3_ceiling_h": 192,
+  "preload": "v7 Section 6: atomic claim by ssh C mkdir INBOX/preload/claims/<variant>; loader flushes + snapshots 3 nodes; one tar per node with SHA256SUMS to C:INBOX/preload/<variant>/; DONE.READY; C imports node by node after creating the identical schema (bundle ddl/), validates content (Step 6 reference), writes IMPORTED_OK; then the loader deletes its temporary snapshot",
+  "repetitions": 5,
+  "rounds_measured": 3,
+  "scale": "S3",
+  "validation_reference": "Step 6 S3 per-variant rows/digest/columns computed on machine A (bundle reference/STEP6_S3_REFERENCE.json); Step 10 C loads matched it for all 8 variants",
+  "variants": "all 26 (universe list above)",
+  "warmup_rounds": 1
+ },
+ "sources": {
+  "reports_read": [
+   "step10_tsbs_deadline/STEP10_TSBS_S2_REPORT.md",
+   "step11_unified_analysis/STEP11_REPORT.md"
+  ],
+  "strategy": "prompts_S2_S3/medicao_completa_prompts/prompts_universo_completo_v7.md (precedence), prompts_escalas_S2_S3_v6.md (Sections 4, 6, 6b), SchemaLens_novo_protocolo_TPCx_TSBS.md"
+ },
+ "status": "FROZEN_BEFORE_STEP12_MEASUREMENT",
+ "stops": {
+  "P1": "parity",
+  "P2": "integrity (protected artifact changed, test failed, oracle not equivalent, unexplained incorrect answer)",
+  "P3": "projected duration after repetition 1 > ceiling (S2 120 h; S3 192 h)",
+  "P4": "persistent route failure"
+ },
+ "universe": {
+  "aliases": {
+   "B": "B_tsbs_series_bigint",
+   "H1": "H_b232019d3428",
+   "H1-AA": "H_b232019d3428_aa",
+   "H2": "H_a3de37f3ff0e",
+   "H3": "H_86ec1f5bf644",
+   "H4": "H_b9a08f03123b",
+   "H5": "H_4829284e27af",
+   "N01": "H_0a0a84ccc292",
+   "N02": "H_0c3c75e05741",
+   "N03": "H_16b788b7a733",
+   "N04": "H_182ac0f128a8",
+   "N05": "H_1920a5c1aa7a",
+   "N06": "H_36e89f0d48f7",
+   "N07": "H_475bc6375f77",
+   "N08": "H_476d7d568dda",
+   "N09": "H_4853a3699d99",
+   "N10": "H_4bca45239282",
+   "N11": "H_4fcba41a497a",
+   "N12": "H_640a8a048068",
+   "N13": "H_670b292f8a09",
+   "N14": "H_9adc206d7a27",
+   "N15": "H_a0e61f42ad5b",
+   "N16": "H_c323ce593137",
+   "N17": "H_d0b3e35f8e02",
+   "N18": "H_d87bf4b15cf9",
+   "Raw": "H_4c07db3d50ba"
+  },
+  "excluded_from_viable_space_metrics": {
+   "B_tsbs_series_bigint": "external baseline (reported as reference)",
+   "H_b232019d3428_aa": "A/A replica (noise only)"
+  },
+  "hbench": {
+   "members_in_selector_order": [
+    "H_b232019d3428",
+    "H_a3de37f3ff0e",
+    "H_86ec1f5bf644",
+    "H_b9a08f03123b",
+    "H_4829284e27af"
+   ],
+   "source": "step08_final_analysis/statistical_analysis/PRESERVATION_AUDIT.csv (Step 7 HBench, both cohorts)"
+  },
+  "measured_in_step10": [
+   "B",
+   "H1",
+   "H1-AA",
+   "H2",
+   "H3",
+   "H4",
+   "H5",
+   "Raw"
+  ],
+  "size": 26,
+  "source": "Step 7 TSBS roster = tsbs/v3_unified/PREREGISTRATION_V3.json (26 labels: 24 feasible covers + B + H1-AA), identical to the S0/S1 exhaustive campaign",
+  "variants": [
+   {
+    "alias": "H1",
+    "hbench_rank": 1,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_b232019d3428",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "anchor (re-measured)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "H2",
+    "hbench_rank": 2,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_a3de37f3ff0e",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "reused from Step 10 (R7)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "H3",
+    "hbench_rank": 3,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_86ec1f5bf644",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "reused from Step 10 (R7)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "H4",
+    "hbench_rank": 4,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_b9a08f03123b",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "reused from Step 10 (R7)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "H5",
+    "hbench_rank": 5,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_4829284e27af",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "reused from Step 10 (R7)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N01",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_0a0a84ccc292",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N02",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_0c3c75e05741",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N03",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_16b788b7a733",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N04",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_182ac0f128a8",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N05",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_1920a5c1aa7a",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N06",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_36e89f0d48f7",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N07",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_475bc6375f77",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N08",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_476d7d568dda",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N09",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_4853a3699d99",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N10",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_4bca45239282",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "Raw",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_4c07db3d50ba",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "anchor (re-measured)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N11",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_4fcba41a497a",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N12",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_640a8a048068",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N13",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_670b292f8a09",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N14",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_9adc206d7a27",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N15",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_a0e61f42ad5b",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N16",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_c323ce593137",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N17",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_d0b3e35f8e02",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "N18",
+    "hbench_rank": null,
+    "in_viable_space": true,
+    "kind": "cover",
+    "label": "H_d87bf4b15cf9",
+    "measured_step10_S2_A": false,
+    "measured_step10_S3_C": false,
+    "step12_S2_A": "new",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "B",
+    "hbench_rank": null,
+    "in_viable_space": false,
+    "kind": "baseline",
+    "label": "B_tsbs_series_bigint",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "reused from Step 10 (R7)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   },
+   {
+    "alias": "H1-AA",
+    "hbench_rank": null,
+    "in_viable_space": false,
+    "kind": "aa_replica",
+    "label": "H_b232019d3428_aa",
+    "measured_step10_S2_A": true,
+    "measured_step10_S3_C": true,
+    "step12_S2_A": "reused from Step 10 (R7)",
+    "step12_S3_C": "measured (26 variants, both cohorts)"
+   }
+  ],
+  "viable_space": 24
+ }
+}

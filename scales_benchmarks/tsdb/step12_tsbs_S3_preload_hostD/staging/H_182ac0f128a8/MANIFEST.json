@@ -1,0 +1,80 @@
+{
+ "cohort_scope": "natural+aligned",
+ "created_utc": "2026-12-06T14:11:43+00:00",
+ "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D15;D16;D17",
+ "import_hint": "per node i: extract node_i tar to a dir visible in container i, create the identical schema (bundle ddl/<label>.cql), then `nodetool import <ks> <table> <dir>/<table_dir>` for each table; validate with preload12.py validate --machine C <label>",
+ "keyspace": "v1tsbs_e12b3a_h_182ac0f128a8",
+ "label": "H_182ac0f128a8",
+ "load_validation": {
+  "digest_per_table": {
+   "ts0_cpu_metric_raw": "b69297d5acf0a089bcf027cdec47c1f8d49afbfc872f958fd9f89c7b70ead413",
+   "ts5_cpu_global_max_minute": "c044904dcef3025cd0f7bc704e89208f68b9707f4e65b80070256094f2bf8b4f"
+  },
+  "load_seconds": 1382.62,
+  "loader_digest_equals_step6": "PASS",
+  "status": "LOADED_VALIDATED",
+  "validation_step6_reference": "PASS",
+  "writes": 86400216,
+  "writes_per_table": {
+   "ts0_cpu_metric_raw": 86400000,
+   "ts5_cpu_global_max_minute": 216
+  }
+ },
+ "loader_machine": "D",
+ "machine_id": "D",
+ "nodes": {
+  "node1": {
+   "container": "sl_scales_tsdb_rf3_n1",
+   "tables": {
+    "ts0_cpu_metric_raw-8c56b480f17b11f1b914094c2664fa45": {
+     "files": 74,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts5_cpu_global_max_minute-8d014c60f17b11f196e6f194acba40ed": {
+     "files": 10,
+     "table": "ts5_cpu_global_max_minute"
+    }
+   },
+   "tar": "H_182ac0f128a8_node1.tar",
+   "tar_bytes": 989194240,
+   "tar_sha256": "14cc7d3becdc441470f4513ef432fe5fd70c61ba90e262246b520a821558ed6a"
+  },
+  "node2": {
+   "container": "sl_scales_tsdb_rf3_n2",
+   "tables": {
+    "ts0_cpu_metric_raw-8c56b480f17b11f1b914094c2664fa45": {
+     "files": 74,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts5_cpu_global_max_minute-8d014c60f17b11f196e6f194acba40ed": {
+     "files": 10,
+     "table": "ts5_cpu_global_max_minute"
+    }
+   },
+   "tar": "H_182ac0f128a8_node2.tar",
+   "tar_bytes": 989245440,
+   "tar_sha256": "0241a0bcc67c0d80fc09f33979b55c49cd33d3231e383a944d345318c9dc8f14"
+  },
+  "node3": {
+   "container": "sl_scales_tsdb_rf3_n3",
+   "tables": {
+    "ts0_cpu_metric_raw-8c56b480f17b11f1b914094c2664fa45": {
+     "files": 66,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts5_cpu_global_max_minute-8d014c60f17b11f196e6f194acba40ed": {
+     "files": 10,
+     "table": "ts5_cpu_global_max_minute"
+    }
+   },
+   "tar": "H_182ac0f128a8_node3.tar",
+   "tar_bytes": 989265920,
+   "tar_sha256": "1bfe52be1f4016e5eabc5e9738a319ef9f4cf72a37020c854d98696e68df2a11"
+  }
+ },
+ "protocol_version": "TSBS-DL-1.1",
+ "snapshot_tag": "step12_preload_H_182ac0f128a8",
+ "source_campaign": "step12",
+ "tar_layout": "<table_dir>/<sstable files> (contents of <ks>/<table_dir>/snapshots/<tag>/)",
+ "variant": "H_182ac0f128a8"
+}

@@ -1,0 +1,80 @@
+{
+ "cohort_scope": "natural+aligned",
+ "created_utc": "2026-12-06T15:48:51+00:00",
+ "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D15;D16;D17",
+ "import_hint": "per node i: extract node_i tar to a dir visible in container i, create the identical schema (bundle ddl/<label>.cql), then `nodetool import <ks> <table> <dir>/<table_dir>` for each table; validate with preload12.py validate --machine C <label>",
+ "keyspace": "v1tsbs_e12b3a_h_4bca45239282",
+ "label": "H_4bca45239282",
+ "load_validation": {
+  "digest_per_table": {
+   "ts0_cpu_metric_raw": "b69297d5acf0a089bcf027cdec47c1f8d49afbfc872f958fd9f89c7b70ead413",
+   "ts5_cpu_sum_count_by_host_hour": "ad18f57cfc451b83204a0743a043b00659ad3c7610694b251e1305c9175c63d0"
+  },
+  "load_seconds": 1642.34,
+  "loader_digest_equals_step6": "PASS",
+  "status": "LOADED_VALIDATED",
+  "validation_step6_reference": "PASS",
+  "writes": 100800000,
+  "writes_per_table": {
+   "ts0_cpu_metric_raw": 86400000,
+   "ts5_cpu_sum_count_by_host_hour": 14400000
+  }
+ },
+ "loader_machine": "D",
+ "machine_id": "D",
+ "nodes": {
+  "node1": {
+   "container": "sl_scales_tsdb_rf3_n1",
+   "tables": {
+    "ts0_cpu_metric_raw-6a21c3c0f18811f1909099c9ea0e4989": {
+     "files": 18,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts5_cpu_sum_count_by_host_hour-6aa6f950f18811f1b914094c2664fa45": {
+     "files": 10,
+     "table": "ts5_cpu_sum_count_by_host_hour"
+    }
+   },
+   "tar": "H_4bca45239282_node1.tar",
+   "tar_bytes": 1248010240,
+   "tar_sha256": "3317f995668627cf1650d005d3463e314a75cf3e866598abd991771c2e6c7fa2"
+  },
+  "node2": {
+   "container": "sl_scales_tsdb_rf3_n2",
+   "tables": {
+    "ts0_cpu_metric_raw-6a21c3c0f18811f1909099c9ea0e4989": {
+     "files": 18,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts5_cpu_sum_count_by_host_hour-6aa6f950f18811f1b914094c2664fa45": {
+     "files": 10,
+     "table": "ts5_cpu_sum_count_by_host_hour"
+    }
+   },
+   "tar": "H_4bca45239282_node2.tar",
+   "tar_bytes": 1247969280,
+   "tar_sha256": "d4b21905eb5e356410b27a4175627ef8a4c985b41d5c7bf9c1cd7496ec420de4"
+  },
+  "node3": {
+   "container": "sl_scales_tsdb_rf3_n3",
+   "tables": {
+    "ts0_cpu_metric_raw-6a21c3c0f18811f1909099c9ea0e4989": {
+     "files": 26,
+     "table": "ts0_cpu_metric_raw"
+    },
+    "ts5_cpu_sum_count_by_host_hour-6aa6f950f18811f1b914094c2664fa45": {
+     "files": 10,
+     "table": "ts5_cpu_sum_count_by_host_hour"
+    }
+   },
+   "tar": "H_4bca45239282_node3.tar",
+   "tar_bytes": 1247764480,
+   "tar_sha256": "1aabb1c4236264fefca31f836b335ad0584759c328330373536ef9e82ca51f5f"
+  }
+ },
+ "protocol_version": "TSBS-DL-1.1",
+ "snapshot_tag": "step12_preload_H_4bca45239282",
+ "source_campaign": "step12",
+ "tar_layout": "<table_dir>/<sstable files> (contents of <ks>/<table_dir>/snapshots/<tag>/)",
+ "variant": "H_4bca45239282"
+}

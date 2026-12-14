@@ -1,0 +1,483 @@
+{
+ "cohorts": [
+  "natural",
+  "aligned"
+ ],
+ "created_utc": "2026-12-06T17:39:30+00:00",
+ "deadline_s": 60.0,
+ "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D15;D16;D17",
+ "error": "SystemExit('ABORT: disk monitor raised {\"utc\": 1796686182.3308582, \"reasons\": [\"sl_scales_tsdb_rf3_n3 swap.current 1978368 > 0 (BLOCKED_SWAP_REMEDIATION)\"]}')",
+ "finished_utc": "2026-12-12T19:30:59+00:00",
+ "machine_id": "C",
+ "protocol_freeze": {
+  "path": "scales_benchmarks/tsdb/step12_tsbs_S3_preload_bundle/PROTOCOL_TSBS_DL_1_1_FREEZE.json",
+  "sha256": "303541327f97bf4eba9cbcda3f1cca30c15b22d2dd0c05a1f8336a00ebe80575"
+ },
+ "protocol_version": "TSBS-DL-1.1",
+ "repetitions": {
+  "1": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "finished_utc": "2026-12-07T10:26:31+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": true,
+      "samples": 11843,
+      "window_seconds": 59244.7
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep1_attempt1.pkl.gz",
+      "sha256": "d538d4caff2fc1ff84c0c6fd5676d7498c1c4052c702bed39a7e7e4e21dc456b"
+     },
+     "started_utc": "2026-12-06T17:39:49+00:00",
+     "status": "VALID",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 91.8,
+      "drain_total": 1897.9,
+      "flush_gate": 4.0,
+      "oracle_check": 351.3,
+      "prepare": 707.9,
+      "timed_rounds": 44235.5,
+      "warmup": 15009.0,
+      "window": 59244.7
+     }
+    }
+   ],
+   "status": "VALID"
+  },
+  "2": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "progress": {
+      "of": 3,
+      "round": 1,
+      "rows": 1664
+     },
+     "started_utc": "2026-12-07T10:26:31+00:00",
+     "status": "INTERRUPTED",
+     "timers_s": {
+      "cold_restart": 94.9,
+      "flush_gate": 3.8,
+      "prepare": 823.1,
+      "warmup": 15029.8
+     }
+    },
+    {
+     "attempt": 2,
+     "finished_utc": "2026-12-08T14:28:31+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": false,
+      "swap_zero": false
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": false,
+      "samples": 11923,
+      "window_seconds": 59655.8
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep2_attempt2.pkl.gz",
+      "sha256": "bf9909bf5581979a31b47be3ce31e34deebf24739bd2dd8f529a9e8dcbfcf34a"
+     },
+     "started_utc": "2026-12-07T21:34:55+00:00",
+     "status": "DISCARDED_GUARD",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 95.0,
+      "drain_total": 1916.1,
+      "flush_gate": 4.3,
+      "oracle_check": 348.0,
+      "prepare": 710.0,
+      "timed_rounds": 44493.3,
+      "warmup": 15162.1,
+      "window": 59655.9
+     }
+    },
+    {
+     "attempt": 3,
+     "started_utc": "2026-12-08T14:28:31+00:00",
+     "status": "INTERRUPTED",
+     "timers_s": {}
+    },
+    {
+     "attempt": 4,
+     "finished_utc": "2026-12-09T07:38:48+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": true,
+      "samples": 11850,
+      "window_seconds": 59283.9
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep2_attempt4.pkl.gz",
+      "sha256": "30b6bf96836e4ed17f695ca93d3bbb949ae6199a07d9483906c75da7e89e83e1"
+     },
+     "started_utc": "2026-12-08T14:51:00+00:00",
+     "status": "VALID",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 94.3,
+      "drain_total": 1911.9,
+      "flush_gate": 4.1,
+      "oracle_check": 355.3,
+      "prepare": 727.5,
+      "timed_rounds": 44250.3,
+      "warmup": 15033.5,
+      "window": 59284.0
+     }
+    }
+   ],
+   "status": "VALID"
+  },
+  "3": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "finished_utc": "2026-12-10T00:30:11+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": false,
+      "samples": 11875,
+      "window_seconds": 59407.6
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep3_attempt1.pkl.gz",
+      "sha256": "33ae4204b54567ca2359bd087efa4e26ae64676f44dc156130e1b7cf0795764c"
+     },
+     "started_utc": "2026-12-09T07:38:48+00:00",
+     "status": "DISCARDED_GUARD",
+     "status_counts": {
+      "completed_correct": 1925,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 571
+     },
+     "timers_s": {
+      "cold_restart": 95.2,
+      "drain_total": 1909.9,
+      "flush_gate": 3.8,
+      "oracle_check": 359.7,
+      "prepare": 813.7,
+      "timed_rounds": 44406.4,
+      "warmup": 15001.0,
+      "window": 59407.6
+     }
+    },
+    {
+     "attempt": 2,
+     "finished_utc": "2026-12-10T17:16:15+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": true,
+      "samples": 11814,
+      "window_seconds": 59107.2
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep3_attempt2.pkl.gz",
+      "sha256": "274dcf7bc4e49445b552eb03b8af98bf1bca1dea4bef99ee2f17b01ed3a4a9cf"
+     },
+     "started_utc": "2026-12-10T00:30:11+00:00",
+     "status": "VALID",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 95.0,
+      "drain_total": 1897.2,
+      "flush_gate": 4.1,
+      "oracle_check": 356.6,
+      "prepare": 797.5,
+      "timed_rounds": 44128.7,
+      "warmup": 14978.3,
+      "window": 59107.3
+     }
+    }
+   ],
+   "status": "VALID"
+  },
+  "4": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "finished_utc": "2026-12-11T10:01:16+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": -2306,
+      "passed": false,
+      "samples": 11799,
+      "window_seconds": 59030.7
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep4_attempt1.pkl.gz",
+      "sha256": "7b28a67e9864e37ab868f518920abb2a33c010c28ada26b44c87efdfda83f14e"
+     },
+     "started_utc": "2026-12-10T17:16:15+00:00",
+     "status": "DISCARDED_GUARD",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 94.9,
+      "drain_total": 1906.3,
+      "flush_gate": 3.7,
+      "oracle_check": 356.1,
+      "prepare": 812.2,
+      "timed_rounds": 44067.6,
+      "warmup": 14962.7,
+      "window": 59030.7
+     }
+    },
+    {
+     "attempt": 2,
+     "finished_utc": "2026-12-12T02:45:59+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": true,
+      "samples": 11798,
+      "window_seconds": 59023.4
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep4_attempt2.pkl.gz",
+      "sha256": "55a2de15c070ced407e0cd7b8dd9d809f1ba5c17bf9f002f424bc836183a7baa"
+     },
+     "started_utc": "2026-12-11T10:01:16+00:00",
+     "status": "VALID",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 95.1,
+      "drain_total": 1887.3,
+      "flush_gate": 3.8,
+      "oracle_check": 359.6,
+      "prepare": 798.2,
+      "timed_rounds": 44078.5,
+      "warmup": 14944.5,
+      "window": 59023.4
+     }
+    }
+   ],
+   "status": "VALID"
+  },
+  "5": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "finished_utc": "2026-12-12T19:30:59+00:00",
+     "incorrect_total": 0,
+     "infrastructure": {
+      "all_UN": true,
+      "jvm_pauses_over_5s": {
+       "sl_scales_tsdb_rf3_n1": [],
+       "sl_scales_tsdb_rf3_n2": [],
+       "sl_scales_tsdb_rf3_n3": []
+      },
+      "no_long_pause": true,
+      "no_oom_event": true,
+      "passed": true,
+      "swap_zero": true
+     },
+     "isolation_guard": {
+      "compaction_history_new_rows": 0,
+      "passed": true,
+      "samples": 11796,
+      "window_seconds": 59016.5
+     },
+     "progress": {
+      "of": 3,
+      "round": 3,
+      "rows": 3328
+     },
+     "spill": {
+      "path": "scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/runs/S3_full/responses/rep5_attempt1.pkl.gz",
+      "sha256": "1c2f7676f803c032c8a70e68fa0e7a22c2d82a3d4307d52858f40223b6e0866c"
+     },
+     "started_utc": "2026-12-12T02:45:59+00:00",
+     "status": "VALID",
+     "status_counts": {
+      "completed_correct": 1926,
+      "error": 0,
+      "incorrect": 0,
+      "infra_failure": 0,
+      "timeout": 570
+     },
+     "timers_s": {
+      "cold_restart": 94.5,
+      "drain_total": 1906.8,
+      "flush_gate": 3.9,
+      "oracle_check": 361.2,
+      "prepare": 821.0,
+      "timed_rounds": 44063.2,
+      "warmup": 14952.9,
+      "window": 59016.6
+     }
+    }
+   ],
+   "status": "VALID"
+  }
+ },
+ "reps": 5,
+ "rounds": 3,
+ "run": "S3_full",
+ "scale": "S3",
+ "seed_base": 20261212,
+ "status": "COMPLETE",
+ "tag": "e12b3a",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_S3_hostC/code/run10.py\", line 210, in measure\n    ok = window(rep, attempt, man, man_p, run_dir, raw_p, scale, scope, R, T, classes, by_class, expected, meta, plans,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_S3_hostC/code/run10.py\", line 236, in window\n    tm['cold_restart'] = round(E.restart('cluster', 9042), 1)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step12_tsbs_S3_full_hostC/run12_C.py\", line 71, in restart\n    t = o(name, port)\n        ^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens/cassandra_schemalens/scales_benchmarks/tsdb/step05_cluster/cluster_env.py\", line 147, in restart\n    raise SystemExit('ABORT: disk monitor raised ' + Path(abort_flag).read_text())\nSystemExit: ABORT: disk monitor raised {\"utc\": 1796686182.3308582, \"reasons\": [\"sl_scales_tsdb_rf3_n3 swap.current 1978368 > 0 (BLOCKED_SWAP_REMEDIATION)\"]}\n",
+ "warmup_rounds": 1
+}

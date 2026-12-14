@@ -1,0 +1,235 @@
+{
+  "created_utc": "2026-12-04T03:40:02+00:00",
+  "events": [
+    {
+      "msg": "A4_RELAUNCH",
+      "reason": "measure aborted before any window: --freeze given as relative path (Path.relative_to(REPO) ValueError); run_a4.sh now passes absolute path; code unchanged; no measurement taken; load S2 complete (8/8 PASS)",
+      "utc": "2026-12-04T09:08:18+00:00"
+    },
+    {
+      "msg": "PANEL",
+      "note": "panel_status.py publishes A state every 5 min; painel.html turn_ended rule exempts fresh running (backup painel.html.bak_20261204)",
+      "utc": "2026-12-04T13:33:56+00:00"
+    },
+    {
+      "utc": "2026-12-05T05:18:56+00:00",
+      "event": "A6_DONE",
+      "msg": "C recebido (sha OK), Step 11 consolidado, integridade idêntica"
+    }
+  ],
+  "git": {
+    "branch": "experiment/scales-tsdb-stepwise",
+    "head": "c6a2c32bd073ab9ac26dd772b4847a612975c8a1",
+    "switched_from": "experiment/mozaffari2026-employees (all committed)"
+  },
+  "machine_id": "A",
+  "phases": {
+    "A0": {
+      "bytes": 280750080,
+      "capsule": "~/schemalens_env_capsule_20261204.tar",
+      "notes": [
+        "nodes stopped: release version from pinned image (cassandra -v) = 4.1.12",
+        "cassandra.yaml differs across nodes only in per-node addresses",
+        "docker is snap-installed on A",
+        "secret-scan hits reviewed: false positives / stock defaults"
+      ],
+      "ready_confirmed": true,
+      "sent_to": [
+        "B",
+        "C",
+        "D"
+      ],
+      "sha256": "733a4de0bf955dcf04aac062e159039a37c209447c954057faf3e1dcfc448c11",
+      "status": "DONE",
+      "utc": "2026-12-04T03:44:17+00:00"
+    },
+    "A1": {
+      "code": [
+        "code/deadline10.py",
+        "code/oracle10.py",
+        "code/metrics10.py",
+        "code/run10.py",
+        "code/monitor10.py (verbatim copy of monitor7)"
+      ],
+      "oracle_equivalence": {
+        "S0": "416/416 exact",
+        "S1": "416/416 exact",
+        "S2": "416/416 exact (1879047 rows)"
+      },
+      "status": "DONE",
+      "tests": "13/13 step10 + Steps 2-8 (102) + 8D (27)",
+      "utc": "2026-12-04T03:55:02+00:00"
+    },
+    "A2": {
+      "R1": "60 s preliminary (S3 projection 8/12; S2 3/12)",
+      "R2": "not met -> 6/3 rounds kept, limitation declared",
+      "retro": "TR 0 at S0/S1",
+      "status": "DONE",
+      "utc": "2026-12-04T03:57:22+00:00"
+    },
+    "A3": {
+      "bundle": "~/tsbs_dl_bundle_20261204.tar",
+      "bundle_sha256": "abeb00ca04e64fd394dc76c823bef7ad2e75eded7601f40f515fdaf8d8e9bf81",
+      "deadline_s": 60,
+      "freeze_sha256": "5c144032308210444c7e21bf00de123b06a32392b869f47ed714293a4eb8a93b",
+      "pilot": {
+        "incorrect": 0,
+        "r4": {
+          "aligned": [
+            "H1",
+            "H4",
+            "H5",
+            "H3",
+            "H2",
+            "Raw",
+            "B"
+          ],
+          "natural": [
+            "Raw",
+            "H5",
+            "H1",
+            "H4",
+            "H3",
+            "H2",
+            "B"
+          ]
+        },
+        "reps_valid": 5,
+        "timeouts": 0
+      },
+      "projection": {
+        "S2": {
+          "cohorts": "NA",
+          "deadline_s": 60.0,
+          "drain_h": 0.08224999999999999,
+          "fixed_h": 0.16561111111111113,
+          "note": "projection, not a measurement (growth factors from Step 7 S0->S1 roster growth; load/oracle excluded)",
+          "projected_timeouts": 109.66666666666666,
+          "rounds": 6,
+          "timed_h": 15.42033491409443,
+          "total_window_h": 18.238251844221285,
+          "warmup_h": 2.5700558190157405
+        },
+        "S3": {
+          "cohorts": "N",
+          "deadline_s": 60.0,
+          "drain_h": 0.5465,
+          "fixed_h": 0.16561111111111113,
+          "note": "projection, not a measurement (growth factors from Step 7 S0->S1 roster growth; load/oracle excluded)",
+          "projected_timeouts": 728.6666666666666,
+          "rounds": 3,
+          "timed_h": 11.241041365071556,
+          "total_window_h": 15.78297182009541,
+          "warmup_h": 3.747013788357186
+        }
+      },
+      "sent_to": "C",
+      "status": "DONE",
+      "utc": "2026-12-04T06:22:23+00:00"
+    },
+    "A4": {
+      "incorrect": 0,
+      "reps_valid": 5,
+      "run": "runs/S2",
+      "status": "DONE",
+      "timeouts": 108,
+      "utc": "2026-12-05T03:42:46+00:00"
+    },
+    "A5": {
+      "deviations": "PROTOCOL_DEVIATIONS.md",
+      "integrity_after": "identical",
+      "report": "STEP10_TSBS_S2_REPORT.md",
+      "status": "DONE",
+      "tables": "TABLES_FOR_ARTICLE.md",
+      "utc": "2026-12-05T03:42:46+00:00"
+    },
+    "A6": {
+      "have": [
+        "step10_tpcx_S2_hostB_results.tar",
+        "step10_tpcx_S3_hostD_results.tar"
+      ],
+      "need": [
+        "step10_tsbs_S3_hostC_results.tar"
+      ],
+      "status": "DONE",
+      "utc": "2026-12-05T05:18:56+00:00",
+      "inputs": [
+        "step10_tpcx_S2_hostB",
+        "step10_tpcx_S3_hostD",
+        "step10_tsbs_S3_hostC"
+      ],
+      "outputs": [
+        "scales_benchmarks/tsdb/step11_unified_analysis/STEP11_REPORT.md",
+        "scales_benchmarks/tsdb/step11_unified_analysis/TABLES_FOR_ARTICLE.md"
+      ],
+      "integrity_after": "identical (integrity11 + lib10)",
+      "C_incorrect": 0
+    },
+    "INIT": {
+      "status": "DONE",
+      "utc": "2026-12-04T03:40:03+00:00"
+    }
+  },
+  "received": {},
+  "routes": {
+    "B": {
+      "attempts": 1,
+      "ip": "150.162.57.140",
+      "ok": true
+    },
+    "C": {
+      "attempts": 1,
+      "ip": "150.162.57.154",
+      "ok": true
+    },
+    "D": {
+      "attempts": 1,
+      "ip": "150.162.57.169",
+      "ok": true
+    },
+    "utc": "2026-12-04T03:40:02+00:00"
+  },
+  "sent": {
+    "B:schemalens_env_capsule_20261204.tar": {
+      "bytes": 280750080,
+      "host": "hudson_sudo@150.162.57.140",
+      "inbox": "/home/hudson_sudo/Documents/schemalens/schemalens_cassandra/inbox",
+      "sha256": "733a4de0bf955dcf04aac062e159039a37c209447c954057faf3e1dcfc448c11",
+      "utc": "2026-12-04T03:43:53+00:00"
+    },
+    "C:schemalens_env_capsule_20261204.tar": {
+      "bytes": 280750080,
+      "host": "hudson@150.162.57.154",
+      "inbox": "/home/hudson/Documents/schemalens/inbox",
+      "sha256": "733a4de0bf955dcf04aac062e159039a37c209447c954057faf3e1dcfc448c11",
+      "utc": "2026-12-04T03:44:02+00:00"
+    },
+    "C:tsbs_dl_bundle_20261204.tar": {
+      "bytes": 2580480,
+      "host": "hudson@150.162.57.154",
+      "inbox": "/home/hudson/Documents/schemalens/inbox",
+      "sha256": "abeb00ca04e64fd394dc76c823bef7ad2e75eded7601f40f515fdaf8d8e9bf81",
+      "utc": "2026-12-04T06:22:23+00:00"
+    },
+    "D:schemalens_env_capsule_20261204.tar": {
+      "bytes": 280750080,
+      "host": "hudson@150.162.57.169",
+      "inbox": "/home/hudson/schemalens/inbox",
+      "sha256": "733a4de0bf955dcf04aac062e159039a37c209447c954057faf3e1dcfc448c11",
+      "utc": "2026-12-04T03:44:11+00:00"
+    }
+  },
+  "suspend": {
+    "method": "systemctl_mask",
+    "revert": "sudo systemctl unmask sleep.target suspend.target hibernate.target hybrid-sleep.target",
+    "status": "REVERT_PENDING_USER_SUDO",
+    "targets": [
+      "sleep",
+      "suspend",
+      "hibernate",
+      "hybrid-sleep"
+    ],
+    "utc": "2026-12-04T13:33:56+00:00"
+  },
+  "updated_utc": "2026-12-05T03:52:23+00:00"
+}

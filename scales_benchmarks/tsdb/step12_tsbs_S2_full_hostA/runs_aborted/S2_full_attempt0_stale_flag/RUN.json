@@ -1,0 +1,38 @@
+{
+ "cohorts": [
+  "natural",
+  "aligned"
+ ],
+ "created_utc": "2026-12-06T12:42:57+00:00",
+ "deadline_s": 60.0,
+ "deviation_ids": "D1;D2*;D3;D8;D9;D11;D12;D13;D14",
+ "error": "SystemExit('ABORT: disk monitor raised {\"utc\": 1796560772.6211557, \"reasons\": [\"sl_scales_tsdb_rf3_n1 swap.current 1309229056 > 0 (BLOCKED_SWAP_REMEDIATION)\", \"sl_scales_tsdb_rf3_n2 swap.current 1068572672 > 0 (BLOCKED_SWAP_REMEDIATION)\", \"sl_scales_tsdb_rf3_n3 swap.current 1003356160 > 0 (BLOCKED_SWAP_REMEDIATION)\"]}')",
+ "machine_id": "A",
+ "protocol_freeze": {
+  "path": "scales_benchmarks/tsdb/step12_tsbs_S2_full_hostA/PROTOCOL_TSBS_DL_1_1_FREEZE.json",
+  "sha256": "303541327f97bf4eba9cbcda3f1cca30c15b22d2dd0c05a1f8336a00ebe80575"
+ },
+ "protocol_version": "TSBS-DL-1.1",
+ "repetitions": {
+  "1": {
+   "attempts": [
+    {
+     "attempt": 1,
+     "started_utc": "2026-12-06T12:42:58+00:00",
+     "status": "RUNNING",
+     "timers_s": {}
+    }
+   ],
+   "status": "RUNNING"
+  }
+ },
+ "reps": 5,
+ "rounds": 12,
+ "run": "S2_full",
+ "scale": "S2",
+ "seed_base": 20261212,
+ "status": "FAILED",
+ "tag": "e12a02",
+ "traceback": "Traceback (most recent call last):\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_deadline/code/run10.py\", line 210, in measure\n    ok = window(rep, attempt, man, man_p, run_dir, raw_p, scale, scope, R, T, classes, by_class, expected, meta, plans,\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_deadline/code/run10.py\", line 236, in window\n    tm['cold_restart'] = round(E.restart('cluster', 9042), 1)\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step05_cluster/cluster_env.py\", line 147, in restart\n    raise SystemExit('ABORT: disk monitor raised ' + Path(abort_flag).read_text())\nSystemExit: ABORT: disk monitor raised {\"utc\": 1796560772.6211557, \"reasons\": [\"sl_scales_tsdb_rf3_n1 swap.current 1309229056 > 0 (BLOCKED_SWAP_REMEDIATION)\", \"sl_scales_tsdb_rf3_n2 swap.current 1068572672 > 0 (BLOCKED_SWAP_REMEDIATION)\", \"sl_scales_tsdb_rf3_n3 swap.current 1003356160 > 0 (BLOCKED_SWAP_REMEDIATION)\"]}\n",
+ "warmup_rounds": 1
+}

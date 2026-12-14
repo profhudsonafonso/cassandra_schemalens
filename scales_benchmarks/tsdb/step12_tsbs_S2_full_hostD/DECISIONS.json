@@ -1,0 +1,105 @@
+[
+ {
+  "id": "S12E-pre-1",
+  "utc": "2026-12-10T18:01:13Z",
+  "phase": "pre",
+  "machine_id": "D",
+  "decision": "Maquina A instavel (2 quedas de energia: 2026-12-07 e 2026-12-09); TSBS S2 completo, relatorio final do TSBS e consolidacao final transferidos para D por decisao do usuario (2026-12-10). A nao mede: MEASURING de A e residuo de 2026-12-09T18:08Z, sem processo de medicao e sem cluster ativo em A."
+ },
+ {
+  "id": "S12E-pre-2",
+  "utc": "2026-12-10T18:01:13Z",
+  "phase": "pre",
+  "machine_id": "D",
+  "decision": "Conflito de ID: A ja congelou TSBS-DL-1.1a (sha256 293d2c9d...0fa63, 2026-12-09T12:46Z) com um desvio D18 = guarda de isolamento restrita as keyspaces medidas (tarefas em system.* registradas, nao desqualificam). Decisao do usuario (2026-12-10): TSBS-DL-1.2 = 1.1 + D18 (guarda da 1.1a, mesmo ID ja registrado em A) + D19 (TSBS S2 transferido de A para D; 26 variantes medidas em D; medidas S2 da A (Step 10 e parciais do Step 12) fora das metricas de S2, so replicacao entre maquinas)."
+ },
+ {
+  "id": "S12E-pre-3",
+  "utc": "2026-12-10T18:01:13Z",
+  "phase": "pre",
+  "machine_id": "D",
+  "decision": "Painel web novo em D (sl_painel_web/painel_cd.py, porta 8766, somente leitura) mostrando C e D; dados de C lidos por ssh BatchMode a cada 120 s (cat de STATUS.json e STATE.json; sem efeito na medicao de C)."
+ },
+ {
+  "id": "S12E-pre-4",
+  "utc": "2026-12-10T18:01:13Z",
+  "phase": "pre",
+  "machine_id": "D",
+  "decision": "C (outro agente) foi instruido pelo v7 a enviar step12_tsbs_S3_full_hostC_results.tar para a INBOX de A. D vai busca-lo por rota D->C (rsync read-only do outbox/INBOX de C) quando houver .READY, alem de vigiar a propria INBOX, para nao depender de A."
+ },
+ {
+  "id": "S12E-E0-1",
+  "utc": "2026-12-10T20:06:51Z",
+  "phase": "E0",
+  "machine_id": "D",
+  "decision": "E0 completo: 1690 arquivos copiados de A (rsync read-only), sha256 todos iguais (e0/A_side.sha256, e0/verify_D.txt; o unico 'FAILED' e o marcador vazio .READY, nao copiado). Instalados por hardlink apenas diretorios novos no repo de D; extras nao versionados de step07/step08 da A ficam so em /home/hudson/schemalens/from_A. Acrescentado scales_benchmarks_data/tsbs_nested (S0-N, S1-N, S2-N; sha256 OK), que e o caminho de dados do executor e do oraculo do Step 10."
+ },
+ {
+  "id": "S12E-E1-1",
+  "utc": "2026-12-10T20:06:51Z",
+  "phase": "E1",
+  "machine_id": "D",
+  "decision": "Executor code/run12d.py: wrapper do run10 congelado (hash conferido com o freeze 1.0), como run12/run12a da A; guard12.py identico ao da 1.1a (sha 7ca8d7...de); rodadas 7-12 so das 8 variantes do Step 10 por UMA substituicao textual em run10.window (assert de ocorrencia unica). Piloto S1 carregado (tag d12d01, 8/8 PASS na validacao exaustiva vs Step 6); oraculo S1 do Step 10 reutilizado com hash."
+ },
+ {
+  "id": "S12E-E1-2",
+  "utc": "2026-12-10T20:06:51Z",
+  "phase": "E1",
+  "machine_id": "D",
+  "decision": "Preflight S1 falhou em swap_zero: cgroup memory.swap.max = max nos 3 nos (systemd MemorySwapMax=infinity), mesmo problema de C (S12C-SWAPMAX-FIX / S12C-SYSTEMD-SWAPMAX). Correcao sem mudar o ambiente congelado: docker update --memory 6g --memory-swap 6g (HostConfig ja 6g/6g) -> swap.max 0; guarda no run12d re-aplica apos cada reinicio a frio e a cada 60 s se derivar (manifests/SWAP_PIN.jsonl). Pedido ao usuario: sudo setup_sudo_swap_D.sh (systemctl set-property --runtime ... MemorySwapMax=0). Preflight depois: PASSED."
+ },
+ {
+  "id": "S12E-E1-3",
+  "utc": "2026-12-10T20:06:51Z",
+  "phase": "E1",
+  "machine_id": "D",
+  "decision": "Freeze TSBS-DL-1.2 escrito (af9a4bb2...0262) e substituido ANTES de qualquer medicao (ddccb40a...bc53) so para incluir a guarda de swap no run12d.py; o primeiro fica como .superseded_af9a4bb2. Piloto S1 iniciado sob ddccb40a."
+ },
+ {
+  "id": "S12E-E1-4",
+  "utc": "2026-12-10T20:06:51Z",
+  "phase": "E1",
+  "machine_id": "D",
+  "decision": "Containers main-server-* (10, de outros usuarios: Kretzer/Pedro) ativos ha 2 dias em D, ociosos (<4 % CPU cada); usuario avisado antes da medicao. CPU/memoria deles registrados a cada 5 min em manifests/OTHER_CONTAINERS.jsonl durante as medicoes."
+ },
+ {
+  "id": "S12E-E1-5",
+  "text": "Piloto S1 D concluido 5/5 VALID, 0 incorretas. r_D/C (geo CML) = 1.0253 (aligned 1.043, natural 1.008); r_D/A = 0.997. r_C/D = 0.9753 sera usado no crescimento S2->S3 (freeze 1.2). Analise: runs/pilot_S1_D/analysis/MACHINE_RATIOS.*"
+ },
+ {
+  "id": "S12E-E2-0",
+  "text": "Usuario executou setup_sudo_swap_D.sh: MemorySwapMax=0 nos 3 scopes systemd (runtime) e memory.swap.max=0 verificados em 2026-12-10T22:3xZ. Guard do executor mantido como redundancia."
+ },
+ {
+  "id": "S12E-E2-1",
+  "text": "Carga S2 26/26 PASS (LOAD_TIMES.json); PREFLIGHT_S2 PASSED; containers main-server-* ociosos (<1% CPU) as 2026-12-10T23:52Z; campanha S2_full_D iniciada (freeze 1.2 ddccb40a)."
+ },
+ {
+  "id": "S12E-E2-2",
+  "text": "Rep 1 VALID (6487 corretas, 0 incorretas, 41 timeouts censurados pela regra; janela 52562 s). Projecao 5 reps ~73 h (< P3 120 h), fim ~2026-12-14T01Z. Observacao: containers main-server-* (Kretzer/Pedro) sem cpuset tiveram picos periodicos durante a janela (rabbitmq ate ~397% CPU em 8 amostras; mongodb ate ~57% em 27/176 amostras). Guard nao invalidou a janela. Sem mudanca de protocolo (R6); registrar em PROTOCOL_DEVIATIONS como ameaca e fazer analise de sensibilidade excluindo rodadas sobrepostas aos picos."
+ },
+ {
+  "id": "S12E-E2-3",
+  "text": "Rep 2 VALID (6489 corretas, 0 incorretas, 39 timeouts; janela 53103 s). Projecao mantida ~73 h. Vigia do pacote step12_tsbs_S3_full_hostC_results.tar (outbox de C / INBOX de D) ativa; D puxa de C (S12E-pre-4)."
+ },
+ {
+  "id": "S12E-E2-4",
+  "text": "Rep 3 VALID (6484 corretas, 0 incorretas, 44 timeouts). C em checagem D8 da ultima janela."
+ },
+ {
+  "id": "S12E-E2-5",
+  "text": "Rep 4 VALID (6486 corretas, 0 incorretas, 42 timeouts). C: RUN S3_full COMPLETE em 2026-12-12T19:31Z (5 VALID; 3 DISCARDED_GUARD + 2 INTERRUPTED repetidas), mas a sessao do agente de C ficou ociosa antes da fase C3 (analise/pacote); STATUS de C parado em \"checagem D8\". D nao altera C; usuario avisado."
+ },
+ {
+  "id": "S12E-E2-6",
+  "text": "S2_full_D COMPLETE 5/5 VALID, 0 incorretas, 209 timeouts (todos B). Analise analyze12d.py (sha a5eee4bd...) -> STEP12_TSBS_S2_REPORT.md, PROTOCOL_DEVIATIONS.md, TABLES_S2.md. E3 aguarda pacote S3 de C."
+ },
+ {
+  "id": "S12E-E3-1",
+  "text": "Pacote S3 de C recebido na INBOX de D (sha 13b649dd... OK; SHA256SUMS interno OK), instalado em step12_tsbs_S3_full_hostC. Relatorio final TSBS em step12_tsbs_final_report (Pareto S3 3 objetivos pendente: B desligada)."
+ },
+ {
+  "id": "S12E-E4-1",
+  "text": "Consolidacao final em step13_final_full_universe (STEP13_FINAL_REPORT, TABLES_FOR_ARTICLE, ARTICLE_UPDATES_IS/PT). HASHES_AFTER: 0 diferencas. Pendente: Pareto TSBS S3 3 objetivos (B)."
+ }
+]

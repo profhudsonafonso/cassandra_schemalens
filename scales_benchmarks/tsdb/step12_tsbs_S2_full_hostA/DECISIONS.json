@@ -1,0 +1,61 @@
+{
+ "decisions": [
+  {
+   "evidence": "tsbs/v3_unified/PREREGISTRATION_V3.json; Step 7 roster",
+   "id": "S12-UNIVERSE",
+   "note": "",
+   "rule": "D2*/v7 \u00a78 A0.1",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "26 labels of PREREGISTRATION_V3 (24 covers + B + H1-AA); 8 measured in Step 10; 18 new (N01-N18)"
+  },
+  {
+   "evidence": "manifests/REUSED_VALIDATION_S2.json",
+   "id": "S12-ANCHOR-KS",
+   "note": "",
+   "rule": "D13/R7",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "anchors H1 and Raw measured on the Step 10 S2 keyspaces (tag d10a02), after exhaustive validation vs Step 6 (8/8 PASS)"
+  },
+  {
+   "evidence": "step10_tsbs_deadline/runs/S2/analysis/ANALYSIS.json",
+   "id": "S12-AA-FLOOR",
+   "note": "",
+   "rule": "R8/R9",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "no A/A replica in the 20-variant S2 campaign (v7); A/A floor = Step 10 S2 floor per cohort (natural 1.98 %, aligned 3.56 %); R7 thresholds max(floor, 3 %)"
+  },
+  {
+   "evidence": "PROTOCOL_TSBS_DL_1_1_FREEZE.json rules.R9",
+   "id": "S12-CROSS-TIE",
+   "note": "",
+   "rule": "R9",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "cross-campaign pairs (reused Step 10 vs Step 12): unpaired bootstrap over repetitions with the frozen verdict rule"
+  },
+  {
+   "evidence": "step08_final_analysis/pareto_analysis/NOISE_AWARE_FRONTIER.csv",
+   "id": "S12-EPS-WRITE",
+   "note": "",
+   "rule": "R10",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "write tolerance carried over from Step 8 TSBS S1 (0.0496); S2 paired-load sensitivity reported"
+  },
+  {
+   "evidence": "step06_storage_calibration/calibration/tsbs/S3/*/RESULT.json",
+   "id": "S12-S3-REFERENCE",
+   "note": "",
+   "rule": "D15",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "S3 import validation reference = Step 6 S3 digests computed on A (Step 10 C loads matched 8/8)"
+  },
+  {
+   "evidence": "STATE.json suspend",
+   "id": "S12-SUSPEND",
+   "note": "",
+   "rule": "v6 \u00a76",
+   "utc": "2026-12-05T15:47:26+00:00",
+   "value": "systemctl mask needs sudo (asked to the user); gsettings sleep types set to nothing meanwhile"
+  }
+ ],
+ "machine_id": "A"
+}

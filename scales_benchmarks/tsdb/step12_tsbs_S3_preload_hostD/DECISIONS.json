@@ -1,0 +1,44 @@
+{
+ "decisions": [
+  {
+   "id": "S12-D3-1",
+   "utc": "2026-12-06T12:45:00Z",
+   "phase": "D3",
+   "protocol_version": "TSBS-DL-1.1",
+   "machine_id": "D",
+   "decision": "Pacote tsbs_S3_preload_bundle_20261206.tar recebido de A (sha256 c9a5f111…732a OK); extraído na raiz do repositório com --keep-old-files (nenhum arquivo existente sobrescrito); SHA256SUMS do pacote OK; dataset tsbs_cpu_only_cassandra_double.txt.gz OK (o MANIFEST.sha256 também lista tsbs_cpu_only_cassandra.txt.gz, não incluído e não usado pelo freeze); preload12.py check PASS (457 arquivos congelados do repositório iguais)."
+  },
+  {
+   "id": "S12-D3-2",
+   "utc": "2026-12-06T12:50:00Z",
+   "phase": "D3",
+   "protocol_version": "TSBS-DL-1.1",
+   "machine_id": "D",
+   "decision": "Formato do pacote enviado a C (não definido no v7): C:INBOX/preload/<variante>/ com <variante>_node{1,2,3}.tar (conteúdo de <ks>/<table_dir>/snapshots/<tag>/ re-enraizado em <table_dir>/), MANIFEST.json (keyspace, tag, tabelas, arquivos, hashes, validação da carga) e SHA256SUMS; arquivos via .part + sha remoto + mv; DONE.READY por último, após sha256sum -c remoto. Snapshot temporário apagado (nodetool clearsnapshot -t <tag> -- <ks>) só após IMPORTED_OK de C. Script preload_loop_D.py."
+  },
+  {
+   "id": "S12-D3-3",
+   "utc": "2026-12-06T13:16:00Z",
+   "phase": "D3",
+   "protocol_version": "TSBS-DL-1.1",
+   "machine_id": "D",
+   "decision": "Shards: 1000 x 40 hosts, PASS (fonte, linhas e digests iguais aos de A). Primeira chamada 'load --machine D Raw' recusada pelo argparse do preload12.py (posicional depois da opção) antes de qualquer carga; refeita como 'load Raw --machine D' (sem alterar código). Calibração D17: Raw (H_4c07db3d50ba) carregado e validado (loader digest = Step 6 PASS; varredura exaustiva vs Step 6 PASS); 86 400 000 escritas; load_seconds = 1382.94 s (wall 1383.0 s; total com flush e validação 1467.5 s). Não enviado a C (C usa o seu próprio Raw). Keyspace v1tsbs_e12b3a_h_4c07db3d50ba permanece em D."
+  },
+  {
+   "id": "S12-D3-4",
+   "utc": "2026-12-06T13:18:00Z",
+   "phase": "D3",
+   "protocol_version": "TSBS-DL-1.1",
+   "machine_id": "D",
+   "decision": "Teste local de snapshot+empacotamento no Raw (tag step12_preload_test, ~0,99 GB por nó, SHA256SUMS OK), depois nodetool clearsnapshot só dessa tag e remoção da área de teste. Fila de C: 18 variantes (freeze file sha 303541…0575 igual ao de D); 2 já reservadas por outras máquinas ao iniciar o laço."
+  },
+  {
+   "id": "S12-D3-5",
+   "utc": "2026-12-06T17:38:27Z",
+   "phase": "D3",
+   "protocol_version": "TSBS-DL-1.1",
+   "machine_id": "D",
+   "decision": "Laço encerrado (fila de C esgotada, 18/18 reservadas). D carregou e enviou 8 variantes; todas IMPORTED_OK em C; snapshots temporários step12_preload_<label> apagados só após IMPORTED_OK e tars de staging removidos (MANIFEST/SHA256SUMS mantidos). Keyspaces carregados permanecem em D. Sem retries, sem P1–P4."
+  }
+ ]
+}
