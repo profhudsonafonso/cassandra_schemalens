@@ -1,0 +1,51 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S0",
+ "deployment": "H_4c07db3d50ba",
+ "seconds": 1.6,
+ "ignored_statements": {
+  "SELECT": 1,
+  "CREATE": 1
+ },
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "ts0_cpu_metric_raw": {
+   "partition_key": [
+    "hostname",
+    "metric_name"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "timestamp_ns": "bigint",
+    "value": "double",
+    "timestamp_ns)": ""
+   },
+   "emitted_mutations": 86400,
+   "distinct_full_primary_keys": 86400,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "timestamp_ns": [
+     "int"
+    ],
+    "value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 2950560,
+   "logical_bytes_declared_type": 2950560
+  }
+ }
+}

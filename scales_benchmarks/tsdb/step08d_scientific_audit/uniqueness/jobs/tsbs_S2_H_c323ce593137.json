@@ -1,0 +1,212 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S2",
+ "deployment": "H_c323ce593137",
+ "seconds": 297.6,
+ "ignored_statements": {
+  "SELECT": 100,
+  "CREATE": 100
+ },
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "ts0_cpu_metric_raw": {
+   "partition_key": [
+    "hostname",
+    "metric_name"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "timestamp_ns": "bigint",
+    "value": "double",
+    "timestamp_ns)": ""
+   },
+   "emitted_mutations": 8640000,
+   "distinct_full_primary_keys": 8640000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "timestamp_ns": [
+     "int"
+    ],
+    "value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 312098400,
+   "logical_bytes_declared_type": 312098400
+  },
+  "ts2_cpu_wide_1d": {
+   "partition_key": [
+    "hostname",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "bucket_day": "date",
+    "timestamp_ns": "bigint",
+    "usage_user": "double",
+    "usage_system": "double",
+    "usage_idle": "double",
+    "usage_nice": "double",
+    "usage_iowait": "double",
+    "usage_irq": "double",
+    "usage_softirq": "double",
+    "usage_steal": "double",
+    "usage_guest": "double",
+    "usage_guest_nice": "double",
+    "timestamp_ns)": ""
+   },
+   "emitted_mutations": 864000,
+   "distinct_full_primary_keys": 864000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "bucket_day": [
+     "date"
+    ],
+    "timestamp_ns": [
+     "int"
+    ],
+    "usage_user": [
+     "float"
+    ],
+    "usage_system": [
+     "float"
+    ],
+    "usage_idle": [
+     "float"
+    ],
+    "usage_nice": [
+     "float"
+    ],
+    "usage_iowait": [
+     "float"
+    ],
+    "usage_irq": [
+     "float"
+    ],
+    "usage_softirq": [
+     "float"
+    ],
+    "usage_steal": [
+     "float"
+    ],
+    "usage_guest": [
+     "float"
+    ],
+    "usage_guest_nice": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 87024240,
+   "logical_bytes_declared_type": 87024240
+  },
+  "ts5_cpu_max_by_host_hour": {
+   "partition_key": [
+    "hostname",
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "hour_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "bucket_day": "date",
+    "hour_ns": "bigint",
+    "max_value": "double",
+    "hour_ns)": ""
+   },
+   "emitted_mutations": 1440000,
+   "distinct_full_primary_keys": 1440000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "bucket_day": [
+     "date"
+    ],
+    "hour_ns": [
+     "int"
+    ],
+    "max_value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 57776400,
+   "logical_bytes_declared_type": 57776400
+  },
+  "ts5_cpu_sum_count_by_host_hour": {
+   "partition_key": [
+    "hostname",
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "hour_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "bucket_day": "date",
+    "hour_ns": "bigint",
+    "value_sum": "double",
+    "sample_count": "bigint",
+    "hour_ns)": ""
+   },
+   "emitted_mutations": 1440000,
+   "distinct_full_primary_keys": 1440000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "bucket_day": [
+     "date"
+    ],
+    "hour_ns": [
+     "int"
+    ],
+    "value_sum": [
+     "float"
+    ],
+    "sample_count": [
+     "int"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 69296400,
+   "logical_bytes_declared_type": 69296400
+  }
+ }
+}

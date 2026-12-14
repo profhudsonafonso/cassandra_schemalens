@@ -1,0 +1,138 @@
+scenario,run,component,seconds,hours,evidence,source,note
+tpcx_S0,dataset,dataset_generation,,,NOT_RECORDED,scales_benchmarks_data/generation_chain.log,Step 3 file; the TPCx harness regenerates events in memory (frozen generator) during the run
+tpcx_S0,correctness/run1 (COMPLETE),wall_total,320.9,0.089,MEASURED,step07_performance/correctness/tpcx_S0/run1_RUN7.json,12 accepted windows
+tpcx_S0,correctness/run1 (COMPLETE),materialization_seed_load,32.5,0.009,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S0,correctness/run1 (COMPLETE),ingestion_measured_window,10.3,0.003,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S0,correctness/run1 (COMPLETE),measured_query_execution,0.8,0.0,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S0,correctness/run1 (COMPLETE),restart_drain_stop_healthy,95.7,0.027,MEASURED,run1_adapter_logs/RESTARTS.jsonl,"1 cold restarts; drain 20 s (flush of memtables), stop 20 s, healthy wait 18 s"
+tpcx_S0,correctness/run1 (COMPLETE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S0,correctness/run1 (COMPLETE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S0,correctness/run1 (COMPLETE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S0,correctness/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S0,correctness/run1 (COMPLETE),residual_untimed,182.4,0.051,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S0,correctness/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S0,correctness/run1 (COMPLETE),outbox_disk_bytes,19898368,5527.324,MEASURED,step07_performance/correctness/tpcx_S0/run1/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tpcx_S0,benchmark/run1 (COMPLETE),wall_total,2335.8,0.649,MEASURED,step07_performance/benchmark/tpcx/S0/run1_RUN7.json,60 accepted windows
+tpcx_S0,benchmark/run1 (COMPLETE),materialization_seed_load,161.5,0.045,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S0,benchmark/run1 (COMPLETE),ingestion_measured_window,625.3,0.174,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S0,benchmark/run1 (COMPLETE),measured_query_execution,31.6,0.009,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S0,benchmark/run1 (COMPLETE),restart_drain_stop_healthy,480.9,0.134,MEASURED,run1_adapter_logs/RESTARTS.jsonl,"5 cold restarts; drain 99 s (flush of memtables), stop 102 s, healthy wait 89 s"
+tpcx_S0,benchmark/run1 (COMPLETE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S0,benchmark/run1 (COMPLETE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S0,benchmark/run1 (COMPLETE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S0,benchmark/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S0,benchmark/run1 (COMPLETE),residual_untimed,1068.1,0.297,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S0,benchmark/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S0,benchmark/run1 (COMPLETE),outbox_disk_bytes,365936640,101649.067,MEASURED,step07_performance/benchmark/tpcx/S0/run1/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tpcx_S1,dataset,dataset_generation,1.1,0.0,MEASURED,scales_benchmarks_data/generation_chain.log,Step 3 file; the TPCx harness regenerates events in memory (frozen generator) during the run
+tpcx_S1,correctness/run1 (COMPLETE),wall_total,1005.2,0.279,MEASURED,step07_performance/correctness/tpcx_S1/run1_RUN7.json,12 accepted windows
+tpcx_S1,correctness/run1 (COMPLETE),materialization_seed_load,526.5,0.146,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S1,correctness/run1 (COMPLETE),ingestion_measured_window,164.8,0.046,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S1,correctness/run1 (COMPLETE),measured_query_execution,3.3,0.001,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S1,correctness/run1 (COMPLETE),restart_drain_stop_healthy,96.3,0.027,MEASURED,run1_adapter_logs/RESTARTS.jsonl,"1 cold restarts; drain 20 s (flush of memtables), stop 20 s, healthy wait 18 s"
+tpcx_S1,correctness/run1 (COMPLETE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S1,correctness/run1 (COMPLETE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S1,correctness/run1 (COMPLETE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S1,correctness/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S1,correctness/run1 (COMPLETE),residual_untimed,217.5,0.06,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S1,correctness/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S1,correctness/run1 (COMPLETE),outbox_disk_bytes,197173248,54770.347,MEASURED,step07_performance/correctness/tpcx_S1/run1/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tpcx_S1,benchmark/run1 (COMPLETE),wall_total,14420.7,4.006,MEASURED,step07_performance/benchmark/tpcx/S1/run1_RUN7.json,60 accepted windows
+tpcx_S1,benchmark/run1 (COMPLETE),materialization_seed_load,2481.7,0.689,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S1,benchmark/run1 (COMPLETE),ingestion_measured_window,10201.8,2.834,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S1,benchmark/run1 (COMPLETE),measured_query_execution,143.5,0.04,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S1,benchmark/run1 (COMPLETE),restart_drain_stop_healthy,505.1,0.14,MEASURED,run1_adapter_logs/RESTARTS.jsonl,"5 cold restarts; drain 98 s (flush of memtables), stop 101 s, healthy wait 107 s"
+tpcx_S1,benchmark/run1 (COMPLETE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S1,benchmark/run1 (COMPLETE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S1,benchmark/run1 (COMPLETE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S1,benchmark/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S1,benchmark/run1 (COMPLETE),residual_untimed,1232.1,0.342,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S1,benchmark/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S1,benchmark/run1 (COMPLETE),outbox_disk_bytes,3657502720,1015972.978,MEASURED,step07_performance/benchmark/tpcx/S1/run1/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tpcx_S2,dataset,dataset_generation,10.8,0.003,MEASURED,scales_benchmarks_data/generation_chain.log,Step 3 file; the TPCx harness regenerates events in memory (frozen generator) during the run
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),wall_total,,,MEASURED,step07_performance/correctness/tpcx_S2/run1_RUN7.json,10 accepted windows
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),materialization_seed_load,7457.2,2.071,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),ingestion_measured_window,2363.2,0.656,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),measured_query_execution,15.2,0.004,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),restart_drain_stop_healthy,104.2,0.029,MEASURED,run1_adapter_logs/RESTARTS.jsonl,"1 cold restarts; drain 20 s (flush of memtables), stop 20 s, healthy wait 26 s"
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),residual_untimed,,,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S2,correctness/run1 (FAILED_INFRASTRUCTURE),outbox_disk_bytes,1774657232,492960.342,MEASURED,step07_performance/correctness/tpcx_S2/run1/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tpcx_S2,correctness/run2 (COMPLETE),wall_total,11490.3,3.192,MEASURED,step07_performance/correctness/tpcx_S2/run2_RUN7.json,12 accepted windows
+tpcx_S2,correctness/run2 (COMPLETE),materialization_seed_load,8422.2,2.34,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S2,correctness/run2 (COMPLETE),ingestion_measured_window,2703.3,0.751,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S2,correctness/run2 (COMPLETE),measured_query_execution,18.4,0.005,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S2,correctness/run2 (COMPLETE),restart_drain_stop_healthy,104.0,0.029,MEASURED,run2_adapter_logs/RESTARTS.jsonl,"1 cold restarts; drain 20 s (flush of memtables), stop 21 s, healthy wait 25 s"
+tpcx_S2,correctness/run2 (COMPLETE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S2,correctness/run2 (COMPLETE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S2,correctness/run2 (COMPLETE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S2,correctness/run2 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S2,correctness/run2 (COMPLETE),residual_untimed,260.8,0.072,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S2,correctness/run2 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run2_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S2,correctness/run2 (COMPLETE),outbox_disk_bytes,1974493184,548470.329,MEASURED,step07_performance/correctness/tpcx_S2/run2/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),wall_total,14345.8,3.985,MEASURED,step07_performance/benchmark/tpcx/S2/run1_RUN7.json,2 accepted windows
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),materialization_seed_load,889.4,0.247,MEASURED,manifest runs[].seed_load_seconds,synchronous inserts into every table + SQLite outbox commit per event
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),ingestion_measured_window,4566.2,1.268,MEASURED,manifest runs[].ingest_seconds,synchronous dynamic ingestion with 2 concurrent reader threads
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),ingestion_discarded_attempts,6925.0,1.924,MEASURED,manifests/TPCX_S2_FINDING.json window_s,isolation guard failed (self-induced compaction)
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),measured_query_execution,63.9,0.018,MEASURED,raw_reads.csv latency sum,CONCURRENT with ingestion (overlaps the ingestion window; not additive)
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),restart_drain_stop_healthy,107.6,0.03,MEASURED,run1_adapter_logs/RESTARTS.jsonl,"1 cold restarts; drain 20 s (flush of memtables), stop 21 s, healthy wait 26 s"
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),warmup,,,NOT_RECORDED,workload.warmup_reads=10,inside the residual; 10 untimed reads per window
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),oracle_and_correctness_checks,,,NOT_RECORDED,measure.run_variant,"seed verify (strict count), probe/oracle comparison outside the timer, count_all + full audit of all records: inside the residual"
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),outbox_operations,,,NOT_RECORDED,outboxes/*.sqlite,per-event SQLite commits are inside seed/ingestion; outbox disk measured: see outbox_disk_bytes row
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),flush_and_compaction,,,NOT_RECORDED,"E.flush, flush_gate, tablestats",two flushes + gate + tablestats per window: inside the residual (drain at restart is measured above)
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),residual_untimed,1857.6,0.516,DERIVED_RESIDUAL,wall - seed - ingestion - restarts,"keyspace creation, seed verification, warm-up, flushes and gates, count + full audit, tablestats, outbox close, bookkeeping"
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar on CPUs 22-23; no added wall time
+tpcx_S2,benchmark/run1 (FAILED_INFRASTRUCTURE),outbox_disk_bytes,2934251520,815069.867,MEASURED,step07_performance/benchmark/tpcx/S2/run1/outboxes,bytes (not seconds): SQLite ledgers kept for audit
+tsbs_S0,dataset,dataset_generation,,,NOT_RECORDED,scales_benchmarks_data/generation_chain.log,S0 generated in Step 3 before the chain log
+tsbs_S0,correctness/run1 (FAILED_INFRASTRUCTURE),wall_total,105.1,0.029,MEASURED,step07_performance/correctness/tsbs_S0/run1_RUN7.json,
+tsbs_S0,correctness/run2 (FAILED_INFRASTRUCTURE),wall_total,120.2,0.033,MEASURED,step07_performance/correctness/tsbs_S0/run2_RUN7.json,
+tsbs_S0,correctness/run3 (COMPLETE),wall_total,930.2,0.258,MEASURED,step07_performance/correctness/tsbs_S0/run3_RUN7.json,
+tsbs_S0,correctness/run3 (COMPLETE),materialization_load,276.3,0.077,MEASURED,load.csv load_seconds,26 deployments loaded sequentially
+tsbs_S0,correctness/run3 (COMPLETE),restart_drain_stop_healthy,96.1,0.027,MEASURED,manifest repetitions[].restart_seconds,1 cold restarts
+tsbs_S0,correctness/run3 (COMPLETE),measured_query_execution,86.5,0.024,MEASURED,raw_latencies.csv latency sum,832 timed executions per rep
+tsbs_S0,correctness/run3 (COMPLETE),warmup,0.0,0.0,ESTIMATE,measured latency x warmup/rounds,0 untimed rounds inside the window
+tsbs_S0,correctness/run3 (COMPLETE),client_overhead_in_window,3.2,0.001,DERIVED_RESIDUAL,window_seconds - measured - warm-up estimate,"Python result comparison with the oracle per execution, shuffling, bookkeeping"
+tsbs_S0,correctness/run3 (COMPLETE),oracle_precheck_all_routes,259.6,0.072,ESTIMATE,measured latency x 3/rounds,every instance on every route before each window (96 x 26 executions)
+tsbs_S0,correctness/run3 (COMPLETE),residual_untimed,208.5,0.058,DERIVED_RESIDUAL,wall - load - windows - restarts - precheck estimate,"dataset parse, oracle precomputation (Oracle(events) + 96 answers), keyspace/DDL, initial flush + compaction wait, flush gates, tablestats, storage measurement"
+tsbs_S0,correctness/run3 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,E.flush / E.wait_compactions / flush_gate,inside the residual
+tsbs_S0,correctness/run3 (COMPLETE),ingestion,,,NOT_RECORDED,n/a,TSBS has no dynamic ingestion phase
+tsbs_S0,correctness/run3 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run3_monitor.csv,sampling sidecar; no added wall time
+tsbs_S0,benchmark/run1 (COMPLETE),wall_total,8940.3,2.483,MEASURED,step07_performance/benchmark/tsbs/S0-N/run1_RUN7.json,
+tsbs_S0,benchmark/run1 (COMPLETE),materialization_load,281.7,0.078,MEASURED,load.csv load_seconds,26 deployments loaded sequentially
+tsbs_S0,benchmark/run1 (COMPLETE),restart_drain_stop_healthy,486.6,0.135,MEASURED,manifest repetitions[].restart_seconds,5 cold restarts
+tsbs_S0,benchmark/run1 (COMPLETE),measured_query_execution,5633.2,1.565,MEASURED,raw_latencies.csv latency sum,9984 timed executions per rep
+tsbs_S0,benchmark/run1 (COMPLETE),warmup,938.9,0.261,ESTIMATE,measured latency x warmup/rounds,2 untimed rounds inside the window
+tsbs_S0,benchmark/run1 (COMPLETE),client_overhead_in_window,-3.2,-0.001,DERIVED_RESIDUAL,window_seconds - measured - warm-up estimate,"Python result comparison with the oracle per execution, shuffling, bookkeeping"
+tsbs_S0,benchmark/run1 (COMPLETE),oracle_precheck_all_routes,1408.3,0.391,ESTIMATE,measured latency x 3/rounds,every instance on every route before each window (96 x 26 executions)
+tsbs_S0,benchmark/run1 (COMPLETE),residual_untimed,194.9,0.054,DERIVED_RESIDUAL,wall - load - windows - restarts - precheck estimate,"dataset parse, oracle precomputation (Oracle(events) + 96 answers), keyspace/DDL, initial flush + compaction wait, flush gates, tablestats, storage measurement"
+tsbs_S0,benchmark/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,E.flush / E.wait_compactions / flush_gate,inside the residual
+tsbs_S0,benchmark/run1 (COMPLETE),ingestion,,,NOT_RECORDED,n/a,TSBS has no dynamic ingestion phase
+tsbs_S0,benchmark/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar; no added wall time
+tsbs_S1,dataset,dataset_generation,119.6,0.033,MEASURED,scales_benchmarks_data/generation_chain.log,S0 generated in Step 3 before the chain log
+tsbs_S1,correctness/run1 (COMPLETE),wall_total,3745.2,1.04,MEASURED,step07_performance/correctness/tsbs_S1/run1_RUN7.json,
+tsbs_S1,correctness/run1 (COMPLETE),materialization_load,734.7,0.204,MEASURED,load.csv load_seconds,26 deployments loaded sequentially
+tsbs_S1,correctness/run1 (COMPLETE),restart_drain_stop_healthy,103.4,0.029,MEASURED,manifest repetitions[].restart_seconds,1 cold restarts
+tsbs_S1,correctness/run1 (COMPLETE),measured_query_execution,675.8,0.188,MEASURED,raw_latencies.csv latency sum,832 timed executions per rep
+tsbs_S1,correctness/run1 (COMPLETE),warmup,0.0,0.0,ESTIMATE,measured latency x warmup/rounds,0 untimed rounds inside the window
+tsbs_S1,correctness/run1 (COMPLETE),client_overhead_in_window,5.3,0.001,DERIVED_RESIDUAL,window_seconds - measured - warm-up estimate,"Python result comparison with the oracle per execution, shuffling, bookkeeping"
+tsbs_S1,correctness/run1 (COMPLETE),oracle_precheck_all_routes,2027.4,0.563,ESTIMATE,measured latency x 3/rounds,every instance on every route before each window (96 x 26 executions)
+tsbs_S1,correctness/run1 (COMPLETE),residual_untimed,198.6,0.055,DERIVED_RESIDUAL,wall - load - windows - restarts - precheck estimate,"dataset parse, oracle precomputation (Oracle(events) + 96 answers), keyspace/DDL, initial flush + compaction wait, flush gates, tablestats, storage measurement"
+tsbs_S1,correctness/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,E.flush / E.wait_compactions / flush_gate,inside the residual
+tsbs_S1,correctness/run1 (COMPLETE),ingestion,,,NOT_RECORDED,n/a,TSBS has no dynamic ingestion phase
+tsbs_S1,correctness/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar; no added wall time
+tsbs_S1,benchmark/run1 (COMPLETE),wall_total,71271.3,19.798,MEASURED,step07_performance/benchmark/tsbs/S1-N/run1_RUN7.json,
+tsbs_S1,benchmark/run1 (COMPLETE),materialization_load,728.1,0.202,MEASURED,load.csv load_seconds,26 deployments loaded sequentially
+tsbs_S1,benchmark/run1 (COMPLETE),restart_drain_stop_healthy,618.9,0.172,MEASURED,manifest repetitions[].restart_seconds,6 cold restarts
+tsbs_S1,benchmark/run1 (COMPLETE),measured_query_execution,41026.2,11.396,MEASURED,raw_latencies.csv latency sum,9984 timed executions per rep
+tsbs_S1,benchmark/run1 (COMPLETE),warmup,6837.7,1.899,ESTIMATE,measured latency x warmup/rounds,2 untimed rounds inside the window
+tsbs_S1,benchmark/run1 (COMPLETE),client_overhead_in_window,9544.7,2.651,DERIVED_RESIDUAL,window_seconds - measured - warm-up estimate,"Python result comparison with the oracle per execution, shuffling, bookkeeping"
+tsbs_S1,benchmark/run1 (COMPLETE),oracle_precheck_all_routes,10256.5,2.849,ESTIMATE,measured latency x 3/rounds,every instance on every route before each window (96 x 26 executions)
+tsbs_S1,benchmark/run1 (COMPLETE),residual_untimed,2259.1,0.628,DERIVED_RESIDUAL,wall - load - windows - restarts - precheck estimate,"dataset parse, oracle precomputation (Oracle(events) + 96 answers), keyspace/DDL, initial flush + compaction wait, flush gates, tablestats, storage measurement"
+tsbs_S1,benchmark/run1 (COMPLETE),flush_and_compaction,,,NOT_RECORDED,E.flush / E.wait_compactions / flush_gate,inside the residual
+tsbs_S1,benchmark/run1 (COMPLETE),ingestion,,,NOT_RECORDED,n/a,TSBS has no dynamic ingestion phase
+tsbs_S1,benchmark/run1 (COMPLETE),infrastructure_monitoring,0.0,0.0,CONCURRENT,run1_monitor.csv,sampling sidecar; no added wall time
+all,step07 cleanup (Step 6 keyspaces),cleanup,1057.6,0.294,MEASURED,step07 manifests/CLEANUP_LOG.json,166 keyspaces dropped

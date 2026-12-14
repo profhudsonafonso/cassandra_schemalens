@@ -1,0 +1,48 @@
+{
+ "benchmark": "iot",
+ "scale": "S1",
+ "deployment": "R3H_934e5af2474c",
+ "seconds": 9.6,
+ "ignored_statements": {},
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "ts0_iot_raw": {
+   "partition_key": [
+    "device_id",
+    "sensor_name"
+   ],
+   "clustering_key": [
+    "timestamp_ms"
+   ],
+   "types": {
+    "device_id": "text",
+    "sensor_name": "text",
+    "timestamp_ms": "bigint",
+    "value_double": "double",
+    "timestamp_ms))": "with"
+   },
+   "emitted_mutations": 540000,
+   "distinct_full_primary_keys": 540000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "device_id": [
+     "str"
+    ],
+    "sensor_name": [
+     "str"
+    ],
+    "timestamp_ms": [
+     "int"
+    ],
+    "value_double": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 12360000,
+   "logical_bytes_declared_type": 12360000
+  }
+ }
+}

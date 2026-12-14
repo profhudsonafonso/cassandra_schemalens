@@ -1,0 +1,176 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S3",
+ "deployment": "H_4fcba41a497a",
+ "seconds": 2088.8,
+ "ignored_statements": {
+  "SELECT": 1000,
+  "CREATE": 1000
+ },
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "ts0_cpu_metric_raw": {
+   "partition_key": [
+    "hostname",
+    "metric_name"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "timestamp_ns": "bigint",
+    "value": "double",
+    "timestamp_ns)": ""
+   },
+   "emitted_mutations": 86400000,
+   "distinct_full_primary_keys": 86400000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "timestamp_ns": [
+     "int"
+    ],
+    "value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 3207362400,
+   "logical_bytes_declared_type": 3207362400
+  },
+  "ts5_cpu_global_max_minute": {
+   "partition_key": [
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "minute_ns"
+   ],
+   "types": {
+    "metric_name": "text",
+    "bucket_day": "date",
+    "minute_ns": "bigint",
+    "max_value": "double",
+    "minute_ns)": ""
+   },
+   "emitted_mutations": 216000,
+   "distinct_full_primary_keys": 216,
+   "repeated_full_pk_mutations": 215784,
+   "null_cells": {},
+   "python_types": {
+    "metric_name": [
+     "str"
+    ],
+    "bucket_day": [
+     "date"
+    ],
+    "minute_ns": [
+     "int"
+    ],
+    "max_value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 6480000,
+   "logical_bytes_declared_type": 6480000
+  },
+  "ts5_cpu_max_by_host_hour": {
+   "partition_key": [
+    "hostname",
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "hour_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "bucket_day": "date",
+    "hour_ns": "bigint",
+    "max_value": "double",
+    "hour_ns)": ""
+   },
+   "emitted_mutations": 14400000,
+   "distinct_full_primary_keys": 14400000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "bucket_day": [
+     "date"
+    ],
+    "hour_ns": [
+     "int"
+    ],
+    "max_value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 592160400,
+   "logical_bytes_declared_type": 592160400
+  },
+  "ts5_cpu_sum_count_by_host_hour": {
+   "partition_key": [
+    "hostname",
+    "metric_name",
+    "bucket_day"
+   ],
+   "clustering_key": [
+    "hour_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "bucket_day": "date",
+    "hour_ns": "bigint",
+    "value_sum": "double",
+    "sample_count": "bigint",
+    "hour_ns)": ""
+   },
+   "emitted_mutations": 14400000,
+   "distinct_full_primary_keys": 14400000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "bucket_day": [
+     "date"
+    ],
+    "hour_ns": [
+     "int"
+    ],
+    "value_sum": [
+     "float"
+    ],
+    "sample_count": [
+     "int"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 707360400,
+   "logical_bytes_declared_type": 707360400
+  }
+ }
+}

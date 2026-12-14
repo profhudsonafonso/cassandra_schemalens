@@ -1,0 +1,45 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S1",
+ "deployment": "B_tsbs_series_bigint",
+ "seconds": 11.3,
+ "ignored_statements": {
+  "SELECT": 10,
+  "CREATE": 10
+ },
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "baseline_series_bigint": {
+   "partition_key": [
+    "series_id"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "types": {
+    "series_id": "text",
+    "timestamp_ns": "bigint",
+    "value": "bigint"
+   },
+   "emitted_mutations": 864000,
+   "distinct_full_primary_keys": 864000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "series_id": [
+     "str"
+    ],
+    "timestamp_ns": [
+     "int"
+    ],
+    "value": [
+     "int"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 173622960,
+   "logical_bytes_declared_type": 173622960
+  }
+ }
+}

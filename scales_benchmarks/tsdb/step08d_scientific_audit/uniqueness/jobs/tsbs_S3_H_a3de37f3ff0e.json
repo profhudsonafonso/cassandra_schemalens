@@ -1,0 +1,164 @@
+{
+ "benchmark": "tsbs",
+ "scale": "S3",
+ "deployment": "H_a3de37f3ff0e",
+ "seconds": 1500.3,
+ "ignored_statements": {
+  "SELECT": 1000,
+  "CREATE": 1000
+ },
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "ts0_cpu_metric_raw": {
+   "partition_key": [
+    "hostname",
+    "metric_name"
+   ],
+   "clustering_key": [
+    "timestamp_ns"
+   ],
+   "types": {
+    "hostname": "text",
+    "metric_name": "text",
+    "timestamp_ns": "bigint",
+    "value": "double",
+    "timestamp_ns)": ""
+   },
+   "emitted_mutations": 86400000,
+   "distinct_full_primary_keys": 86400000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "hostname": [
+     "str"
+    ],
+    "metric_name": [
+     "str"
+    ],
+    "timestamp_ns": [
+     "int"
+    ],
+    "value": [
+     "float"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 3207362400,
+   "logical_bytes_declared_type": 3207362400
+  },
+  "ts6_cpu_by_hour_host": {
+   "partition_key": [
+    "bucket_day",
+    "hour_ns"
+   ],
+   "clustering_key": [
+    "hostname"
+   ],
+   "types": {
+    "bucket_day": "date",
+    "hour_ns": "bigint",
+    "hostname": "text",
+    "sum_usage_user": "double",
+    "count_usage_user": "bigint",
+    "sum_usage_system": "double",
+    "count_usage_system": "bigint",
+    "sum_usage_idle": "double",
+    "count_usage_idle": "bigint",
+    "sum_usage_nice": "double",
+    "count_usage_nice": "bigint",
+    "sum_usage_iowait": "double",
+    "count_usage_iowait": "bigint",
+    "sum_usage_irq": "double",
+    "count_usage_irq": "bigint",
+    "sum_usage_softirq": "double",
+    "count_usage_softirq": "bigint",
+    "sum_usage_steal": "double",
+    "count_usage_steal": "bigint",
+    "sum_usage_guest": "double",
+    "count_usage_guest": "bigint",
+    "sum_usage_guest_nice": "double",
+    "count_usage_guest_nice": "bigint",
+    "hostname)": ""
+   },
+   "emitted_mutations": 1440000,
+   "distinct_full_primary_keys": 1440000,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "bucket_day": [
+     "date"
+    ],
+    "hour_ns": [
+     "int"
+    ],
+    "hostname": [
+     "str"
+    ],
+    "sum_usage_user": [
+     "float"
+    ],
+    "count_usage_user": [
+     "int"
+    ],
+    "sum_usage_system": [
+     "float"
+    ],
+    "count_usage_system": [
+     "int"
+    ],
+    "sum_usage_idle": [
+     "float"
+    ],
+    "count_usage_idle": [
+     "int"
+    ],
+    "sum_usage_nice": [
+     "float"
+    ],
+    "count_usage_nice": [
+     "int"
+    ],
+    "sum_usage_iowait": [
+     "float"
+    ],
+    "count_usage_iowait": [
+     "int"
+    ],
+    "sum_usage_irq": [
+     "float"
+    ],
+    "count_usage_irq": [
+     "int"
+    ],
+    "sum_usage_softirq": [
+     "float"
+    ],
+    "count_usage_softirq": [
+     "int"
+    ],
+    "sum_usage_steal": [
+     "float"
+    ],
+    "count_usage_steal": [
+     "int"
+    ],
+    "sum_usage_guest": [
+     "float"
+    ],
+    "count_usage_guest": [
+     "int"
+    ],
+    "sum_usage_guest_nice": [
+     "float"
+    ],
+    "count_usage_guest_nice": [
+     "int"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 261680040,
+   "logical_bytes_declared_type": 261680040
+  }
+ }
+}

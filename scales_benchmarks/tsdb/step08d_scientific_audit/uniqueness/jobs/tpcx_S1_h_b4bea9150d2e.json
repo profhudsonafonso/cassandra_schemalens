@@ -1,0 +1,65 @@
+{
+ "benchmark": "tpcx",
+ "scale": "S1",
+ "deployment": "h_b4bea9150d2e",
+ "seconds": 8.2,
+ "ignored_statements": {
+  "SELECT": 1,
+  "CREATE": 1
+ },
+ "unsupported_statements": {},
+ "unsupported_examples": [],
+ "tables": {
+  "ts1_series_60s": {
+   "partition_key": [
+    "driver_system_id",
+    "sensor_name",
+    "bucket_start_ms"
+   ],
+   "clustering_key": [
+    "event_ts",
+    "event_id"
+   ],
+   "types": {
+    "driver_system_id": "text",
+    "sensor_name": "text",
+    "event_ts": "bigint",
+    "event_id": "asc",
+    "sensor_reading": "double",
+    "padding": "text",
+    "bucket_start_ms": "bigint",
+    "event_id)": ""
+   },
+   "emitted_mutations": 37800,
+   "distinct_full_primary_keys": 37800,
+   "repeated_full_pk_mutations": 0,
+   "null_cells": {},
+   "python_types": {
+    "driver_system_id": [
+     "str"
+    ],
+    "sensor_name": [
+     "str"
+    ],
+    "event_ts": [
+     "int"
+    ],
+    "event_id": [
+     "UUID"
+    ],
+    "sensor_reading": [
+     "float"
+    ],
+    "padding": [
+     "str"
+    ],
+    "bucket_start_ms": [
+     "int"
+    ]
+   },
+   "type_mismatches": {},
+   "logical_bytes_step8_vsize": 36099000,
+   "logical_bytes_declared_type": 36855000
+  }
+ }
+}

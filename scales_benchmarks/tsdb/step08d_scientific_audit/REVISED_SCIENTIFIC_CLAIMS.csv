@@ -1,0 +1,15 @@
+claim,status,evidence,scope_or_qualification
+"The strict Pareto frontier, preservation metrics, tie sets and A/A floors of Step 7 are reproducible",SUPPORTED,statistics/BOOTSTRAP_REPRODUCTION.csv (566/566 equal),completed scenarios
+Step 8 partition statistics count final live rows,SUPPORTED,uniqueness/*: 0 repeated full PKs outside the global table,"all benchmarks, S0-S3 (TSBS S3 in the closure replay)"
+HBench contains a member practically indistinguishable from the measured best in every completed scenario,SUPPORTED_WITH_QUALIFICATION,step08 PRESERVATION_AUDIT.csv; statistics/HIERARCHICAL_SENSITIVITY.csv,"practical (A/A-relative), not formal equivalence; robust to the hierarchical bootstrap"
+Following the analytical rank 1 alone gives near-best performance,NOT_SUPPORTED,TPCx analytical rank-1 regret 71.4% / 377.1%,TPCx; supported only for IoT
+The IoT HBench schema is faster than the reference schema,NOT_SUPPORTED,Q8 share 99.5-102.3%; ratio without Q8 0.999-1.005; vs Q8-optimized reference 0.994-1.001,the measured gain is the Q8 access path
+IoT latency is stable while the database grows,SUPPORTED_WITH_QUALIFICATION,latency x0.998-1.040; measured storage x921.6-956.5,fixed queried population; not evidence of query-work scalability
+TPCx latency growth is explained by per-station fan-out,SUPPORTED_WITH_QUALIFICATION,scalability/SCALABILITY_DECOMPOSITION_REVISED.csv,"only for the 3 per-series designs; observed association, not causal proof"
+TSBS latency growth follows query population (complete roster) rather than database size,SUPPORTED_WITH_QUALIFICATION,complete-roster latency x7.98-10.68 vs fixed-subset x0.93-1.12,S0->S1 only
+TSBS natural zero Pareto retention is caused by measurement noise,NOT_SUPPORTED,"pareto/PARETO_CASE_STUDY.csv: read 1.2% (within floor) but storage 8.1%, load 14.9%",real storage trade-off
+Decisions are stable across scales (DStR = 1),SUPPORTED_WITH_QUALIFICATION,preservation/PRESERVATION_COMPLEMENTARY.csv,"stability includes persistently negative criteria; strict best preservation TPCx 0.5, TSBS natural 0"
+Large TPCx partitions degrade latency at S2/S3,UNSUPPORTED_UNMEASURED,"coverage: TPCx S2 FAILED_INFRASTRUCTURE, S3 BLOCKED_RUNTIME",no claim allowed
+V60 is infeasible in Cassandra,UNSUPPORTED,step06 V20_V60_FEASIBILITY.csv,"only under the declared occupancy definition, frozen universes and single SSD"
+SchemaLens selects better than NoSE or Chen/QPG,UNSUPPORTED_NOT_EVALUATED,none,no comparative evaluation was run
+Replica storage is balanced across nodes,SUPPORTED_WITH_QUALIFICATION,partition/REPLICA_STORAGE_BALANCE.csv (max 5.4%),replica-copy divergence under RF3 on 3 nodes; says nothing about primary token ownership
