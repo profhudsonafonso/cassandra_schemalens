@@ -1,0 +1,61 @@
+{
+ "decisions": [
+  {
+   "evidence": "integrity8d.py check -> identical; step10 manifests/HASHES_BEFORE.json",
+   "id": "D-INIT-INTEGRITY",
+   "note": "",
+   "rule": "8D guard",
+   "utc": "2026-12-04T03:40:03+00:00",
+   "value": "check identical before step10"
+  },
+  {
+   "evidence": "manifests/ORACLE_EQUIVALENCE_S0/S1/S2.json: tolerant and exact equality on 416 instances per scale (96 frozen bound + 320 synthetic), metadata identical",
+   "id": "D8-ORACLE",
+   "note": "",
+   "rule": "D8",
+   "utc": "2026-12-04T03:55:02+00:00",
+   "value": "batch oracle oracle10 adopted"
+  },
+  {
+   "evidence": "capsule node_config cassandra.yaml lines 1118-1145; driver 3.30.1 ExecutionProfile defaults",
+   "id": "D1-TIMEOUTS",
+   "note": "server errors before the deadline are status error, never censored",
+   "rule": "D1",
+   "utc": "2026-12-04T03:55:02+00:00",
+   "value": "driver per-request timeout = remaining logical budget; server timeouts unchanged (read 5000 ms, range 10000 ms, write 2000 ms, request 10000 ms; capsule cassandra.yaml); driver RetryPolicy default, NoSpeculativeExecution; fetch_size 5000 (driver default, as in Step 7)"
+  },
+  {
+   "evidence": "analysis_a2/R2_ROUND_SUBSAMPLING.csv: first-k primary: natural tau 0.524 (k=6 and k=3), tie set identical; aligned tau 0.810, tie set identical at k=6, different at k=3",
+   "id": "R2",
+   "note": "R2: \"caso contrario, manter e declarar a limitacao\" read as keeping the planned reduction (D3) and declaring the limitation; the natural cohort is flat (Step 8: tau 0.49-0.65 even with 8 rounds), so its order is not identifiable at any affordable k; the tie set of the best is preserved in the natural cohort",
+   "rule": "R2",
+   "utc": "2026-12-04T03:57:22+00:00",
+   "value": "rounds S2=6, S3=3 MAINTAINED with declared limitation (criterion NOT met)"
+  },
+  {
+   "evidence": "analysis_a2/R1_TR_PROJECTION.csv (original S1, 8 variants): S2 x10 -> 3/12 full-population classes with TR>50% for all variants (not met); S3 x100 -> 8/12 (met)",
+   "id": "R1-PRELIM",
+   "note": "reading adopted: the projection defined by R1 covers S2 and S3 and the single deadline governs both, so the condition indicated for S3 triggers 60 s. Alternative reading (S2 only) would keep 30 s. Consequence check (not a criterion): at 60 s, S2 has 0/12 fully censored classes (3/12 at 30 s), S3 6/12 (8/12); projected timed sums S2 16.7 h, S3 13.6 h (< P3 48 h)",
+   "rule": "R1",
+   "utc": "2026-12-04T03:57:22+00:00",
+   "value": "deadline 60 s (preliminary; confirmed on the pilot in A3)"
+  },
+  {
+   "evidence": "analysis_a2/RETRO_DEADLINE_S0_S1.csv: TR = 0 for all 26 variants at 30 s and 60 s in S0 and S1",
+   "id": "RETRO",
+   "note": "censoring after the fact does not reproduce cancellation or draining",
+   "rule": "A2",
+   "utc": "2026-12-04T03:57:22+00:00",
+   "value": "retrospective deadline on S0/S1 (descriptive)"
+  },
+  {
+   "evidence": "pilot S1 (runs/pilot_S1/analysis/ANALYSIS.json R1_on_pilot): S2 x10 3/12, S3 x100 8/12 full-population classes with TR>50% for all 8 variants at 30 s",
+   "id": "R1",
+   "note": "same reading as R1-PRELIM",
+   "rule": "R1",
+   "utc": "2026-12-04T06:22:13+00:00",
+   "value": "deadline 60 s (final)"
+  }
+ ],
+ "machine_id": "A"
+}

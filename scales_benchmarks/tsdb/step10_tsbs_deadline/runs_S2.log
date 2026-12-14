@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_deadline/code/run10.py", line 392, in <module>
+    {'load': lambda: load(a.scale, a.tag), 'oracle': lambda: oracle(a.scale), 'measure': lambda: measure(a)}[a.cmd]()
+  File "/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_deadline/code/run10.py", line 392, in <lambda>
+    {'load': lambda: load(a.scale, a.tag), 'oracle': lambda: oracle(a.scale), 'measure': lambda: measure(a)}[a.cmd]()
+                                                                                                 ^^^^^^^^^^
+  File "/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens/scales_benchmarks/tsdb/step10_tsbs_deadline/code/run10.py", line 182, in measure
+    fzp = Path(a.freeze); man['protocol_freeze'] = {'path': str(fzp.relative_to(REPO)), 'sha256': L.sha(fzp)}
+                                                                ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'PROTOCOL_TSBS_DL_FREEZE.json' is not in the subpath of '/home/hudson/Documents/schemalens_cassandra/cassandra_schemalens'
+WINDOW S2 rep 1 attempt 1 VALID {'completed_correct': 1515, 'incorrect': 0, 'timeout': 21, 'error': 0, 'infra_failure': 0} {'cold_restart': 107.1, 'flush_gate': 3.4, 'prepare': 5.3, 'warmup': 1735.7, 'timed_rounds': 11088.6, 'window': 12824.8, 'drain_total': 66.7, 'oracle_check': 78.2}
+WINDOW S2 rep 2 attempt 1 VALID {'completed_correct': 1514, 'incorrect': 0, 'timeout': 22, 'error': 0, 'infra_failure': 0} {'cold_restart': 107.9, 'flush_gate': 3.4, 'prepare': 5.3, 'warmup': 1797.4, 'timed_rounds': 10984.9, 'window': 12782.8, 'drain_total': 67.0, 'oracle_check': 78.0}
+WINDOW S2 rep 3 attempt 1 VALID {'completed_correct': 1515, 'incorrect': 0, 'timeout': 21, 'error': 0, 'infra_failure': 0} {'cold_restart': 105.8, 'flush_gate': 3.9, 'prepare': 5.5, 'warmup': 1693.3, 'timed_rounds': 10961.6, 'window': 12655.4, 'drain_total': 66.8, 'oracle_check': 78.6}
+WINDOW S2 rep 4 attempt 1 VALID {'completed_correct': 1514, 'incorrect': 0, 'timeout': 22, 'error': 0, 'infra_failure': 0} {'cold_restart': 107.1, 'flush_gate': 3.3, 'prepare': 5.2, 'warmup': 1828.8, 'timed_rounds': 10862.6, 'window': 12692.0, 'drain_total': 68.6, 'oracle_check': 78.5}
+WINDOW S2 rep 5 attempt 1 VALID {'completed_correct': 1514, 'incorrect': 0, 'timeout': 22, 'error': 0, 'infra_failure': 0} {'cold_restart': 106.2, 'flush_gate': 3.7, 'prepare': 5.5, 'warmup': 1808.1, 'timed_rounds': 11031.6, 'window': 12840.3, 'drain_total': 68.5, 'oracle_check': 78.1}
+A4_CHAIN_DONE

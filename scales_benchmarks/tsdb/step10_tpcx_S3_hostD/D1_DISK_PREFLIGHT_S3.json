@@ -1,0 +1,25 @@
+{
+ "phase": "D1",
+ "created_utc": "2026-12-04T04:00:57+00:00",
+ "rule": "Step 7 gate: reserve = max(20 GiB, 20% of filesystem); peak = Cassandra retained + compaction headroom + 24 GiB commitlog + outboxes + outputs",
+ "filesystem": "/dev/nvme0n1p2 (single shared fs: datasets, Docker root, volumes, outputs)",
+ "total_bytes": 1005867986944,
+ "free_bytes": 716787630080,
+ "reserve_bytes": 201173597388,
+ "usable_above_reserve_bytes": 515614032691,
+ "assumptions": {
+  "runs_S3": "6 variants x 5 reps = 30 (R3 may reduce to 18) + 6 correctness runs = 36 (upper bound)",
+  "outbox_bytes_per_event_per_run": 1560,
+  "outbox_source": "step07 preflight7.py (60*ev*1560)",
+  "cassandra_peak_basis": "Step 7 retained TPCx S3 (10.43 GB for 60 deployments-equivalents) scaled to 6 variants + 2x largest-run compaction headroom; D7 drops finished keyspaces; D6 snapshots included",
+  "compression_ratio_proxy": 29.43,
+  "compression_proxy_note": "gzip ratio of the S3 events CSV (same ~1 KB padded records); actual outbox codec defined by the TPCx bundle"
+ },
+ "outbox_uncompressed_bytes": 53071200000,
+ "outbox_compressed_estimate_bytes": 1803542478,
+ "cassandra_peak_bytes": 6256054272,
+ "peak_worst_case_bytes": 95147058048,
+ "peak_expected_bytes": 43879400526,
+ "status": "PASS",
+ "headroom_worst_case_bytes": 420466974643
+}

@@ -1,0 +1,14 @@
+{
+  "EXPECTED.json.gz": {
+    "A_sha256": "c88a9b47fea24582b7965824e90cb7271a905cf0b4237a57adde6c7188de05bf",
+    "A_mtime_utc": "2026-12-04T03:59:33+00:00",
+    "byte_identical_except_gzip_mtime": true
+  },
+  "META.json.gz": {
+    "A_sha256": "d576307275b573c9ec85b80996aeb63be5fd9fa4daf11b41aa545ade0d1512f1",
+    "A_mtime_utc": null,
+    "byte_identical_except_gzip_mtime": false,
+    "note": "META contains the wall-clock field 'seconds' (oracle runtime), so its bytes differ by construction; its remaining fields derive from source_sha256, which equals A (53adc729...). Not used to judge correctness."
+  },
+  "conclusion": "S1 expected answers (EXPECTED.json.gz) byte-identical to machine A except gzip MTIME"
+}

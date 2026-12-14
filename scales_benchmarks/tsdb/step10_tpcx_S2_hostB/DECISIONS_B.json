@@ -1,0 +1,100 @@
+{
+ "machine_id": "B",
+ "decisions": [
+  {
+   "utc": "2026-12-04T03:41:09.112165+00:00",
+   "id": "pre-1",
+   "decision": "BASE already existed (empty dir created 2026-12-04 00:18); used as is; INBOX created"
+  },
+  {
+   "utc": "2026-12-04T03:51:51.770094+00:00",
+   "id": "B0-1",
+   "decision": "Docker kept at 29.1.2 (apt) vs A 29.10.0 (snap): same series, only candidate available; non-critical"
+  },
+  {
+   "utc": "2026-12-04T03:51:51.770094+00:00",
+   "id": "B0-2",
+   "decision": ".venv created at repo root (as run_step07.sh expects, gitignored); excluded from repo hashes together with step10_tpcx_S2_hostB/"
+  },
+  {
+   "utc": "2026-12-04T03:51:51.770094+00:00",
+   "id": "B0-3",
+   "decision": "Parity: 0 critical diffs -> no P1; EPP performance vs balance_performance pending sudo, else declared and covered by R5 calibration"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-1",
+   "decision": "D1 deadline 10 s covers bind + every CQL request + every page + row materialisation + frozen merge; per-request/page driver timeout = remaining budget; server timeouts (read 5 s, range 10 s, request 10 s) unchanged = machine A yaml"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-2",
+   "decision": "CML policy predeclared: mean of min(t,T) over completed_correct + timeout; error/incorrect/infra excluded from CML and reported as separate rates"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-3",
+   "decision": "incorrect answer -> run recorded, campaign stops (P2); timeouts are results, never retried (R6)"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-4",
+   "decision": "warm-up reads (10 frozen probes) also deadline-bounded; correctness mode = frozen smoke workload (40 bench steps, 12 reads, 2 warm-ups), 1 rep, 6 variants"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-5",
+   "decision": "D7: DROP of completed run keyspaces after paginated audit + SSTable content hash; auto_snapshot=true dropped-* snapshot of that keyspace cleared; seed keyspaces dropped (with their seed snapshot) only after all repetitions of the scale"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-6",
+   "decision": "outboxes: sha256 of the sqlite, gzip, verify sha256 of decompressed content == original, then the uncompressed copy is removed (compressed copy kept, never deleted)"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-7",
+   "decision": "D5 changes the client-side cost of ingestion (one SQLite transaction per step instead of per event/ack): ingestion ev/s under TPCX-DL-1.0 is NOT comparable with Step 7 ev/s; S0/S1 calibration reports it as a ratio"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-8",
+   "decision": "order rule identical to frozen measure.py (Random(20261125+pair) permutation of the 6 labels in PREREG order, reversed on even reps); verified to reproduce the 12-variant Step 7 S0 orders"
+  },
+  {
+   "utc": "2026-12-04T04:14:00.388143+00:00",
+   "id": "B1-9",
+   "decision": "cluster_ctl.verify() never called (Step 7 incident); start_container replaced by wait_healthy only"
+  },
+  {
+   "utc": "2026-12-04T04:17:57.302101+00:00",
+   "id": "B2-1",
+   "decision": "machine id / INBOX made env-configurable (TPCXDL_MACHINE_ID, TPCXDL_INBOX; defaults = machine B values) so machine D runs byte-identical frozen code; edit made while the B2 chain was running: processes started afterwards use the new files, behaviour identical (only default-valued constants moved to os.environ.get)"
+  },
+  {
+   "utc": "2026-12-04T08:16:25.973629+00:00",
+   "id": "B3-1",
+   "decision": "S2 correctness 6/6 + campaign 30/30 valid (0 discarded, 0 interruptions, all reads completed_correct): no P2. Measured duration 1.91 h vs projection 1.2 h (projection underestimated the window phase); S3 re-projection from S2 measured ~4-5 h, far below P3"
+  },
+  {
+   "utc": "2026-12-04T08:16:25.973629+00:00",
+   "id": "B4-1",
+   "decision": "Primary inference = repetition level (D12): paired ln CML ratios, t CI df=4, exact sign-flip (min p 0.0625 with 5 reps). Read-bootstrap A/A floor (frozen calibrate_r5 construction) reported as secondary; it understates run-level variation (S2 floor 2.4% < rep-level CI half-widths)"
+  },
+  {
+   "utc": "2026-12-04T08:16:25.973629+00:00",
+   "id": "B4-2",
+   "decision": "Compaction sensitivity in S2 declared not identifiable for H2/h_bdd: compaction occurred in all their windows and in no other (dual-table design); kept as part of measured cost per D4; no window excluded"
+  },
+  {
+   "utc": "2026-12-04T08:16:25.973629+00:00",
+   "id": "B4-3",
+   "decision": "B A/A floor investigation: order-position effect after cold restart (S0 +20%), higher run CV than A at S1; D6 seed layout identical for A/A pairs; root cause not identified, declared as open"
+  },
+  {
+   "utc": "2026-12-04T08:16:25.973629+00:00",
+   "id": "B4-4",
+   "decision": "Results package excludes run outboxes (1.5 GB gz) and seed outboxes; their sha256 listed in EXCLUDED_LARGE_FILES.sha256 and kept on machine B (never deleted)"
+  }
+ ]
+}

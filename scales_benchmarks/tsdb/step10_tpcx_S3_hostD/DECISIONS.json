@@ -1,0 +1,156 @@
+[
+ {
+  "utc": "2026-12-04T03:59:28Z",
+  "phase": "D0",
+  "id": "D0-1",
+  "decision": "Reposit\u00f3rio clonado do GitHub; HEAD = c6a2c32 sem necessidade de checkout destacado; bundle da c\u00e1psula conferido (sha256) e mantido como reserva."
+ },
+ {
+  "utc": "2026-12-04T03:59:28Z",
+  "phase": "D0",
+  "id": "D0-2",
+  "decision": "Docker mantido em 29.8.0 (snap rev 3618, mesma s\u00e9rie de 29.10.0 da A): refresh pulado por haver cont\u00eainer de outro usu\u00e1rio em execu\u00e7\u00e3o; snap em hold durante a campanha. Diferen\u00e7a n\u00e3o cr\u00edtica registrada (passo 1 da FASE B0)."
+ },
+ {
+  "utc": "2026-12-04T03:59:28Z",
+  "phase": "D0",
+  "id": "D0-3",
+  "decision": "Imagem: docker load da c\u00e1psula (image id d4f138ee\u2026 = A) + docker pull por digest sha256:25f6a4d5\u2026 (content-addressed, n\u00e3o por tag) para restaurar o RepoDigest; mesmo image id."
+ },
+ {
+  "utc": "2026-12-04T03:59:28Z",
+  "phase": "D0",
+  "id": "D0-4",
+  "decision": "sysctl, THP, governador, EPP iguais aos da A: nenhum valor alterado (valores anteriores = valores atuais, registrados em ENV_FINGERPRINT_D.json)."
+ },
+ {
+  "utc": "2026-12-04T03:59:28Z",
+  "phase": "D0",
+  "id": "D0-5",
+  "decision": "Paridade: 66 itens, 0 diferen\u00e7as cr\u00edticas (sem P1); n\u00e3o cr\u00edticas: SO 24.04.5 vs 24.04.4, kernel -44 vs -43, Docker 29.8.0 vs 29.10.0."
+ },
+ {
+  "utc": "2026-12-04T03:59:28Z",
+  "phase": "D0",
+  "id": "D0-6",
+  "decision": "M\u00e1quina compartilhada: cont\u00eainer main-server-postgresql-1 (outro usu\u00e1rio, ocioso) e sess\u00e3o gr\u00e1fica de kretzer.enzo. Verifica\u00e7\u00e3o de atividade externa antes de cada janela; avisar o usu\u00e1rio se houver atividade antes da medi\u00e7\u00e3o (pedido do usu\u00e1rio)."
+ },
+ {
+  "utc": "2026-12-04T04:01:09+00:00",
+  "phase": "D1",
+  "id": "D1-1",
+  "decision": "Datasets TPCx S0\u2013S3 da c\u00e1psula em scales_benchmarks_data/tpcx (gitignored); hashes conferidos contra c\u00e1psula, MANIFEST e manifesto do Step 3; contagens de eventos/esta\u00e7\u00f5es iguais \u00e0s do Step 3."
+ },
+ {
+  "utc": "2026-12-04T04:01:09+00:00",
+  "phase": "D1",
+  "id": "D1-2",
+  "decision": "Preflight de disco S3 (regra do Step 7): PASS mesmo com outboxes n\u00e3o comprimidos (pior caso 95,1 GB; 515,6 GB utiliz\u00e1veis acima da reserva). Arquivo D1_DISK_PREFLIGHT_S3.json."
+ },
+ {
+  "utc": "2026-12-04T06:09:48+00:00",
+  "phase": "D2",
+  "id": "D2-1",
+  "decision": "Pacote TPCx conferido (tar sha256 + 32 arquivos) e c\u00f3digo copiado sem altera\u00e7\u00f5es para harness/tpcx_dl; freeze can\u00f4nico 3fcbc922\u2026 confirmado; freeze_bundle.py verify OK."
+ },
+ {
+  "utc": "2026-12-04T06:09:48+00:00",
+  "phase": "D2",
+  "id": "D2-2",
+  "decision": "tests/test_unit_dl.py tem o caminho da c\u00e1psula da m\u00e1quina B fixo (CAPSULE). Sem editar o arquivo congelado, o plugin env/pytest_capsule_path_D.py redireciona CAPSULE para a mesma c\u00e1psula extra\u00edda em D (hash id\u00eantico). 16/16 testes passam. N\u00e3o \u00e9 P2: falha de caminho de ambiente, n\u00e3o de l\u00f3gica."
+ },
+ {
+  "utc": "2026-12-04T06:09:48+00:00",
+  "phase": "D2",
+  "id": "D2-3",
+  "decision": "Port\u00e3o de disco do executor consulta /var/lib/docker, inexistente com Docker snap em D. Entrada env/run_tpcx_dl_D.py redireciona apenas essa consulta para /var/snap/docker/common/var-lib-docker (mesmo sistema de arquivos); run_tpcx_dl.py inalterado."
+ },
+ {
+  "utc": "2026-12-04T06:09:48+00:00",
+  "phase": "D2",
+  "id": "D2-4",
+  "decision": "Antes de cada etapa, env/foreign_activity_check.sh (cont\u00eaineres/processos de outros usu\u00e1rios); atividade persistente pausa o encadeamento e o usu\u00e1rio \u00e9 avisado (pedido do usu\u00e1rio)."
+ },
+ {
+  "utc": "2026-12-04T06:09:48+00:00",
+  "phase": "D2",
+  "id": "D2-5",
+  "decision": "Teste de integra\u00e7\u00e3o D6/D7 no cluster vivo: PASS (estado restaurado = snapshot em todos os n\u00f3s; DROP sem res\u00edduos)."
+ },
+ {
+  "utc": "2026-12-04T08:14:40+00:00",
+  "phase": "D2",
+  "id": "D2-6",
+  "decision": "calibrate_r5.py congelado grava machine_id='B' fixo; a calibra\u00e7\u00e3o da D usa analysis/calibrate_D.py, que importa as fun\u00e7\u00f5es congeladas e acrescenta D vs B. Validado em seco (B vs B: raz\u00f5es 1,0, tau 1, proje\u00e7\u00e3o = freeze)."
+ },
+ {
+  "utc": "2026-12-04T08:14:40+00:00",
+  "phase": "D2",
+  "id": "D2-7",
+  "decision": "R5 descritiva: S0/S1 sem invers\u00f5es al\u00e9m do piso A/A vs A e vs B; conjunto de empate id\u00eantico nas 3 m\u00e1quinas; raz\u00f5es CML D/B 0,89\u20131,20, ingest\u00e3o D/B 0,83\u20131,04. Campanha segue (sem P1)."
+ },
+ {
+  "utc": "2026-12-04T08:14:40+00:00",
+  "phase": "D2",
+  "id": "D2-8",
+  "decision": "Dura\u00e7\u00e3o S3 recalculada com custos medidos em D: 2,02 h (5 reps, do freeze) < 120 h: sem P3."
+ },
+ {
+  "utc": "2026-12-04T08:14:40+00:00",
+  "phase": "D2",
+  "id": "D2-9",
+  "decision": "Checagem de atividade externa corrigida: processos Java dos pr\u00f3prios n\u00f3s (UID 999 = 'dnsmasq' no host) eram contados como externos; agora exclu\u00eddos pelo cgroup. S\u00f3 causou esperas extras (sem efeito nas medi\u00e7\u00f5es)."
+ },
+ {
+  "utc": "2026-12-04T08:14:40+00:00",
+  "phase": "D3",
+  "id": "D3-1",
+  "decision": "Monitor HTML via env/monitor_html_D.py (mesmo redirecionamento de /var/lib/docker), la\u00e7o na CPU 23."
+ },
+ {
+  "id": "D3-2",
+  "utc": "2026-12-04T10:15:00Z",
+  "phase": "D3",
+  "protocol_version": "TPCX-DL-1.0",
+  "machine_id": "D",
+  "deviation_ids": "D1;D2;D4;D5;D6;D7;D11;D12",
+  "decision": "Continue S3 campaign; observed pace ~50 min/rep (10/30 runs at 10:12 UTC) implies ~4.5 h total vs 2.02 h projected by frozen project(). Far below P3 ceiling (120 h); no stop. Underestimate attributed to S3 windows of TS3 variants (~570 s) and per-run audit/outbox not scaling linearly from S0/S1; recorded for report.",
+  "stop_rule": "none"
+ },
+ {
+  "protocol_version": "TPCX-DL-1.0",
+  "machine_id": "D",
+  "deviation_ids": "D1;D2;D4;D5;D6;D7;D11;D12",
+  "phase": "D4",
+  "id": "D4-1",
+  "utc": "2026-12-04T13:15:00Z",
+  "decision": "S3 campaign COMPLETE: 30/30 passed, 0 discarded, 0 interruptions, 3600/3600 completed_correct; analysis analyze_D4.py S0 S1 S3 run; no stop rule triggered."
+ },
+ {
+  "protocol_version": "TPCX-DL-1.0",
+  "machine_id": "D",
+  "deviation_ids": "D1;D2;D4;D5;D6;D7;D11;D12",
+  "phase": "D4",
+  "id": "D4-2",
+  "utc": "2026-12-04T13:15:00Z",
+  "decision": "Consolidated INTERRUPTIONS.json written at step10 root (harness writes per-run file only on interruption; none occurred). Post-campaign node config diff empty (env/node_config_post_campaign.log)."
+ },
+ {
+  "protocol_version": "TPCX-DL-1.0",
+  "machine_id": "D",
+  "deviation_ids": "D1;D2;D4;D5;D6;D7;D11;D12",
+  "phase": "D4",
+  "id": "D4-3",
+  "utc": "2026-12-04T13:20:00Z",
+  "decision": "Results tar excludes large raw data: runs/*/outboxes, runs/*/seed_outboxes (sqlite.gz, hashes in CAMPAIGN_STATE.json) and harness/.venv caches; kept on machine D, compressed, not deleted. HASHES_AFTER identical to HASHES_BEFORE; git status shows only step10_tpcx_S3_hostD untracked; no commit/push."
+ },
+ {
+  "id": "D4-4",
+  "phase": "D4",
+  "protocol_version": "TPCX-DL-1.0",
+  "machine_id": "D",
+  "deviation_ids": "D1;D2;D4;D5;D6;D7;D11;D12",
+  "utc": "2026-12-05T03:50:00Z",
+  "decision": "Results sent to A (SENT_OK 03:45:21Z, remote sha256 verified, .READY). Suspension masking reverted by user (targets back to static). Docker snap hold still active."
+ }
+]
