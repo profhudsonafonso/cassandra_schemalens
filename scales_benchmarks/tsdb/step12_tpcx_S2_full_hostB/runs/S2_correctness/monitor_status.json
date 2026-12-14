@@ -1,0 +1,1956 @@
+{
+ "scale": "S2",
+ "mode": "correctness",
+ "reps": 1,
+ "labels": [
+  "h_3f1449e05468",
+  "h_6745757bf865",
+  "h_aba788b8e7b7",
+  "h_977291c72920",
+  "h_6276d5b68197",
+  "h_b4bea9150d2e",
+  "h_a9983e2318a9",
+  "b_tpcx_logical_raw"
+ ],
+ "runs_total": 8,
+ "runs_done": 8,
+ "last": {
+  "phase": "complete",
+  "scale": "S2",
+  "mode": "correctness",
+  "utc": "2026-12-05T17:31:27.792818+00:00"
+ },
+ "runs": {
+  "r1_h_a9983e2318a9_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_ha9983e2318a9",
+   "rep": 1,
+   "pos": 1,
+   "variant": "h_a9983e2318a9",
+   "deployment_id": "h_a9983e2318a9",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:24:33.975741+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "2757264ecbc16923e6c2030fc46a4d0bd7a3214179516fcc7bad9a32eedcc792",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "9fbb9e52415ce6e5e8d0981d244004974b4a100336d3f128c7a41841906d4c70",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "38604c8996fc5cb0cede4fab79839ae5412b14f7bc3e46318fa3ca543e50786f",
+     "files": 18
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 16.648443,
+   "events_per_second": 1441.5763,
+   "source_events": 24000,
+   "physical_inserts": 48000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 18.9,
+      "memory_peak_bytes": 2602561536,
+      "io_read_bytes": 0,
+      "io_write_bytes": 34349056,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 18.43,
+      "memory_peak_bytes": 2636976128,
+      "io_read_bytes": 0,
+      "io_write_bytes": 52649984,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 18.88,
+      "memory_peak_bytes": 2617851904,
+      "io_read_bytes": 4096,
+      "io_write_bytes": 59170816,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     }
+    },
+    "window_seconds": 19.0,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 34.09340733333333,
+    "p50_capped_ms": 30.971836,
+    "p50_censored": false,
+    "p95_capped_ms": 52.591918,
+    "p95_censored": false,
+    "p99_capped_ms": 52.591918,
+    "p99_censored": false,
+    "mean_completed_only_ms": 34.09340733333333
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts1_series_60s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.417
+     },
+     "ts3_sensor_60s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.243
+     }
+    }
+   },
+   "storage_live_bytes": 25313751,
+   "storage_tables": {
+    "ts1_series_60s": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 13011474,
+     "space_used_total_bytes": 13011474,
+     "number_of_partitions": 1800,
+     "compacted_partition_mean_bytes": 43706,
+     "compacted_partition_max_bytes": 61214
+    },
+    "ts3_sensor_60s": {
+     "sstable_count": 9,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12302277,
+     "space_used_total_bytes": 12302277,
+     "number_of_partitions": 9,
+     "compacted_partition_mean_bytes": 7076122,
+     "compacted_partition_max_bytes": 12108970
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "b99356dbca78c3254145c6f686f6218af6cfdb6ddd2ca8ebc759e16210882c02",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "10c893daa6f15d951a453e8e9c5422a1e7996c6a4c95f9cb6c23586c23f05286",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "cdeea051bbf2bb7e220b6e0a106c8539e23249b7adf977fbed466e92f52c0fe7",
+     30
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491464818-ts1_series_60s",
+      "dropped-1796491464985-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491465382-ts1_series_60s",
+      "dropped-1796491465564-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491465387-ts1_series_60s",
+      "dropped-1796491465568-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "0b96da09ef781960ff41c03ca88ed247a0123e4dd82a225dc16f9e5ea3b4c864",
+   "outbox_gz": "outboxes/r1_h_a9983e2318a9_a1.sqlite.gz",
+   "phases": {
+    "create": 3.273,
+    "restore": 4.442,
+    "flush_gate": 1.954,
+    "warmup": 2.136,
+    "window": 18.979,
+    "guard_report": 2.104,
+    "audit": 3.459,
+    "flush_tablestats": 5.852,
+    "hash": 0.615,
+    "drop": 6.719,
+    "outbox": 2.655
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_ha9983e2318a9\n\tRead Count: 4\n\tRead Latency: 5.637 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3306806\n\t\tSpace used (total): 3306806\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 38988\n\t\tSSTable Compression Ratio: 0.04315364336250485\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.445MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 2264\n\t\tBloom filter off heap memory used: 2256\n\t\tIndex summary off heap memory used: 660\n\t\tCompression metadata off heap memory used: 36072\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 44105\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134334\n\t\tSpace used (total): 3134334\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.04043285595486903\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 4\n\t\tLocal read latency: 6.504 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.811MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_ha9983e2318a9\n\tRead Count: 3\n\tRead Latency: 7.445 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3306806\n\t\tSpace used (total): 3306806\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 38988\n\t\tSSTable Compression Ratio: 0.04315364336250485\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.445MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 2264\n\t\tBloom filter off heap memory used: 2256\n\t\tIndex summary off heap memory used: 660\n\t\tCompression metadata off heap memory used: 36072\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 44105\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134384\n\t\tSpace used (total): 3134384\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.040433508950864484\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 3\n\t\tLocal read latency: 7.781 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.811MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1257.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_ha9983e2318a9\n\tRead Count: 1\n\tRead Latency: 8.84 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3306806\n\t\tSpace used (total): 3306806\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 38988\n\t\tSSTable Compression Ratio: 0.04315364336250485\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.445MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 2264\n\t\tBloom filter off heap memory used: 2256\n\t\tIndex summary off heap memory used: 660\n\t\tCompression metadata off heap memory used: 36072\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 44105\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134311\n\t\tSpace used (total): 3134311\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.040432544159616945\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 1\n\t\tLocal read latency: 9.887 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.811MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1109.0\n\t\tMaximum live cells per slice (last five minutes): 1109\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_ha9983e2318a9\n\tRead Count: 27\n\tRead Latency: 2.9040370370370368 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.006038395833333333 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4337158\n\t\tSpace used (total): 4337158\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 51072\n\t\tSSTable Compression Ratio: 0.0432267010351157\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.122MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 3032\n\t\tBloom filter off heap memory used: 3016\n\t\tIndex summary off heap memory used: 880\n\t\tCompression metadata off heap memory used: 47176\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 43706\n\t\tAverage live cells per slice (last five minutes): 5294.125\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4100750\n\t\tSpace used (total): 4100750\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.04043326010405897\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 27\n\t\tLocal read latency: 3.495 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.599MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 2915.9583333333335\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_ha9983e2318a9\n\tRead Count: 9\n\tRead Latency: 5.144888888888889 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.0058689375 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4337158\n\t\tSpace used (total): 4337158\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 51072\n\t\tSSTable Compression Ratio: 0.0432267010351157\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.122MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 3032\n\t\tBloom filter off heap memory used: 3016\n\t\tIndex summary off heap memory used: 880\n\t\tCompression metadata off heap memory used: 47176\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 43706\n\t\tAverage live cells per slice (last five minutes): 5722.0\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4100800\n\t\tSpace used (total): 4100800\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.040433759452854795\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 9\n\t\tLocal read latency: 5.195 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.599MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 1836.7142857142858\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_ha9983e2318a9\n\tRead Count: 22\n\tRead Latency: 3.2770454545454544 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.006082312499999999 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4337158\n\t\tSpace used (total): 4337158\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 51072\n\t\tSSTable Compression Ratio: 0.0432267010351157\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.122MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 3032\n\t\tBloom filter off heap memory used: 3016\n\t\tIndex summary off heap memory used: 880\n\t\tCompression metadata off heap memory used: 47176\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 43706\n\t\tAverage live cells per slice (last five minutes): 5410.818181818182\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4100727\n\t\tSpace used (total): 4100727\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.04043302167303081\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 22\n\t\tLocal read latency: 3.469 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.599MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 3081.9583333333335\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_h_aba788b8e7b7_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_haba788b8e7b7",
+   "rep": 1,
+   "pos": 2,
+   "variant": "h_aba788b8e7b7",
+   "deployment_id": "h_aba788b8e7b7",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:25:12.716770+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "dacddbd0010f6f207de020bafeca9ba8da77e899b354ea76e96ab5657dd6083e",
+     "files": 6
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "8ac284a4f313865838e0fb46386c3181a86528d6e74527fdf08e3bf3c578b20f",
+     "files": 6
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "3307f055c72ef3ca9add8a93792390fad9a1598480ef4147767ac8a7c38c0513",
+     "files": 6
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 9.909452,
+   "events_per_second": 2421.9302,
+   "source_events": 24000,
+   "physical_inserts": 24000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 8.25,
+      "memory_peak_bytes": 2617745408,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25325568,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 7.34,
+      "memory_peak_bytes": 2653454336,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25415680,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 8.88,
+      "memory_peak_bytes": 2619314176,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25415680,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     }
+    },
+    "window_seconds": 12.1,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 235.65424483333334,
+    "p50_capped_ms": 226.127729,
+    "p50_censored": false,
+    "p95_capped_ms": 323.576611,
+    "p95_censored": false,
+    "p99_capped_ms": 323.576611,
+    "p99_censored": false,
+    "mean_completed_only_ms": 235.65424483333334
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts1_series_3600s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.24
+     }
+    }
+   },
+   "storage_live_bytes": 12936966,
+   "storage_tables": {
+    "ts1_series_3600s": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12936966,
+     "space_used_total_bytes": 12936966,
+     "number_of_partitions": 600,
+     "compacted_partition_mean_bytes": 84722,
+     "compacted_partition_max_bytes": 126934
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "0f96ee0aa3b4888a9cdc25278325fae3e2be5f7696c1b5b2f6f563d59f48f2b5",
+     12
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "a0b047f29caa898ffd8173dc368b14ced8f882332930cc14dc04c57a759d4f7f",
+     12
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "bbd314f784a10b33a22634481aa6e3cebb6d175ab7d11e8bcc3813eb57a27e67",
+     12
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491505330-ts1_series_3600s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491505824-ts1_series_3600s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491505822-ts1_series_3600s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "728b172f872409a1f5eef533db5f6726a59402fda069d23381805d9ee3f54d36",
+   "outbox_gz": "outboxes/r1_h_aba788b8e7b7_a1.sqlite.gz",
+   "phases": {
+    "create": 1.779,
+    "restore": 2.45,
+    "flush_gate": 1.852,
+    "warmup": 2.663,
+    "window": 12.083,
+    "guard_report": 2.217,
+    "audit": 2.033,
+    "flush_tablestats": 5.616,
+    "hash": 0.391,
+    "drop": 5.504,
+    "outbox": 2.131
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_haba788b8e7b7\n\tRead Count: 690\n\tRead Latency: 0.08751159420289854 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3281345\n\t\tSpace used (total): 3281345\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.04242100137241655\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 690\n\t\tLocal read latency: 0.095 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.391MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): 5.498550724637681\n\t\tMaximum live cells per slice (last five minutes): 6\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_haba788b8e7b7\n\tRead Count: 262\n\tRead Latency: 0.13736259541984733 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3281345\n\t\tSpace used (total): 3281345\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.04242100137241655\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 262\n\t\tLocal read latency: 0.151 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.391MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): 5.5038167938931295\n\t\tMaximum live cells per slice (last five minutes): 6\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_haba788b8e7b7\n\tRead Count: 648\n\tRead Latency: 0.08742283950617283 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3281345\n\t\tSpace used (total): 3281345\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.04242100137241655\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 648\n\t\tLocal read latency: 0.095 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.391MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): 5.5\n\t\tMaximum live cells per slice (last five minutes): 6\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_haba788b8e7b7\n\tRead Count: 4598\n\tRead Latency: 0.05098303610265333 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004495125 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4312322\n\t\tSpace used (total): 4312322\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.042674746341598783\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 4598\n\t\tLocal read latency: 0.055 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.064MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 22.85884648742411\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_haba788b8e7b7\n\tRead Count: 1815\n\tRead Latency: 0.06355757575757576 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004433791666666667 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4312322\n\t\tSpace used (total): 4312322\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.042674746341598783\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 1815\n\t\tLocal read latency: 0.069 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.004 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.064MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 31.830043859649123\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_haba788b8e7b7\n\tRead Count: 4788\n\tRead Latency: 0.047921888053467 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004784958333333333 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4312322\n\t\tSpace used (total): 4312322\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.042674746341598783\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 1\n\t\tLocal read count: 4788\n\t\tLocal read latency: 0.052 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.064MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 27.376742250884128\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_h_6745757bf865_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_h6745757bf865",
+   "rep": 1,
+   "pos": 3,
+   "variant": "h_6745757bf865",
+   "deployment_id": "h_6745757bf865",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:26:04.246978+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "259c7c416f4bcd8456651eceb0998198bb341bafbc0c7564d0e9c8fcf1cbbb8a",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "38b541249390537e9b6969c0bb5559c0a68b46c96a6828e464c67f0d007786d9",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "6ec17ce733f0426dc265b4cf90f919f837be8feb25298e0930825d4c9ef82686",
+     "files": 18
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 16.530085,
+   "events_per_second": 1451.8981,
+   "source_events": 24000,
+   "physical_inserts": 48000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 10.5,
+      "memory_peak_bytes": 2633351168,
+      "io_read_bytes": 0,
+      "io_write_bytes": 46321664,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 11.28,
+      "memory_peak_bytes": 2713157632,
+      "io_read_bytes": 0,
+      "io_write_bytes": 48959488,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 11.09,
+      "memory_peak_bytes": 2694144000,
+      "io_read_bytes": 0,
+      "io_write_bytes": 48123904,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     }
+    },
+    "window_seconds": 18.8,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 29.978917,
+    "p50_capped_ms": 29.009979,
+    "p50_censored": false,
+    "p95_capped_ms": 38.327122,
+    "p95_censored": false,
+    "p99_capped_ms": 38.327122,
+    "p99_censored": false,
+    "mean_completed_only_ms": 29.978917
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts1_series_3600s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.122
+     },
+     "ts3_sensor_3600s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.127
+     }
+    }
+   },
+   "storage_live_bytes": 25246805,
+   "storage_tables": {
+    "ts1_series_3600s": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12942198,
+     "space_used_total_bytes": 12942198,
+     "number_of_partitions": 600,
+     "compacted_partition_mean_bytes": 84722,
+     "compacted_partition_max_bytes": 126934
+    },
+    "ts3_sensor_3600s": {
+     "sstable_count": 9,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12304607,
+     "space_used_total_bytes": 12304607,
+     "number_of_partitions": 3,
+     "compacted_partition_mean_bytes": 11399876,
+     "compacted_partition_max_bytes": 20924300
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "0099b5f34f5696ff21c00e66f341ee5acae32ec7d56ec076daf611fe85d8f5ad",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "fd7a684f68602d351b0c86bd724e242afcc2a8c4e86e693c87fd23cfb6ddca5c",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "b41d808708f099ef35b5458e2a3611972d0c8b03f95737998088b68ebfd44db9",
+     30
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491555367-ts1_series_3600s",
+      "dropped-1796491555544-ts3_sensor_3600s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491554785-ts1_series_3600s",
+      "dropped-1796491554970-ts3_sensor_3600s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491555364-ts1_series_3600s",
+      "dropped-1796491555544-ts3_sensor_3600s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "6b917dfcb5beded15bb503528731b384a9323eff2e43530d2729801a8e21a358",
+   "outbox_gz": "outboxes/r1_h_6745757bf865_a1.sqlite.gz",
+   "phases": {
+    "create": 3.063,
+    "restore": 4.475,
+    "flush_gate": 1.898,
+    "warmup": 2.003,
+    "window": 18.788,
+    "guard_report": 2.188,
+    "audit": 3.037,
+    "flush_tablestats": 5.721,
+    "hash": 0.644,
+    "drop": 7.007,
+    "outbox": 2.689
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6745757bf865\n\tRead Count: 2\n\tRead Latency: 1.582 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3283143\n\t\tSpace used (total): 3283143\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.042443861547108094\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.394MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3135262\n\t\tSpace used (total): 3135262\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36352\n\t\tSSTable Compression Ratio: 0.04044632545778523\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 1.757 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.812MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 12895311\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6745757bf865\n\tRead Count: 2\n\tRead Latency: 2.5025 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3283143\n\t\tSpace used (total): 3283143\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.042443861547108094\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.394MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3135459\n\t\tSpace used (total): 3135459\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36352\n\t\tSSTable Compression Ratio: 0.04044896840481024\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 2.805 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.812MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 12895311\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6745757bf865\n\tRead Count: 4\n\tRead Latency: 3.6075 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3283143\n\t\tSpace used (total): 3283143\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.042443861547108094\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.394MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3135241\n\t\tSpace used (total): 3135241\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36352\n\t\tSSTable Compression Ratio: 0.04044602862262602\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 4\n\t\tLocal read latency: 4.006 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.812MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 12895311\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6745757bf865\n\tRead Count: 18\n\tRead Latency: 2.1571666666666665 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.004981395833333333 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4314066\n\t\tSpace used (total): 4314066\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.042690596558235525\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.069MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5037.4\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101477\n\t\tSpace used (total): 4101477\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47556\n\t\tSSTable Compression Ratio: 0.0404423245162682\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 1\n\t\tLocal read count: 18\n\t\tLocal read latency: 2.485 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.598MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 24\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 11399876\n\t\tAverage live cells per slice (last five minutes): 2908.25\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6745757bf865\n\tRead Count: 11\n\tRead Latency: 1.9157272727272727 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.004822958333333334 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4314066\n\t\tSpace used (total): 4314066\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.042690596558235525\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.004 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.069MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5722.0\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101674\n\t\tSpace used (total): 4101674\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47556\n\t\tSSTable Compression Ratio: 0.04044434563725246\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 11\n\t\tLocal read latency: 2.087 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.598MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 24\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 11399876\n\t\tAverage live cells per slice (last five minutes): 3380.846153846154\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6745757bf865\n\tRead Count: 28\n\tRead Latency: 3.3938571428571427 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.0052644375 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4314066\n\t\tSpace used (total): 4314066\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.042690596558235525\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.069MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5379.7\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101456\n\t\tSpace used (total): 4101456\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47556\n\t\tSSTable Compression Ratio: 0.040442097519759655\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 28\n\t\tLocal read latency: 4.068 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.598MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 24\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 11399876\n\t\tAverage live cells per slice (last five minutes): 2953.2083333333335\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_h_b4bea9150d2e_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_hb4bea9150d2e",
+   "rep": 1,
+   "pos": 4,
+   "variant": "h_b4bea9150d2e",
+   "deployment_id": "h_b4bea9150d2e",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:26:42.577555+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "e47bfdcef04c6a8bf4922074f16e05843685d4c98eea68ab3f1d8f53a579b197",
+     "files": 6
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "6390011185fd68272a3f050a7e57bb40b9275d529c732fd58aee2f98fe096383",
+     "files": 6
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "c35b270982ec584f5a689abdf94d3e05881af6341e9b508a59cdef51021e75ae",
+     "files": 6
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 10.112972,
+   "events_per_second": 2373.1896,
+   "source_events": 24000,
+   "physical_inserts": 24000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 7.98,
+      "memory_peak_bytes": 2639790080,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25530368,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 7.69,
+      "memory_peak_bytes": 2655883264,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25477120,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 7.26,
+      "memory_peak_bytes": 2659299328,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25456640,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     }
+    },
+    "window_seconds": 12.4,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 225.13379341666666,
+    "p50_capped_ms": 209.078951,
+    "p50_censored": false,
+    "p95_capped_ms": 285.128069,
+    "p95_censored": false,
+    "p99_capped_ms": 285.128069,
+    "p99_censored": false,
+    "mean_completed_only_ms": 225.13379341666666
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts1_series_60s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.099
+     }
+    }
+   },
+   "storage_live_bytes": 13007520,
+   "storage_tables": {
+    "ts1_series_60s": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 13007520,
+     "space_used_total_bytes": 13007520,
+     "number_of_partitions": 1800,
+     "compacted_partition_mean_bytes": 43706,
+     "compacted_partition_max_bytes": 61214
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "465989eec011d0516b7a4b13b21d866207097790674376086f1d7cb37fd430b7",
+     12
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "340a9f12bed49e2c934ff48932f6d11fa0c0ec1511cc8c0cce52ad1ef4c3332e",
+     12
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "38b13fe098c3ba687b2d8adb1ee2f96406bf85948867bf9a8609daba38c9e310",
+     12
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491595227-ts1_series_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491595713-ts1_series_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491595714-ts1_series_60s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "784020e207bc39dccf9135ff500974351f21bfdf2aa2501ef8adc73c60913f01",
+   "outbox_gz": "outboxes/r1_h_b4bea9150d2e_a1.sqlite.gz",
+   "phases": {
+    "create": 1.567,
+    "restore": 2.423,
+    "flush_gate": 1.873,
+    "warmup": 2.379,
+    "window": 12.416,
+    "guard_report": 2.196,
+    "audit": 1.892,
+    "flush_tablestats": 5.565,
+    "hash": 0.413,
+    "drop": 5.46,
+    "outbox": 2.129
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_hb4bea9150d2e\n\tRead Count: 333\n\tRead Latency: 0.044255255255255255 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3305038\n\t\tSpace used (total): 3305038\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 38988\n\t\tSSTable Compression Ratio: 0.0431318888227202\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 333\n\t\tLocal read latency: 0.048 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.442MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 2264\n\t\tBloom filter off heap memory used: 2256\n\t\tIndex summary off heap memory used: 660\n\t\tCompression metadata off heap memory used: 36072\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 44105\n\t\tAverage live cells per slice (last five minutes): 5.5225225225225225\n\t\tMaximum live cells per slice (last five minutes): 6\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_hb4bea9150d2e\n\tRead Count: 516\n\tRead Latency: 0.041589147286821705 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3305038\n\t\tSpace used (total): 3305038\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 38988\n\t\tSSTable Compression Ratio: 0.0431318888227202\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 516\n\t\tLocal read latency: 0.045 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.442MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 2264\n\t\tBloom filter off heap memory used: 2256\n\t\tIndex summary off heap memory used: 660\n\t\tCompression metadata off heap memory used: 36072\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 44105\n\t\tAverage live cells per slice (last five minutes): 5.478682170542636\n\t\tMaximum live cells per slice (last five minutes): 6\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_hb4bea9150d2e\n\tRead Count: 751\n\tRead Latency: 0.04279627163781625 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3305038\n\t\tSpace used (total): 3305038\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 38988\n\t\tSSTable Compression Ratio: 0.0431318888227202\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 751\n\t\tLocal read latency: 0.046 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.442MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 2264\n\t\tBloom filter off heap memory used: 2256\n\t\tIndex summary off heap memory used: 660\n\t\tCompression metadata off heap memory used: 36072\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 44105\n\t\tAverage live cells per slice (last five minutes): 5.504660452729694\n\t\tMaximum live cells per slice (last five minutes): 6\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_hb4bea9150d2e\n\tRead Count: 3288\n\tRead Latency: 0.037837591240875906 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004481499999999999 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4335840\n\t\tSpace used (total): 4335840\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 51072\n\t\tSSTable Compression Ratio: 0.04321619457670097\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 2\n\t\tLocal read count: 3288\n\t\tLocal read latency: 0.041 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.115MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 3032\n\t\tBloom filter off heap memory used: 3016\n\t\tIndex summary off heap memory used: 880\n\t\tCompression metadata off heap memory used: 47176\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 43706\n\t\tAverage live cells per slice (last five minutes): 23.33798120642619\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_hb4bea9150d2e\n\tRead Count: 3507\n\tRead Latency: 0.038161391502708863 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004652458333333334 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4335840\n\t\tSpace used (total): 4335840\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 51072\n\t\tSSTable Compression Ratio: 0.04321619457670097\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 1\n\t\tLocal read count: 3507\n\t\tLocal read latency: 0.041 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.115MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 3032\n\t\tBloom filter off heap memory used: 3016\n\t\tIndex summary off heap memory used: 880\n\t\tCompression metadata off heap memory used: 47176\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 43706\n\t\tAverage live cells per slice (last five minutes): 28.673480976717773\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_hb4bea9150d2e\n\tRead Count: 4813\n\tRead Latency: 0.03395055059214627 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004641916666666667 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4335840\n\t\tSpace used (total): 4335840\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 51072\n\t\tSSTable Compression Ratio: 0.04321619457670097\n\t\tNumber of partitions (estimate): 1800\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 5\n\t\tLocal read count: 4813\n\t\tLocal read latency: 0.037 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.115MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 3032\n\t\tBloom filter off heap memory used: 3016\n\t\tIndex summary off heap memory used: 880\n\t\tCompression metadata off heap memory used: 47176\n\t\tCompacted partition minimum bytes: 8240\n\t\tCompacted partition maximum bytes: 61214\n\t\tCompacted partition mean bytes: 43706\n\t\tAverage live cells per slice (last five minutes): 24.25864568233589\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_h_6276d5b68197_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_h6276d5b68197",
+   "rep": 1,
+   "pos": 5,
+   "variant": "h_6276d5b68197",
+   "deployment_id": "h_6276d5b68197",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:27:38.064495+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "086bb9c4e928ac15efe51d920d5897f521adf110986925ceb441cf05d95c78bd",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "939f6917a8f87f0793701c058eefb7498016465a63789e7a105568ed2e75188f",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "450ac297808a0e595042d7a674602570996695ad95f5fec816f2f4c40966a66f",
+     "files": 18
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 19.963458,
+   "events_per_second": 1202.1965,
+   "source_events": 24000,
+   "physical_inserts": 48000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 13.07,
+      "memory_peak_bytes": 2649575424,
+      "io_read_bytes": 0,
+      "io_write_bytes": 34660352,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 11.02,
+      "memory_peak_bytes": 2677026816,
+      "io_read_bytes": 0,
+      "io_write_bytes": 34488320,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 12.45,
+      "memory_peak_bytes": 2655186944,
+      "io_read_bytes": 0,
+      "io_write_bytes": 34459648,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     }
+    },
+    "window_seconds": 22.0,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 27.191101916666668,
+    "p50_capped_ms": 27.226018,
+    "p50_censored": false,
+    "p95_capped_ms": 32.934059,
+    "p95_censored": false,
+    "p99_capped_ms": 32.934059,
+    "p99_censored": false,
+    "mean_completed_only_ms": 27.191101916666668
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts1_series_3600s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.227
+     },
+     "ts3_sensor_60s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.24
+     }
+    }
+   },
+   "storage_live_bytes": 25248152,
+   "storage_tables": {
+    "ts1_series_3600s": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12943140,
+     "space_used_total_bytes": 12943140,
+     "number_of_partitions": 600,
+     "compacted_partition_mean_bytes": 84722,
+     "compacted_partition_max_bytes": 126934
+    },
+    "ts3_sensor_60s": {
+     "sstable_count": 9,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12305012,
+     "space_used_total_bytes": 12305012,
+     "number_of_partitions": 9,
+     "compacted_partition_mean_bytes": 7076122,
+     "compacted_partition_max_bytes": 12108970
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "4fcf99cf84181e0864c853e63da1816d7609151ee2bc71343c93e5da3f4c4492",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "d4266ce6bacc2c65cc54fff1eb41961ba28a39569b05b8471ddbd550292a52ff",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "dab5c67937c4640363860a790b6882e3c6696cd21ef687fb0c007d644549e02a",
+     30
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491648719-ts1_series_3600s",
+      "dropped-1796491648884-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491648229-ts1_series_3600s",
+      "dropped-1796491648380-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491648723-ts1_series_3600s",
+      "dropped-1796491648883-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "cced265c4c9fab78415563085b808e224954e10bd54c60cadde345c79b2637b6",
+   "outbox_gz": "outboxes/r1_h_6276d5b68197_a1.sqlite.gz",
+   "phases": {
+    "create": 3.266,
+    "restore": 4.454,
+    "flush_gate": 1.864,
+    "warmup": 1.987,
+    "window": 21.981,
+    "guard_report": 2.194,
+    "audit": 3.265,
+    "flush_tablestats": 5.691,
+    "hash": 0.637,
+    "drop": 7.49,
+    "outbox": 2.639
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6276d5b68197\n\tRead Count: 3\n\tRead Latency: 3.1123333333333334 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3282560\n\t\tSpace used (total): 3282560\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.04243596151304397\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.394MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3135138\n\t\tSpace used (total): 3135138\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.04044296737833524\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 3\n\t\tLocal read latency: 3.312 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.812MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1257.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6276d5b68197\n\tRead Count: 2\n\tRead Latency: 3.287 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3282560\n\t\tSpace used (total): 3282560\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.04243596151304397\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.394MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3135135\n\t\tSpace used (total): 3135135\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.040442899495134785\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 3.642 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.812MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6276d5b68197\n\tRead Count: 3\n\tRead Latency: 2.712 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3282560\n\t\tSpace used (total): 3282560\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 37028\n\t\tSSTable Compression Ratio: 0.04243596151304397\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.394MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 220\n\t\tCompression metadata off heap memory used: 36048\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3135140\n\t\tSpace used (total): 3135140\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.04044296901235723\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 3\n\t\tLocal read latency: 2.960 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.812MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1183.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6276d5b68197\n\tRead Count: 16\n\tRead Latency: 1.644875 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.006635166666666667 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4314380\n\t\tSpace used (total): 4314380\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.04269345660915335\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.070MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5341.666666666667\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101671\n\t\tSpace used (total): 4101671\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.04044267300248605\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 16\n\t\tLocal read latency: 1.924 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.008 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.599MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 4017.5238095238096\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6276d5b68197\n\tRead Count: 19\n\tRead Latency: 2.184684210526316 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.005820854166666667 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4314380\n\t\tSpace used (total): 4314380\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.04269345660915335\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.070MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5722.0\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101668\n\t\tSpace used (total): 4101668\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.040442621091095\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 19\n\t\tLocal read latency: 2.228 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.599MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 2872.7894736842104\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h6276d5b68197\n\tRead Count: 23\n\tRead Latency: 2.668478260869565 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.006598041666666667 ms\n\tPending Flushes: 0\n\t\tTable: ts1_series_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4314380\n\t\tSpace used (total): 4314380\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 49112\n\t\tSSTable Compression Ratio: 0.04269345660915335\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.070MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 440\n\t\tCompression metadata off heap memory used: 47152\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5508.0625\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101673\n\t\tSpace used (total): 4101673\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.04044267425204029\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 23\n\t\tLocal read latency: 2.832 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.008 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.599MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 3285.0384615384614\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_h_3f1449e05468_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_h3f1449e05468",
+   "rep": 1,
+   "pos": 6,
+   "variant": "h_3f1449e05468",
+   "deployment_id": "h_3f1449e05468",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:28:31.057742+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "320bf128f4e972a29a5869b294f1976a9be548010d942fd0ee4abe10319044fa",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "480ffac229e5a77116a15c8ad07f445473994e7422dccac971aeac9b937cae68",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "b3792d78d9c3d7312d353d86485499c473c4da0aefec07ffcdd4c6b928a2ee67",
+     "files": 18
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 18.115904,
+   "events_per_second": 1324.8028,
+   "source_events": 24000,
+   "physical_inserts": 48000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 12.4,
+      "memory_peak_bytes": 2649681920,
+      "io_read_bytes": 0,
+      "io_write_bytes": 37486592,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 10.43,
+      "memory_peak_bytes": 2663182336,
+      "io_read_bytes": 0,
+      "io_write_bytes": 38899712,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 11.08,
+      "memory_peak_bytes": 2650730496,
+      "io_read_bytes": 0,
+      "io_write_bytes": 38547456,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     }
+    },
+    "window_seconds": 20.1,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 29.878682666666666,
+    "p50_capped_ms": 25.234968,
+    "p50_censored": false,
+    "p95_capped_ms": 56.449727,
+    "p95_censored": false,
+    "p99_capped_ms": 56.449727,
+    "p99_censored": false,
+    "mean_completed_only_ms": 29.878682666666666
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts0_series_raw": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.232
+     },
+     "ts3_sensor_3600s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.226
+     }
+    }
+   },
+   "storage_live_bytes": 25169674,
+   "storage_tables": {
+    "ts0_series_raw": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12867999,
+     "space_used_total_bytes": 12867999,
+     "number_of_partitions": 600,
+     "compacted_partition_mean_bytes": 84722,
+     "compacted_partition_max_bytes": 126934
+    },
+    "ts3_sensor_3600s": {
+     "sstable_count": 9,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12301675,
+     "space_used_total_bytes": 12301675,
+     "number_of_partitions": 3,
+     "compacted_partition_mean_bytes": 11399876,
+     "compacted_partition_max_bytes": 20924300
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "c329774aa1d50b1763feaef70a246a750a82f2a9bd9ed25aef4ccba71e3250ed",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "4acbf6e5d725fac750283fd9a1292a5229a4eaa679e8d976d14736f3ee4fcb84",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "aa6b61977e8b3a92cd222b933005ab1fbf7f5490ab14a0940e3d032094492dc7",
+     30
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491701829-ts0_series_raw",
+      "dropped-1796491702004-ts3_sensor_3600s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491701255-ts0_series_raw",
+      "dropped-1796491701424-ts3_sensor_3600s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491701816-ts0_series_raw",
+      "dropped-1796491701986-ts3_sensor_3600s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "bf400190e64ebabcf73a3f2f54f9f1a31d430a22153b34f712d5b6de85bd2423",
+   "outbox_gz": "outboxes/r1_h_3f1449e05468_a1.sqlite.gz",
+   "phases": {
+    "create": 2.881,
+    "restore": 4.31,
+    "flush_gate": 1.818,
+    "warmup": 2.005,
+    "window": 20.13,
+    "guard_report": 2.195,
+    "audit": 3.255,
+    "flush_tablestats": 5.696,
+    "hash": 0.638,
+    "drop": 7.333,
+    "outbox": 2.712
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h3f1449e05468\n\tRead Count: 2\n\tRead Latency: 1.464 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3269883\n\t\tSpace used (total): 3269883\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36965\n\t\tSSTable Compression Ratio: 0.0423603417686128\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.386MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 165\n\t\tCompression metadata off heap memory used: 36040\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134380\n\t\tSpace used (total): 3134380\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36352\n\t\tSSTable Compression Ratio: 0.04043544892151445\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 1.624 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.810MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 12895311\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h3f1449e05468\n\tRead Count: 2\n\tRead Latency: 1.5875 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3269883\n\t\tSpace used (total): 3269883\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36965\n\t\tSSTable Compression Ratio: 0.0423603417686128\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.386MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 165\n\t\tCompression metadata off heap memory used: 36040\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134293\n\t\tSpace used (total): 3134293\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36352\n\t\tSSTable Compression Ratio: 0.04043429447854413\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 1.757 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.810MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 12895311\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h3f1449e05468\n\tRead Count: 4\n\tRead Latency: 4.5365 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3269883\n\t\tSpace used (total): 3269883\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36965\n\t\tSSTable Compression Ratio: 0.0423603417686128\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.386MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 165\n\t\tCompression metadata off heap memory used: 36040\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134102\n\t\tSpace used (total): 3134102\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36344\n\t\tSSTable Compression Ratio: 0.04043181090599374\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 4\n\t\tLocal read latency: 4.881 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.810MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36256\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 12895311\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h3f1449e05468\n\tRead Count: 18\n\tRead Latency: 2.5376111111111115 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.0063015625 ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4289333\n\t\tSpace used (total): 4289333\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 48986\n\t\tSSTable Compression Ratio: 0.04258071022139643\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.054MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 330\n\t\tCompression metadata off heap memory used: 47136\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5294.125\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4100680\n\t\tSpace used (total): 4100680\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47556\n\t\tSSTable Compression Ratio: 0.040434935396599335\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 1\n\t\tLocal read count: 18\n\t\tLocal read latency: 2.872 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.596MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 24\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 11399876\n\t\tAverage live cells per slice (last five minutes): 2872.4117647058824\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h3f1449e05468\n\tRead Count: 11\n\tRead Latency: 2.0183636363636364 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.005428541666666667 ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4289333\n\t\tSpace used (total): 4289333\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 48986\n\t\tSSTable Compression Ratio: 0.04258071022139643\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.005 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.054MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 330\n\t\tCompression metadata off heap memory used: 47136\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5722.0\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4100593\n\t\tSpace used (total): 4100593\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47556\n\t\tSSTable Compression Ratio: 0.04043405257173946\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 11\n\t\tLocal read latency: 2.751 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.596MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 24\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 11399876\n\t\tAverage live cells per slice (last five minutes): 3548.0714285714284\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h3f1449e05468\n\tRead Count: 28\n\tRead Latency: 3.0858214285714283 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.005772666666666667 ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4289333\n\t\tSpace used (total): 4289333\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 48986\n\t\tSSTable Compression Ratio: 0.04258071022139643\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.054MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 330\n\t\tCompression metadata off heap memory used: 47136\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5233.0\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_3600s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4100402\n\t\tSpace used (total): 4100402\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47548\n\t\tSSTable Compression Ratio: 0.040432153335836135\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 28\n\t\tLocal read latency: 3.449 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.596MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 24\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47416\n\t\tCompacted partition minimum bytes: 4055270\n\t\tCompacted partition maximum bytes: 20924300\n\t\tCompacted partition mean bytes: 11399876\n\t\tAverage live cells per slice (last five minutes): 2857.090909090909\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_h_977291c72920_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_h977291c72920",
+   "rep": 1,
+   "pos": 7,
+   "variant": "h_977291c72920",
+   "deployment_id": "h_977291c72920",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:29:26.924711+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "22d76c4831b6ab21b61805a0f74b461af0c54d920c729dc0fba96607b1147d32",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "3daa0f231a9924a46c7e71a13e5c121c55d749b2d4a59ea5005a9c80a88567e3",
+     "files": 18
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "37a5fc531de21f5ef3cb721711f3fd7aa7a53cbe1b33256c1487c576f739c572",
+     "files": 18
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 21.679345,
+   "events_per_second": 1107.0445,
+   "source_events": 24000,
+   "physical_inserts": 48000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 14.55,
+      "memory_peak_bytes": 2652844032,
+      "io_read_bytes": 0,
+      "io_write_bytes": 50491392,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 11.41,
+      "memory_peak_bytes": 2684727296,
+      "io_read_bytes": 0,
+      "io_write_bytes": 50733056,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 13.38,
+      "memory_peak_bytes": 2650931200,
+      "io_read_bytes": 0,
+      "io_write_bytes": 50589696,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 2
+     }
+    },
+    "window_seconds": 23.7,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 28.3408755,
+    "p50_capped_ms": 25.250044,
+    "p50_censored": false,
+    "p95_capped_ms": 53.735928,
+    "p95_censored": false,
+    "p99_capped_ms": 53.735928,
+    "p99_censored": false,
+    "mean_completed_only_ms": 28.3408755
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "ts0_series_raw": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.191
+     },
+     "ts3_sensor_60s": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.204
+     }
+    }
+   },
+   "storage_live_bytes": 25171782,
+   "storage_tables": {
+    "ts0_series_raw": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12868239,
+     "space_used_total_bytes": 12868239,
+     "number_of_partitions": 600,
+     "compacted_partition_mean_bytes": 84722,
+     "compacted_partition_max_bytes": 126934
+    },
+    "ts3_sensor_60s": {
+     "sstable_count": 9,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12303543,
+     "space_used_total_bytes": 12303543,
+     "number_of_partitions": 9,
+     "compacted_partition_mean_bytes": 7076122,
+     "compacted_partition_max_bytes": 12108970
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "9d9400c7d73fceba0bfaffccb3f0ac18187e1e042f880dba894df83b6c9e72b8",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "066685ffeccb021a1a875429b9e0786f9a02829eb96e773a01e4dc7d43e42836",
+     30
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "c23be8122371c0d002897e60be0008f9b026dde47b83219a11766657a9954d2f",
+     30
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491757780-ts0_series_raw",
+      "dropped-1796491757957-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491758337-ts0_series_raw",
+      "dropped-1796491758508-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491758350-ts0_series_raw",
+      "dropped-1796491758528-ts3_sensor_60s"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "3f53a3f8e7d524097e7f1c14efb6c57af0236cbc28c3afe02fc57fdda2b9bbd8",
+   "outbox_gz": "outboxes/r1_h_977291c72920_a1.sqlite.gz",
+   "phases": {
+    "create": 2.881,
+    "restore": 4.42,
+    "flush_gate": 1.824,
+    "warmup": 1.933,
+    "window": 23.737,
+    "guard_report": 2.151,
+    "audit": 3.188,
+    "flush_tablestats": 5.689,
+    "hash": 0.646,
+    "drop": 6.717,
+    "outbox": 2.659
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h977291c72920\n\tRead Count: 3\n\tRead Latency: 1.527 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3269824\n\t\tSpace used (total): 3269824\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36965\n\t\tSSTable Compression Ratio: 0.042359242769505284\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.386MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 165\n\t\tCompression metadata off heap memory used: 36040\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134552\n\t\tSpace used (total): 3134552\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.04043792049166897\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 3\n\t\tLocal read latency: 1.721 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.811MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1257.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h977291c72920\n\tRead Count: 2\n\tRead Latency: 3.399 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3269824\n\t\tSpace used (total): 3269824\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36965\n\t\tSSTable Compression Ratio: 0.042359242769505284\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.386MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 165\n\t\tCompression metadata off heap memory used: 36040\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134568\n\t\tSpace used (total): 3134568\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.04043603007562623\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 3.973 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.811MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h977291c72920\n\tRead Count: 3\n\tRead Latency: 4.117 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3269824\n\t\tSpace used (total): 3269824\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36965\n\t\tSSTable Compression Ratio: 0.042359242769505284\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.386MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 768\n\t\tBloom filter off heap memory used: 760\n\t\tIndex summary off heap memory used: 165\n\t\tCompression metadata off heap memory used: 36040\n\t\tCompacted partition minimum bytes: 105779\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 126934\n\t\tAverage live cells per slice (last five minutes): NaN\n\t\tMaximum live cells per slice (last five minutes): 0\n\t\tAverage tombstones per slice (last five minutes): NaN\n\t\tMaximum tombstones per slice (last five minutes): 0\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3134530\n\t\tSpace used (total): 3134530\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36368\n\t\tSSTable Compression Ratio: 0.040435509579778574\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 3\n\t\tLocal read latency: 4.335 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.811MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 48\n\t\tBloom filter off heap memory used: 32\n\t\tIndex summary off heap memory used: 72\n\t\tCompression metadata off heap memory used: 36264\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 6742901\n\t\tAverage live cells per slice (last five minutes): 1183.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h977291c72920\n\tRead Count: 16\n\tRead Latency: 1.449375 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.0075274999999999995 ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4289413\n\t\tSpace used (total): 4289413\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 48986\n\t\tSSTable Compression Ratio: 0.042580714537787716\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.056MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 330\n\t\tCompression metadata off heap memory used: 47136\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5722.0\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101183\n\t\tSpace used (total): 4101183\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.04043968336768028\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 16\n\t\tLocal read latency: 1.645 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.009 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.598MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 3932.3\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h977291c72920\n\tRead Count: 17\n\tRead Latency: 3.0429411764705883 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.006361375 ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4289413\n\t\tSpace used (total): 4289413\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 48986\n\t\tSSTable Compression Ratio: 0.042580714537787716\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.056MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 330\n\t\tCompression metadata off heap memory used: 47136\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5477.5\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101199\n\t\tSpace used (total): 4101199\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.04043823774687584\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 17\n\t\tLocal read latency: 3.340 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.598MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 3234.8\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 59\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_h977291c72920\n\tRead Count: 25\n\tRead Latency: 2.44508 ms\n\tWrite Count: 48000\n\tWrite Latency: 0.006996166666666666 ms\n\tPending Flushes: 0\n\t\tTable: ts0_series_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4289413\n\t\tSpace used (total): 4289413\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 48986\n\t\tSSTable Compression Ratio: 0.042580714537787716\n\t\tNumber of partitions (estimate): 600\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 0\n\t\tLocal read latency: NaN ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.006 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.056MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 1536\n\t\tBloom filter off heap memory used: 1520\n\t\tIndex summary off heap memory used: 330\n\t\tCompression metadata off heap memory used: 47136\n\t\tCompacted partition minimum bytes: 35426\n\t\tCompacted partition maximum bytes: 126934\n\t\tCompacted partition mean bytes: 84722\n\t\tAverage live cells per slice (last five minutes): 5520.64705882353\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n\t\tTable: ts3_sensor_60s\n\t\tSSTable count: 3\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4101161\n\t\tSpace used (total): 4101161\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47572\n\t\tSSTable Compression Ratio: 0.040437839717950036\n\t\tNumber of partitions (estimate): 9\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 25\n\t\tLocal read latency: 2.612 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.008 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.598MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 64\n\t\tBloom filter off heap memory used: 40\n\t\tIndex summary off heap memory used: 108\n\t\tCompression metadata off heap memory used: 47424\n\t\tCompacted partition minimum bytes: 1629723\n\t\tCompacted partition maximum bytes: 12108970\n\t\tCompacted partition mean bytes: 7076122\n\t\tAverage live cells per slice (last five minutes): 3729.294117647059\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  },
+  "r1_b_tpcx_logical_raw_a1": {
+   "status": "DONE",
+   "keyspace": "tpcxdl_b5b3_s2_r1_base",
+   "rep": 1,
+   "pos": 8,
+   "variant": "b_tpcx_logical_raw",
+   "deployment_id": "b_tpcx_logical_raw",
+   "attempt": 1,
+   "finished_utc": "2026-12-05T17:30:05.721041+00:00",
+   "restore_hash_identical": true,
+   "restore": {
+    "sl_scales_tsdb_rf3_n1": {
+     "sha256": "03f123a0f55c98018260d8e4fc276b6da313a11e89aee28f058092c943be47ec",
+     "files": 6
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "sha256": "73db38684590da9ab8aea2ca484a37e4003223d8f69fdb080392bfe8f9dcb9cb",
+     "files": 6
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "sha256": "59ed05ea8dfea9ece9e2c934e97abae2771f0c25c9e802ed316bf7fd57257a75",
+     "files": 6
+    }
+   },
+   "flush_gate": true,
+   "warmup_status": [
+    "completed_correct",
+    "completed_correct"
+   ],
+   "ingest_seconds": 10.903871,
+   "events_per_second": 2201.0532,
+   "source_events": 24000,
+   "physical_inserts": 24000,
+   "schedule_sha256": "7903497d5cef7a2049a2c25b94afe9c5853af339439256758278292276e36b8b",
+   "overlap_reads": 11,
+   "window_guard": {
+    "passed": true,
+    "rule": "D4 (TPCX-DL-1.1, unchanged from 1.0)",
+    "checks": {
+     "no_other_keyspace_compaction": true,
+     "swap_zero": true,
+     "no_oom_event": true,
+     "no_jvm_pause_over_5s": true,
+     "all_UN": true,
+     "no_other_campaign_container": true,
+     "no_sampling_error": true
+    },
+    "maintenance": {
+     "compactions_measured_ks": 0,
+     "flushes_measured_ks": 0,
+     "compaction_active_in_window": false
+    },
+    "per_node": {
+     "sl_scales_tsdb_rf3_n1": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 7.94,
+      "memory_peak_bytes": 2641129472,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25034752,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     },
+     "sl_scales_tsdb_rf3_n2": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 6.79,
+      "memory_peak_bytes": 2673487872,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25104384,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     },
+     "sl_scales_tsdb_rf3_n3": {
+      "compactions_measured_ks": 0,
+      "compaction_bytes_in": 0,
+      "compaction_bytes_out": 0,
+      "compaction_sampled_active": 0,
+      "flushes_measured_ks": 0,
+      "flush_bytes": 0,
+      "pending_compactions_max": 0,
+      "gc_pauses_n": 0,
+      "gc_pause_total_ms": 0,
+      "gc_pause_max_ms": 0,
+      "cpu_seconds": 4.99,
+      "memory_peak_bytes": 2639204352,
+      "io_read_bytes": 0,
+      "io_write_bytes": 25116672,
+      "swap_current": 0,
+      "oom_new": 0,
+      "samples": 1
+     }
+    },
+    "window_seconds": 12.9,
+    "other_keyspace_history": [],
+    "other_keyspace_tasks": [],
+    "sampling_errors": []
+   },
+   "metrics": {
+    "N": 12,
+    "n_completed_correct": 12,
+    "n_timeout": 0,
+    "n_error": 0,
+    "n_incorrect": 0,
+    "n_infra_failure": 0,
+    "QCR_pct": 100.0,
+    "TR_pct": 0.0,
+    "error_pct": 0.0,
+    "incorrect_pct": 0.0,
+    "infra_failure_pct": 0.0,
+    "CML_ms": 28.763095833333335,
+    "p50_capped_ms": 27.057716,
+    "p50_censored": false,
+    "p95_capped_ms": 44.82383,
+    "p95_censored": false,
+    "p99_capped_ms": 44.82383,
+    "p99_censored": false,
+    "mean_completed_only_ms": 28.763095833333335
+   },
+   "audit": {
+    "status": "PASS_ALL_RECORDS_ALL_PHYSICAL_TABLES_PAGINATED",
+    "expected_records": 102000,
+    "tables": {
+     "b_tpcx_logical_raw": {
+      "rows_counted_paginated": 102000,
+      "expected_rows": 102000,
+      "multiset_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "expected_digest": "a5656cf82d4c5d022b2c03be3006956b",
+      "full_content_match": true,
+      "seconds": 1.224
+     }
+    }
+   },
+   "storage_live_bytes": 12278700,
+   "storage_tables": {
+    "b_tpcx_logical_raw": {
+     "sstable_count": 6,
+     "memtable_cell_count": 0,
+     "memtable_data_size": 0,
+     "space_used_live_bytes": 12278700,
+     "space_used_total_bytes": 12278700,
+     "number_of_partitions": 3,
+     "compacted_partition_mean_bytes": 16759083,
+     "compacted_partition_max_bytes": 25109160
+    }
+   },
+   "final_sstable_hash": {
+    "sl_scales_tsdb_rf3_n1": [
+     "c86264fce23040efaf0587d8f9356432a00b2806c6698d7242b6c94fff68c0ae",
+     12
+    ],
+    "sl_scales_tsdb_rf3_n2": [
+     "591f7c19d2f8b130c756935cd583d36f87ecf7a91507243ad8238d1807c4d52a",
+     12
+    ],
+    "sl_scales_tsdb_rf3_n3": [
+     "8fa216a6d2f5aa11f242d22b35cfebd1e84fc84e52991b1bc868d050b3548bec",
+     12
+    ]
+   },
+   "drop": {
+    "sl_scales_tsdb_rf3_n1": {
+     "snapshots_cleared": [
+      "dropped-1796491798643-b_tpcx_logical_raw"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n2": {
+     "snapshots_cleared": [
+      "dropped-1796491799121-b_tpcx_logical_raw"
+     ],
+     "remaining_files": 0
+    },
+    "sl_scales_tsdb_rf3_n3": {
+     "snapshots_cleared": [
+      "dropped-1796491799127-b_tpcx_logical_raw"
+     ],
+     "remaining_files": 0
+    }
+   },
+   "outbox_sha256": "14852900097bb3fc66ae011494f9e2547617b3f42d1aad68e0542d8a7083bebc",
+   "outbox_gz": "outboxes/r1_b_tpcx_logical_raw_a1.sqlite.gz",
+   "phases": {
+    "create": 2.16,
+    "restore": 2.437,
+    "flush_gate": 1.839,
+    "warmup": 1.998,
+    "window": 12.919,
+    "guard_report": 2.171,
+    "audit": 2.015,
+    "flush_tablestats": 5.508,
+    "hash": 0.433,
+    "drop": 5.163,
+    "outbox": 2.134
+   },
+   "tablestats_raw_before": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_base\n\tRead Count: 4\n\tRead Latency: 2.2135 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: b_tpcx_logical_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3127283\n\t\tSpace used (total): 3127283\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36286\n\t\tSSTable Compression Ratio: 0.040417715532172944\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 4\n\t\tLocal read latency: 2.483 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.810MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 16\n\t\tBloom filter off heap memory used: 8\n\t\tIndex summary off heap memory used: 22\n\t\tCompression metadata off heap memory used: 36256\n\t\tCompacted partition minimum bytes: 20924301\n\t\tCompacted partition maximum bytes: 25109160\n\t\tCompacted partition mean bytes: 25109160\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_base\n\tRead Count: 2\n\tRead Latency: 6.8375 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: b_tpcx_logical_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3127283\n\t\tSpace used (total): 3127283\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36286\n\t\tSSTable Compression Ratio: 0.040417715532172944\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 7.328 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.810MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 16\n\t\tBloom filter off heap memory used: 8\n\t\tIndex summary off heap memory used: 22\n\t\tCompression metadata off heap memory used: 36256\n\t\tCompacted partition minimum bytes: 20924301\n\t\tCompacted partition maximum bytes: 25109160\n\t\tCompacted partition mean bytes: 25109160\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_base\n\tRead Count: 2\n\tRead Latency: 3.1655 ms\n\tWrite Count: 0\n\tWrite Latency: NaN ms\n\tPending Flushes: 0\n\t\tTable: b_tpcx_logical_raw\n\t\tSSTable count: 1\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 3127283\n\t\tSpace used (total): 3127283\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 36286\n\t\tSSTable Compression Ratio: 0.040417715532172944\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 0\n\t\tSpeculative retries: 0\n\t\tLocal read count: 2\n\t\tLocal read latency: 3.642 ms\n\t\tLocal write count: 0\n\t\tLocal write latency: NaN ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 70.810MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 16\n\t\tBloom filter off heap memory used: 8\n\t\tIndex summary off heap memory used: 22\n\t\tCompression metadata off heap memory used: 36256\n\t\tCompacted partition minimum bytes: 20924301\n\t\tCompacted partition maximum bytes: 25109160\n\t\tCompacted partition mean bytes: 25109160\n\t\tAverage live cells per slice (last five minutes): 1220.0\n\t\tMaximum live cells per slice (last five minutes): 1331\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   },
+   "tablestats_raw_after": {
+    "sl_scales_tsdb_rf3_n1": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_base\n\tRead Count: 20\n\tRead Latency: 1.57575 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.007368125 ms\n\tPending Flushes: 0\n\t\tTable: b_tpcx_logical_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4092900\n\t\tSpace used (total): 4092900\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47476\n\t\tSSTable Compression Ratio: 0.040416767717160254\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 20\n\t\tLocal read latency: 1.784 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.008 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.595MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 44\n\t\tCompression metadata off heap memory used: 47416\n\t\tCompacted partition minimum bytes: 7007507\n\t\tCompacted partition maximum bytes: 25109160\n\t\tCompacted partition mean bytes: 16759083\n\t\tAverage live cells per slice (last five minutes): 2908.25\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n2": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_base\n\tRead Count: 10\n\tRead Latency: 2.5151999999999997 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.006580416666666667 ms\n\tPending Flushes: 0\n\t\tTable: b_tpcx_logical_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4092900\n\t\tSpace used (total): 4092900\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47476\n\t\tSSTable Compression Ratio: 0.040416767717160254\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 10\n\t\tLocal read latency: 2.727 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.007 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.595MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 44\n\t\tCompression metadata off heap memory used: 47416\n\t\tCompacted partition minimum bytes: 7007507\n\t\tCompacted partition maximum bytes: 25109160\n\t\tCompacted partition mean bytes: 16759083\n\t\tAverage live cells per slice (last five minutes): 3784.28\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n",
+    "sl_scales_tsdb_rf3_n3": "Total number of tables: 58\n----------------\nKeyspace : tpcxdl_b5b3_s2_r1_base\n\tRead Count: 26\n\tRead Latency: 3.216653846153846 ms\n\tWrite Count: 24000\n\tWrite Latency: 0.004351333333333334 ms\n\tPending Flushes: 0\n\t\tTable: b_tpcx_logical_raw\n\t\tSSTable count: 2\n\t\tOld SSTable count: 0\n\t\tSpace used (live): 4092900\n\t\tSpace used (total): 4092900\n\t\tSpace used by snapshots (total): 0\n\t\tOff heap memory used (total): 47476\n\t\tSSTable Compression Ratio: 0.040416767717160254\n\t\tNumber of partitions (estimate): 3\n\t\tMemtable cell count: 0\n\t\tMemtable data size: 0\n\t\tMemtable off heap memory used: 0\n\t\tMemtable switch count: 1\n\t\tSpeculative retries: 0\n\t\tLocal read count: 26\n\t\tLocal read latency: 3.590 ms\n\t\tLocal write count: 24000\n\t\tLocal write latency: 0.004 ms\n\t\tPending flushes: 0\n\t\tPercent repaired: 0.0\n\t\tBytes repaired: 0.000KiB\n\t\tBytes unrepaired: 92.595MiB\n\t\tBytes pending repair: 0.000KiB\n\t\tBloom filter false positives: 0\n\t\tBloom filter false ratio: 0.00000\n\t\tBloom filter space used: 32\n\t\tBloom filter off heap memory used: 16\n\t\tIndex summary off heap memory used: 44\n\t\tCompression metadata off heap memory used: 47416\n\t\tCompacted partition minimum bytes: 7007507\n\t\tCompacted partition maximum bytes: 25109160\n\t\tCompacted partition mean bytes: 16759083\n\t\tAverage live cells per slice (last five minutes): 2783.5853658536585\n\t\tMaximum live cells per slice (last five minutes): 5722\n\t\tAverage tombstones per slice (last five minutes): 1.0\n\t\tMaximum tombstones per slice (last five minutes): 1\n\t\tDropped Mutations: 0\n\t\tDroppable tombstone ratio: 0.00000\n\n----------------\n"
+   }
+  }
+ },
+ "seeds": {
+  "h_3f1449e05468": {
+   "status": "DONE",
+   "seed_load_seconds": 54.697
+  },
+  "h_6745757bf865": {
+   "status": "DONE",
+   "seed_load_seconds": 71.905
+  },
+  "h_aba788b8e7b7": {
+   "status": "DONE",
+   "seed_load_seconds": 36.75
+  },
+  "h_977291c72920": {
+   "status": "DONE",
+   "seed_load_seconds": 53.997
+  },
+  "h_6276d5b68197": {
+   "status": "DONE",
+   "seed_load_seconds": 64.98
+  },
+  "h_b4bea9150d2e": {
+   "status": "DONE",
+   "seed_load_seconds": 24.273
+  },
+  "h_a9983e2318a9": {
+   "status": "DONE",
+   "seed_load_seconds": 51.816
+  },
+  "b_tpcx_logical_raw": {
+   "status": "DONE",
+   "seed_load_seconds": 35.396
+  }
+ }
+}

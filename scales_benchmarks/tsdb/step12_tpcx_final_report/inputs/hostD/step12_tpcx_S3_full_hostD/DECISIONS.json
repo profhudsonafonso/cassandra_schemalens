@@ -1,0 +1,103 @@
+{
+  "decisions": [
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "pre",
+      "id": "S12-pre-1",
+      "utc": "2026-12-05T04:00:00Z",
+      "decision": "STATE.json novo para o Step 12; o do Step 10 arquivado como STATE_step10_archive.json (cópia, nada apagado)."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "pre",
+      "id": "S12-pre-2",
+      "utc": "2026-12-05T04:00:00Z",
+      "decision": "Host reiniciado em 2026-12-04T17:12Z (após o envio do Step 10); nós do cluster estavam Exited(255); reiniciados com docker start n1→n2→n3, todos UN; config /etc/cassandra idêntica à cápsula (diff vazio). Keyspaces do Step 10 já removidas (D7); sementes serão recarregadas."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "pre",
+      "id": "S12-pre-3",
+      "utc": "2026-12-05T04:00:00Z",
+      "decision": "Rotas D→A e D→C OK (BatchMode). Rota D→B não testada pelo prompt (B envia para D; B busca de D pela rota B→D)."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "pre",
+      "id": "S12-pre-4",
+      "utc": "2026-12-05T04:00:00Z",
+      "decision": "ENV_FINGERPRINT novo: vs A 0 críticas (mesmas 3 não críticas do Step 10); vs Step 10 D 0 críticas (docker.mem_total e hash do lscpu -e com MHz; topologia igual). Sem P1."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "pre",
+      "id": "S12-pre-5",
+      "utc": "2026-12-05T04:00:00Z",
+      "decision": "HASHES_BEFORE: git ls-files (11665) + arquivos não versionados do step10_tpcx_S3_hostD (452). Docker snap continua em hold 29.8.0 (igual ao Step 10, preserva paridade com o Step 10)."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "pre",
+      "id": "S12-pre-6",
+      "utc": "2026-12-05T04:00:00Z",
+      "decision": "Executor TPCX-DL-1.0 está fixado em 6 variantes (assert len==6); o TPCX-DL-1.1 depende do freeze/código de B. Aguardando PROTOCOL_TPCX_DL_1_1_FREEZE.json.READY."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "D0",
+      "id": "S12-D0-1",
+      "utc": "2026-12-05T15:58:00Z",
+      "decision": "Freeze TPCX-DL-1.1 recebido de B (arquivo 23dc4618…, canônico 2c1b3588…1b5d = .sha256 do pacote) e pacote de código tpcx_dl_1_1_code_bundle_20261205.tar (SHA256SUMS OK; code_sha256 do freeze OK). Código copiado SEM alterações para harness/tpcx_dl; freeze_bundle.py verify = VERIFY_OK."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "D0",
+      "id": "S12-D0-2",
+      "utc": "2026-12-05T16:00:00Z",
+      "decision": "Mesmas adaptações de ambiente do Step 10 (sem editar código congelado): plugin pytest para o caminho da cápsula (CAPSULE fixo de B), entrada run_tpcx_dl_D.py/monitor_html_D.py redirecionando shutil.disk_usage(/var/lib/docker) ao root do Docker snap. Testes: 28/28 unitários e integração D6/D7 nas 8 variantes PASS; sem resíduos. dataset_check S0–S3: hashes e igualdade linha a linha com o gerador OK."
+    },
+    {
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "phase": "D1",
+      "id": "S12-D1-1",
+      "utc": "2026-12-05T16:02:00Z",
+      "decision": "--freeze recebe o hash canônico 2c1b… (o executor só grava o valor no campo freeze_sha256; as instruções de B sugeriam o caminho, mas o hash mantém a semântica do campo). Campanha com --reps 5 --p3-hours 60 (teto P3 do v7). Cadeia: S3 correctness -> S3 campaign; checagem de atividade externa e freeze verify antes de cada etapa; painel alimentado por env/panel_feed.py a cada 5 min."
+    },
+    {
+      "id": "S12-D1-2",
+      "utc": "2026-12-05T18:38:00Z",
+      "phase": "D1",
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "decision": "P3 check after rep 1: rep1=1.30 h, elapsed=1.67 h, projected total=6.88 h <= 60 h ceiling; campaign continues (no P3).",
+      "evidence": "runs/S3_campaign/CAMPAIGN_STATE.json p3 block"
+    },
+    {
+      "id": "S12-D1-3",
+      "utc": "2026-12-05T23:40:00Z",
+      "phase": "D1",
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "decision": "Campanha S3 COMPLETA 23:34:30Z (6,95 h): 40/40 janelas aprovadas, 0 descartadas, 0 interrupções, 4800/4800 leituras completed_correct (TR 0). R7: H2 68,903/68,736 = 1,0024 (0,24 %), baseline 67,147/66,849 = 1,0044 (0,44 %), limite max(1,8513;3) = 3 % -> PASSA; variantes h_119222012d4e, h_bdd6bbdce69f, h_119222012d4e_aa e b_tpcx_logical_raw_aa reusadas do Step 10 (D13, source_campaign=step10). Sem remedição.",
+      "evidence": "analysis/tables/T9_R7_ANCHORS.csv; analysis/ANALYSIS_S12.json"
+    },
+    {
+      "id": "S12-D2-1",
+      "utc": "2026-12-05T23:45:00Z",
+      "phase": "D2",
+      "protocol_version": "TPCX-DL-1.1",
+      "machine_id": "D",
+      "decision": "Análise analysis/analyze_S12.py (regras lidas do freeze 1.1). Empate R9: IC t 95 % da razão de CML contra o melhor; pareado por repetição (ln das razões por rep, gl=4) quando as duas variantes vêm da mesma campanha; Welch t sobre ln da CML por execução (gl de Welch-Satterthwaite) quando vêm de campanhas diferentes (step10 vs step12). Quantil t calculado por função beta incompleta própria (scipy indisponível; conferido: t(0,975;4)=2,7764). eps_read = piso A/A da célula do Step 10 (1,8513 %); eps_write = P95 entre as 9 implantações do CV de ingest_seconds (5 reps); armazenamento = storage_live_bytes (tablestats, um nó) médio das 5 reps.",
+      "evidence": "analysis/analyze_S12.py"
+    }
+  ]
+}

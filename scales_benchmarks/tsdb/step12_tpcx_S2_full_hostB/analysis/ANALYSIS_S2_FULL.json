@@ -1,0 +1,308 @@
+{
+ "protocol_version": "TPCX-DL-1.1",
+ "machine_id": "B",
+ "cohort_scope": "NA",
+ "deviation_ids": "D1;D2*;D4;D5;D6;D7;D11;D12;D13",
+ "source_campaign": "step12+step10",
+ "freeze_sha256": "2c1b35885eb7b9e1fef90104aa1d86eab16bc32edd1c7077e360dd5b28c01b5d",
+ "campaign_status": "COMPLETE",
+ "campaign_window_utc": [
+  "2026-12-05T17:31:27.968886+00:00",
+  "2026-12-05T20:25:33.689252+00:00"
+ ],
+ "aa_floor_S2_step10_pct": 2.3755780151052175,
+ "R7": {
+  "threshold_pct": 3.0,
+  "anchors": [
+   {
+    "anchor": "h_3f1449e05468",
+    "label": "H2",
+    "CML_step12_ms": 28.16687299666667,
+    "CML_step10_ms": 28.518,
+    "ratio": 0.9876875305654909,
+    "deviation_pct": -1.2312469434509143,
+    "threshold_pct": 3.0,
+    "passed": true,
+    "step12_rep_CML": [
+     27.688614175,
+     29.46287948333333,
+     27.262845341666665,
+     29.306929258333334,
+     27.113096725
+    ],
+    "step10_rep_CML": [
+     28.848303175,
+     27.445495783333335,
+     29.041844566666665,
+     28.244136966666666,
+     29.008522916666667
+    ]
+   },
+   {
+    "anchor": "b_tpcx_logical_raw",
+    "label": "baseline",
+    "CML_step12_ms": 27.02788473,
+    "CML_step10_ms": 26.942,
+    "ratio": 1.0031877637146462,
+    "deviation_pct": 0.3187763714646241,
+    "threshold_pct": 3.0,
+    "passed": true,
+    "step12_rep_CML": [
+     26.15068343333333,
+     28.409916425,
+     27.353030999999998,
+     27.08710274166667,
+     26.138690049999997
+    ],
+    "step10_rep_CML": [
+     25.520486375,
+     28.0695994,
+     27.67460464166667,
+     26.437456533333332,
+     27.010161433333334
+    ]
+   }
+  ],
+  "both_pass": true,
+  "action": "reuse Step 10 H1, h_bdd6, H1-AA, baseline-AA"
+ },
+ "primary": {
+  "label": "primary (anchors from Step 12)",
+  "ranking_R4": [
+   "h_bdd6bbdce69f",
+   "h_6745757bf865",
+   "h_6276d5b68197",
+   "h_a9983e2318a9",
+   "h_3f1449e05468",
+   "h_977291c72920",
+   "h_119222012d4e",
+   "h_aba788b8e7b7",
+   "h_b4bea9150d2e"
+  ],
+  "best": "h_bdd6bbdce69f",
+  "best_CML_ms": 27.721443043333334,
+  "best_source": "step10",
+  "hbench_best": "h_3f1449e05468",
+  "hbench_best_CML_ms": 28.16687299666667,
+  "QCR_diff_pct": 0.0,
+  "regret": 0.016068065166631174,
+  "Ibest_strict": false,
+  "Ibest_AA": true,
+  "Inear_5pct": true,
+  "rank1_tied": false,
+  "top3": false,
+  "tie_set": [
+   "h_bdd6bbdce69f",
+   "h_6745757bf865",
+   "h_6276d5b68197",
+   "h_a9983e2318a9",
+   "h_3f1449e05468",
+   "h_977291c72920"
+  ],
+  "pareto_strict": [
+   "h_119222012d4e",
+   "h_3f1449e05468",
+   "h_6276d5b68197",
+   "h_6745757bf865",
+   "h_977291c72920",
+   "h_aba788b8e7b7",
+   "h_bdd6bbdce69f"
+  ],
+  "pareto_strict_retention": 0.2857142857142857,
+  "pareto_tol": [
+   "h_119222012d4e",
+   "h_3f1449e05468",
+   "h_6276d5b68197",
+   "h_6745757bf865",
+   "h_a9983e2318a9",
+   "h_aba788b8e7b7",
+   "h_bdd6bbdce69f"
+  ],
+  "pareto_tol_retention": 0.2857142857142857,
+  "eps": {
+   "read": 0.023755780151052175,
+   "storage": 0.02,
+   "write": 0.06163448050001352
+  },
+  "hbench_in_pareto_strict": [
+   "h_119222012d4e",
+   "h_3f1449e05468"
+  ],
+  "hbench_in_pareto_tol": [
+   "h_119222012d4e",
+   "h_3f1449e05468"
+  ]
+ },
+ "sensitivity_step10_anchors": {
+  "label": "sensitivity (anchors from Step 10)",
+  "ranking_R4": [
+   "h_bdd6bbdce69f",
+   "h_6745757bf865",
+   "h_6276d5b68197",
+   "h_a9983e2318a9",
+   "h_3f1449e05468",
+   "h_977291c72920",
+   "h_119222012d4e",
+   "h_aba788b8e7b7",
+   "h_b4bea9150d2e"
+  ],
+  "best": "h_bdd6bbdce69f",
+  "best_CML_ms": 27.721443043333334,
+  "best_source": "step10",
+  "hbench_best": "h_3f1449e05468",
+  "hbench_best_CML_ms": 28.51766068166667,
+  "QCR_diff_pct": 0.0,
+  "regret": 0.028722084816750426,
+  "Ibest_strict": false,
+  "Ibest_AA": true,
+  "Inear_5pct": true,
+  "rank1_tied": false,
+  "top3": false,
+  "tie_set": [
+   "h_bdd6bbdce69f",
+   "h_6745757bf865",
+   "h_6276d5b68197",
+   "h_a9983e2318a9",
+   "h_3f1449e05468",
+   "h_977291c72920"
+  ],
+  "pareto_strict": [
+   "h_119222012d4e",
+   "h_3f1449e05468",
+   "h_6276d5b68197",
+   "h_6745757bf865",
+   "h_977291c72920",
+   "h_aba788b8e7b7",
+   "h_bdd6bbdce69f"
+  ],
+  "pareto_strict_retention": 0.2857142857142857,
+  "pareto_tol": [
+   "h_119222012d4e",
+   "h_6276d5b68197",
+   "h_6745757bf865",
+   "h_a9983e2318a9",
+   "h_aba788b8e7b7",
+   "h_bdd6bbdce69f"
+  ],
+  "pareto_tol_retention": 0.16666666666666666,
+  "eps": {
+   "read": 0.023755780151052175,
+   "storage": 0.02,
+   "write": 0.06163448050001352
+  },
+  "hbench_in_pareto_strict": [
+   "h_119222012d4e",
+   "h_3f1449e05468"
+  ],
+  "hbench_in_pareto_tol": [
+   "h_119222012d4e"
+  ]
+ },
+ "descriptive_anchor_bridges": {
+  "H2": {
+   "best": "h_bdd6bbdce69f",
+   "best_CML_ms": 27.380123623181806,
+   "hbench_best": "h_3f1449e05468",
+   "regret": 0.028734325100663538,
+   "Ibest_strict": false,
+   "Ibest_AA": true,
+   "Inear_5pct": true,
+   "rank1_tied": false,
+   "top3": false,
+   "tie_set": [
+    "h_bdd6bbdce69f",
+    "h_6745757bf865",
+    "h_6276d5b68197",
+    "h_a9983e2318a9",
+    "h_3f1449e05468",
+    "h_977291c72920"
+   ],
+   "ranking_R4": [
+    "h_bdd6bbdce69f",
+    "h_6745757bf865",
+    "h_6276d5b68197",
+    "h_a9983e2318a9",
+    "h_3f1449e05468",
+    "h_977291c72920",
+    "h_119222012d4e",
+    "h_aba788b8e7b7",
+    "h_b4bea9150d2e"
+   ]
+  },
+  "baseline": {
+   "best": "h_bdd6bbdce69f",
+   "best_CML_ms": 27.809812453584506,
+   "hbench_best": "h_3f1449e05468",
+   "regret": 0.012839372566000096,
+   "Ibest_strict": false,
+   "Ibest_AA": true,
+   "Inear_5pct": true,
+   "rank1_tied": false,
+   "top3": false,
+   "tie_set": [
+    "h_bdd6bbdce69f",
+    "h_6745757bf865",
+    "h_6276d5b68197",
+    "h_a9983e2318a9",
+    "h_3f1449e05468",
+    "h_977291c72920"
+   ],
+   "ranking_R4": [
+    "h_bdd6bbdce69f",
+    "h_6745757bf865",
+    "h_6276d5b68197",
+    "h_a9983e2318a9",
+    "h_3f1449e05468",
+    "h_977291c72920",
+    "h_119222012d4e",
+    "h_aba788b8e7b7",
+    "h_b4bea9150d2e"
+   ]
+  }
+ },
+ "statuses_step12": {
+  "completed_correct": 4800,
+  "timeout": 0,
+  "error": 0,
+  "incorrect": 0,
+  "infra_failure": 0
+ },
+ "runs_step12": 40,
+ "runs_with_compaction_step12": 25,
+ "restarts_step12": [
+  {
+   "rep": 1,
+   "seconds": 92.6,
+   "utc": "2026-12-05T17:41:23.050075+00:00"
+  },
+  {
+   "rep": 2,
+   "seconds": 92.3,
+   "utc": "2026-12-05T18:14:16.257534+00:00"
+  },
+  {
+   "rep": 3,
+   "seconds": 91.4,
+   "utc": "2026-12-05T18:47:26.361897+00:00"
+  },
+  {
+   "rep": 4,
+   "seconds": 91.6,
+   "utc": "2026-12-05T19:20:36.504313+00:00"
+  },
+  {
+   "rep": 5,
+   "seconds": 92.2,
+   "utc": "2026-12-05T19:52:56.789222+00:00"
+  }
+ ],
+ "p3": {
+  "utc": "2026-12-05T18:12:43.985164+00:00",
+  "rep1_hours": 0.5224819680555556,
+  "elapsed_hours": 0.6877822983333334,
+  "projected_total_hours": 2.777710170555556,
+  "ceiling_hours": 36.0,
+  "stop": false
+ },
+ "note": "R6: no latency estimated or imputed. Global metrics over the 9 viable deployments; baseline is the external reference; A/A replicas only give the noise floor."
+}

@@ -1,0 +1,342 @@
+{
+ "R10": {
+  "eps": {
+   "read": "A/A floor of the cell (Step 10 construction)",
+   "storage": 0.02,
+   "write": "p95 across variants of the coefficient of variation of ingest_seconds over 5 repetitions (Step 8 TPCx rule)"
+  },
+  "objectives": {
+   "read": "pooled CML (ms)",
+   "storage": "live bytes of the measured keyspace (nodetool tablestats, one node; RF3 full replicas)",
+   "write": "ingest_seconds (mean of 5 repetitions)"
+  },
+  "retention": "|HBench in Pareto| / |Pareto|",
+  "strict": "Pareto set over the 9 viable deployments, all objectives minimised, strict dominance",
+  "tolerance": "a eps-dominates b iff a_o <= b_o(1+eps_o) for all o and a_o(1+eps_o) < b_o for some o"
+ },
+ "R6": "never impute latency; never change the deadline after seeing results",
+ "R7": {
+  "anchor_values_in_universe": "primary: the Step 12 measurement (same campaign as the new variants); sensitivity: Step 10 values",
+  "anchors": [
+   "h_3f1449e05468",
+   "b_tpcx_logical_raw"
+  ],
+  "any_fails": "automatically re-measure (same protocol, 5 reps) every reused variant of that scale, without stopping; record it",
+  "both_pass": "reuse the Step 10 measurements of h_119222012d4e, h_bdd6bbdce69f, h_119222012d4e_aa, b_tpcx_logical_raw_aa",
+  "pass": "|ratio - 1| <= max(Step 10 cell A/A floor, 3%) for each anchor",
+  "reference": {
+   "S2": {
+    "CML_ms": {
+     "b_tpcx_logical_raw": 26.942,
+     "h_3f1449e05468": 28.518
+    },
+    "aa_floor_pct": 2.3756,
+    "machine": "B",
+    "source": "step10_tpcx_S2_hostB/analysis/SUMMARY_BY_SCALE_VARIANT.csv + AA_FLOOR.csv",
+    "threshold_pct": 3.0
+   },
+   "S3": {
+    "CML_ms": {
+     "b_tpcx_logical_raw": 66.849351333,
+     "h_3f1449e05468": 68.736289115
+    },
+    "aa_floor_pct": 1.8513,
+    "machine": "D",
+    "source": "step10_tpcx_S3_hostD/analysis/tables/T1_METRICS_BY_SCALE_VARIANT.csv + ANALYSIS_D4.json",
+    "threshold_pct": 3.0
+   }
+  },
+  "statistic": "ratio of pooled CML (new anchor / Step 10 same machine and scale)"
+ },
+ "R9": {
+  "Ibest_AA": "some HBench member is in the tie set of the best",
+  "Ibest_strict": "measured best (point estimate) is in HBench",
+  "Inear": "some HBench member within 5% of the best CML",
+  "best": "R4 order (max QCR, then min CML) over the 9 viable deployments",
+  "rank1_tied": "HBench analytic rank 1 (h_119222012d4e) is in the tie set",
+  "regret": "CML(best HBench member by R4) / CML(best of the universe) - 1; report the QCR difference when QCRs differ",
+  "tie": "per-repetition criterion: the 95% t interval of the CML ratio against the best contains 1 (paired by repetition index within one campaign; Welch t on ln run-CML when the two variants come from different campaigns)",
+  "top3": "some HBench member among the 3 best by R4"
+ },
+ "based_on": {
+  "TPCX-DL-1.0": {
+   "path": "scales_benchmarks/tsdb/step10_tpcx_S2_hostB/PROTOCOL_TPCX_DL_FREEZE.json",
+   "sha256": "3fcbc92245c799db48d36a2c21683ac59d336540c87ac6fe3b87e0332aa07d19"
+  },
+  "unchanged_from_1_0": [
+   "workload",
+   "seeds and order rule",
+   "deadline 10 s and its scope",
+   "statuses and metrics",
+   "R4 ranking",
+   "failure rules",
+   "D4 maintenance rule",
+   "D5",
+   "D6",
+   "D7",
+   "topology",
+   "versions"
+  ]
+ },
+ "campaign": {
+  "P3_ceiling_hours": {
+   "S2": 36,
+   "S3": 60
+  },
+  "P3_rule": "after repetition 1: elapsed + (reps-1) x repetition-1 wall time > ceiling -> stop",
+  "anchors": [
+   "h_3f1449e05468",
+   "b_tpcx_logical_raw"
+  ],
+  "correctness": "frozen smoke (40 bench steps, 12 reads, 2 warm-ups), 1 rep, all 8 variants, before the campaign",
+  "new": [
+   "h_6745757bf865",
+   "h_aba788b8e7b7",
+   "h_977291c72920",
+   "h_6276d5b68197",
+   "h_b4bea9150d2e",
+   "h_a9983e2318a9"
+  ],
+  "order": "per repetition: cold restart of the 3 nodes, then the 8 variants in the frozen counterbalanced order (Random(20261125+pair).shuffle; reversed on even reps)",
+  "read_logical_deadline_s": 10.0,
+  "repetitions": 5,
+  "scales": {
+   "S2": "machine B",
+   "S3": "machine D"
+  },
+  "variants": [
+   "h_6745757bf865",
+   "h_aba788b8e7b7",
+   "h_977291c72920",
+   "h_6276d5b68197",
+   "h_b4bea9150d2e",
+   "h_a9983e2318a9",
+   "h_3f1449e05468",
+   "b_tpcx_logical_raw"
+  ]
+ },
+ "code_changes_vs_1_0": [
+  "dl_core: version labels",
+  "env_setup: 8-variant list + anchors",
+  "run_tpcx_dl: 8 variants, source_campaign column, P3 check after rep 1",
+  "maintenance: rule label",
+  "tests: new variants added (28 unit + live D6/D7 on the 8 variants, PASS on B)",
+  "freeze_bundle: 1.1 freeze",
+  "calibrate_r5 removed (Step 10 B2 only)"
+ ],
+ "code_sha256": {
+  "dataset_check.py": "7ae02950190d69ff7d1438e040c488fd41d32f2db619fd86902156f3cd27d0c4",
+  "dl_core.py": "adc23a56ddfc7cd6dbb2b805c5c1ad34fb98447d39862612539a37c3cc82f143",
+  "env_setup.py": "bad9362a97978bf9be92e62a7b2b7703062745bc204419770192d58527695d05",
+  "freeze_bundle.py": "d400f36bc6f4032e146f7d05aaf7e06012f408341c1ac7b5bc4efad0076672bd",
+  "maintenance.py": "4d0e3b03a4ad76773fb5bf7678bdc6a754d1a26e2b96708edb3eafabf8ac2486",
+  "monitor_html.py": "235d4b302cc3b3e50fbcd78f3646e8cae02bc44a79c9a847e641034bc4469049",
+  "run_tpcx_dl.py": "912df245246a1781ecead7ff0b1b5d5989f28fa2ab300b47008c261fed067a72",
+  "seedstate.py": "7ec98e87de26a305b26dc4c4de199561f95feb7d62153861726a934329847b10",
+  "tests/test_integration_d6_d7.py": "3e00cf3d06f02e473cc433cad4cc75e4a2b6c19a503a26319dddcdd7cca24cc6",
+  "tests/test_unit_dl.py": "8341f915f0af5bc4d8a73d56b67c2bfbb170462f493e63375cc48351fd95d207"
+ },
+ "created_utc": "2026-12-05T15:52:33+00:00",
+ "deviation_ids": "D1;D2*;D4;D5;D6;D7;D11;D12;D13",
+ "deviations": {
+  "D1": "logical deadline 10 s (unchanged)",
+  "D11": "S2 on B, S3 on D (unchanged)",
+  "D12": "unchanged",
+  "D13": "reuse of Step 10 variants (same machine, scale, protocol) with 2 anchors re-measured (R7)",
+  "D2*": "complete universe; D2 no longer applies",
+  "D4": "unchanged",
+  "D5": "unchanged",
+  "D6": "unchanged",
+  "D7": "unchanged",
+  "not_applicable_to_TPCx": [
+   "D3",
+   "D8",
+   "D9",
+   "D10",
+   "D14",
+   "D15",
+   "D16",
+   "D17"
+  ]
+ },
+ "frozen_on_machine": "B",
+ "protocol_version": "TPCX-DL-1.1",
+ "record_columns": [
+  "protocol_version",
+  "machine_id",
+  "cohort_scope",
+  "deviation_ids",
+  "source_campaign"
+ ],
+ "universe": {
+  "aa_replicas": "noise floor only",
+  "external_reference": "b_tpcx_logical_raw (reported, not part of the 9-deployment universe)",
+  "hbench": [
+   "h_119222012d4e",
+   "h_3f1449e05468"
+  ],
+  "hbench_analytic_rank1": "h_119222012d4e",
+  "source": "tpcx_iot/v2_protocolo_v1/PREREGISTRATION_TPCX_V1.json (Step 7 freeze), 12 variants per scale",
+  "variants": [
+   {
+    "hbench_analytic_rank": 1,
+    "in_hbench_step7": true,
+    "kind": "viable",
+    "label": "h_119222012d4e",
+    "measured_step10": {
+     "S2_machine_B": true,
+     "S3_machine_D": true
+    },
+    "measured_step12": false
+   },
+   {
+    "hbench_analytic_rank": 4,
+    "in_hbench_step7": true,
+    "kind": "viable",
+    "label": "h_3f1449e05468",
+    "measured_step10": {
+     "S2_machine_B": true,
+     "S3_machine_D": true
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_6745757bf865",
+    "measured_step10": {
+     "S2_machine_B": false,
+     "S3_machine_D": false
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_aba788b8e7b7",
+    "measured_step10": {
+     "S2_machine_B": false,
+     "S3_machine_D": false
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_977291c72920",
+    "measured_step10": {
+     "S2_machine_B": false,
+     "S3_machine_D": false
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_6276d5b68197",
+    "measured_step10": {
+     "S2_machine_B": false,
+     "S3_machine_D": false
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_bdd6bbdce69f",
+    "measured_step10": {
+     "S2_machine_B": true,
+     "S3_machine_D": true
+    },
+    "measured_step12": false
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_b4bea9150d2e",
+    "measured_step10": {
+     "S2_machine_B": false,
+     "S3_machine_D": false
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "viable",
+    "label": "h_a9983e2318a9",
+    "measured_step10": {
+     "S2_machine_B": false,
+     "S3_machine_D": false
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "external_reference",
+    "label": "b_tpcx_logical_raw",
+    "measured_step10": {
+     "S2_machine_B": true,
+     "S3_machine_D": true
+    },
+    "measured_step12": true
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "aa_replica",
+    "label": "h_119222012d4e_aa",
+    "measured_step10": {
+     "S2_machine_B": true,
+     "S3_machine_D": true
+    },
+    "measured_step12": false
+   },
+   {
+    "hbench_analytic_rank": null,
+    "in_hbench_step7": false,
+    "kind": "aa_replica",
+    "label": "b_tpcx_logical_raw_aa",
+    "measured_step10": {
+     "S2_machine_B": true,
+     "S3_machine_D": true
+    },
+    "measured_step12": false
+   }
+  ],
+  "viable_universe_for_global_metrics": [
+   "h_119222012d4e",
+   "h_3f1449e05468",
+   "h_6745757bf865",
+   "h_aba788b8e7b7",
+   "h_977291c72920",
+   "h_6276d5b68197",
+   "h_bdd6bbdce69f",
+   "h_b4bea9150d2e",
+   "h_a9983e2318a9"
+  ]
+ },
+ "workload": {
+  "bench_steps": 500,
+  "frozen": "unchanged from TPCX-DL-1.0",
+  "read_operations": 120,
+  "read_threads": 2,
+  "schedule_sha256": "0d0ab9404d42d943160dd0cea44cd81473e079e8e442e78546f347cc3f11328e",
+  "seed_steps": 130,
+  "sensors": 3,
+  "stations": {
+   "S0": 2,
+   "S1": 20,
+   "S2": 200,
+   "S3": 500
+  },
+  "warmup_reads": 10
+ }
+}
