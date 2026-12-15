@@ -11,6 +11,9 @@ Este repositório reúne a metodologia e a avaliação em quatro benchmarks:
 | TSBS cpu-only | séries temporais (DevOps), 16 *templates* | [`tsbs/`](tsbs/) |
 | RUBiS | leilão on-line (OLTP), 36 instruções, 4 cargas | [`rubis/`](rubis/) |
 
+A avaliação em escalas crescentes (S0–S3, cluster RF3, quatro máquinas) dos três benchmarks de séries temporais está em
+[`scales_benchmarks/tsdb/`](scales_benchmarks/tsdb/README.md), com o roteiro dos Steps 1–13 e como reproduzir cada um.
+
 ## Organização
 
 ```
